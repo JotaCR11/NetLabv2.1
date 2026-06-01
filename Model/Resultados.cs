@@ -538,13 +538,21 @@ namespace Model
     [Serializable]
     public class RecepcionCdc
     {
+        public string page { get; set; }
         public Guid IdPaciente { get; set; }
         public int TipoDocumento { get; set; }
         public string NroDocumento { get; set; }
         public int IdEnfermedad { get; set; }
+        public string NombreEnfermedad { get; set; }
         public Guid IdExamen { get; set; }
+        public string NombreExamen { get; set; }
+        public int IdTipomuestra { get; set; }
+        public string TipoMuestra { get; set; } 
         public string FechaNotificacion { get; set; }
         public string CodigoUnico { get; set; }
+        public string TipoRegistro { get; set; }
+        public int IdEstablecimiento { get; set; }
+        public string Establecimiento { get; set; }
     }
 }
 

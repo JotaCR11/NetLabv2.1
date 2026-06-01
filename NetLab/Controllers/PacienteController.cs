@@ -1448,8 +1448,9 @@ namespace NetLab.Controllers
             return PartialView("_RecepcionCDC", paciente);
         }
 
-        public ActionResult DatoNotiwebNetlab(RecepcionCdc recepcionCdc)
+        public JsonResult DatoNotiwebNetlab(RecepcionCdc recepcionCdc)
         {
+            Session["recepcionCdc"] = recepcionCdc;
             ResultadosBl resultado = new ResultadosBl();
             var datoNotiwebNetlab = new DatoNotiwebNetlab();
             datoNotiwebNetlab = resultado.GetDatoNotiwebNetlabs(recepcionCdc);
@@ -1474,17 +1475,7 @@ namespace NetLab.Controllers
                     resultado.RegistroDatoNotiwebNetlab(result.data);
                 }
             }
-            //return RedirectToAction(
-            //    "New",      
-            //    "Orden",  
-            //    new {
-            //        idPaciente = recepcionCdc.IdPaciente,
-            //        NroDocumento = recepcionCdc.NroDocumento,
-            //        Nombre = "",
-            //        codigoOrden = ""
-            //    } 
-            //);
-            return View(recepcionCdc);
+            return Json(recepcionCdc, JsonRequestBehavior.AllowGet); ;
         }
 
         public static int ObtenerSemanaEpidemiologica(DateTime fecha)

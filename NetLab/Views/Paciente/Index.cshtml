@@ -392,13 +392,27 @@ else
         }
 
         function BuscarDatosCDC() {
+            const ddlEnfermedad = document.getElementById("ddlEnfermedad");
+            const ddlExamen = document.getElementById("ddlExamen");
+            const ddlTipoMuestra = document.getElementById("ddlTipoMuestra");
+
+            var page = "cdc";
             var IdEnfermedad = $('#ddlEnfermedad').val();
+            var NombreEnfermedad = ddlEnfermedad.options[ddlEnfermedad.selectedIndex].text;
             var IdExamen = $('#ddlExamen').val();
+            var NombreExamen = ddlExamen.options[ddlExamen.selectedIndex].text;
+            var IdTipomuestra = $('#ddlTipoMuestra').val();
+            var TipoMuestra = ddlTipoMuestra.options[ddlTipoMuestra.selectedIndex].text;
             var FechaNotificacion = $('#FechaNotificacion').val();
             var CodigoUnico = $('#nuevoEESSOrigenIdCdc').val();
             var TipoDocumento = $('#cod_tipo_doc_pac').val();
             var NroDocumento = $('#nro_doc_pac').val();
             var IdPaciente = $('#IdPaciente').val();
+            var TipoRegistro = $('#textoRegistro').val();
+            var nombrePaciente = $('#NombrePaciente').val();
+            var codigoOrden = '';
+            var IdEstablecimiento = $('#IdEstablecimiento').val();
+            var CodigoUnicoCdc = $('#CodigoUnicoCdc').val();
 
             if (IdEnfermedad == "0" || IdEnfermedad == "") {
                 alert('Seleccione la enfermedad', 'Alerta');
@@ -421,13 +435,21 @@ else
             }
 
             var recepcionCdc = {
+                page: page,
                 IdPaciente: IdPaciente,
                 TipoDocumento: TipoDocumento,
                 NroDocumento: NroDocumento,
                 IdEnfermedad: IdEnfermedad,
+                NombreEnfermedad: NombreEnfermedad,
                 IdExamen: IdExamen,
+                NombreExamen: NombreExamen,
+                IdTipomuestra: IdTipomuestra,
+                TipoMuestra: TipoMuestra,
                 FechaNotificacion: FechaNotificacion,
-                CodigoUnico: CodigoUnico
+                CodigoUnico: CodigoUnico,
+                TipoRegistro: TipoRegistro,
+                IdEstablecimiento: IdEstablecimiento,
+                Establecimiento: CodigoUnicoCdc
             }
 
             $.ajax({
@@ -437,7 +459,33 @@ else
                 data: JSON.stringify(recepcionCdc),
                 success: function (response) {
                     debugger;
-                    var x = response;
+                    //const datosEnviar = {
+                    //    idPaciente: recepcionCdc.IdPaciente,
+                    //    NroDocumento: recepcionCdc.NroDocumento,
+                    //    Nombre: nombrePaciente,
+                    //    codigoOrden: "",
+                    //    tipoRegistro: TipoRegistro
+                    //};
+                    var parametes = '?idPaciente=' + recepcionCdc.IdPaciente +
+                        '&NroDocumento=' + recepcionCdc.NroDocumento +
+                        '&Nombre=' + nombrePaciente +
+                        '&codigoOrden=' + codigoOrden +
+                        '&tipoRegistro=' + TipoRegistro;
+
+                    window.location = URL_BASE + "Orden/New" + parametes;
+
+                    //fetch('/Orden/New', {
+                    //    method: 'POST',
+                    //    headers: {
+                    //        'Content-Type': 'application/json'
+                    //    },
+                    //    body: JSON.stringify(datosEnviar)
+                    //})
+                    //    .then(response => response.json())
+                    //    .then(data => {
+                    //        console.log('Respuesta del controller:', data);
+                    //    })
+                    //    .catch(error => console.error('Error:', error));
                 },
                 error: function (xhr, status, error) {
 
