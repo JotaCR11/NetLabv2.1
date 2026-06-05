@@ -553,6 +553,11 @@ namespace Model
         public string TipoRegistro { get; set; }
         public int IdEstablecimiento { get; set; }
         public string Establecimiento { get; set; }
+        public int idMaterial { get; set; }
+        public int idPresentacion { get; set; }
+        public string glosa { get; set; }
+        public int idReactivo { get; set; }
+        public decimal volumen { get; set; }
     }
 }
 

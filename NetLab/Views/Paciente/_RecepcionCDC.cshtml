@@ -9,6 +9,11 @@
 <input type="hidden" id="cod_tipo_doc_pac" value="@Model.TipoDocumento" />
 <input type="hidden" id="nro_doc_pac" value="@Model.NroDocumento" />
 <input type="hidden" id="NombrePaciente" value="@Model.Nombres" />
+<input type="hidden" id="IdMaterial" />
+<input type="hidden" id="IdPresentacion" />
+<input type="hidden" id="glosa" />
+<input type="hidden" id="IdReactivo" />
+<input type="hidden" id="volumen" />
 <br />
 <div class="form-group" style="display:flex; align-items:center; gap:10px;">
     <label for="ddlEnfermedad" style="margin:0; min-width:100px;">
@@ -132,10 +137,17 @@
                 idTipoMuestra: IdTipoMuestra
             },
             success: function (response) {
-                debugger;
-                /*var data = JSON.parse(response);*/
-                var material = response;
                 
+                var material = response;
+                material.forEach(function (item) {
+                    debugger;
+                    $("#IdMaterial").val(item.idMaterial);
+                    $("#idPresentacion").val(item.idPresentacion);
+                    $("#glosa").val(item.glosa);
+                    $("#idReactivo").val(item.idReactivo);
+                    $("#volumen").val(item.volumen);
+                });
+                          
             },
             error: function (xhr, status, error) {
                 console.log(error);

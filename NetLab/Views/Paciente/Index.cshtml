@@ -410,9 +410,14 @@ else
             var IdPaciente = $('#IdPaciente').val();
             var TipoRegistro = $('#textoRegistro').val();
             var nombrePaciente = $('#NombrePaciente').val();
-            var codigoOrden = '';
             var IdEstablecimiento = $('#IdEstablecimiento').val();
             var CodigoUnicoCdc = $('#CodigoUnicoCdc').val();
+            var IdMaterial = $('#IdMaterial').val();
+            var idPresentacion = $('#idPresentacion').val();
+            var glosa = $('#glosa').val();
+            var idReactivo = $('#idReactivo').val();
+            var volumen = $('#volumen').val();
+
 
             if (IdEnfermedad == "0" || IdEnfermedad == "") {
                 alert('Seleccione la enfermedad', 'Alerta');
@@ -449,7 +454,12 @@ else
                 CodigoUnico: CodigoUnico,
                 TipoRegistro: TipoRegistro,
                 IdEstablecimiento: IdEstablecimiento,
-                Establecimiento: CodigoUnicoCdc
+                Establecimiento: CodigoUnicoCdc,
+                idMaterial: IdMaterial,
+                idPresentacion: idPresentacion,
+                glosa: glosa,
+                idReactivo: idReactivo,
+                volumen: volumen
             }
 
             $.ajax({
@@ -459,33 +469,11 @@ else
                 data: JSON.stringify(recepcionCdc),
                 success: function (response) {
                     debugger;
-                    //const datosEnviar = {
-                    //    idPaciente: recepcionCdc.IdPaciente,
-                    //    NroDocumento: recepcionCdc.NroDocumento,
-                    //    Nombre: nombrePaciente,
-                    //    codigoOrden: "",
-                    //    tipoRegistro: TipoRegistro
-                    //};
                     var parametes = '?idPaciente=' + recepcionCdc.IdPaciente +
                         '&NroDocumento=' + recepcionCdc.NroDocumento +
-                        '&Nombre=' + nombrePaciente +
-                        '&codigoOrden=' + codigoOrden +
-                        '&tipoRegistro=' + TipoRegistro;
+                        '&Nombre=' + nombrePaciente;
 
                     window.location = URL_BASE + "Orden/New" + parametes;
-
-                    //fetch('/Orden/New', {
-                    //    method: 'POST',
-                    //    headers: {
-                    //        'Content-Type': 'application/json'
-                    //    },
-                    //    body: JSON.stringify(datosEnviar)
-                    //})
-                    //    .then(response => response.json())
-                    //    .then(data => {
-                    //        console.log('Respuesta del controller:', data);
-                    //    })
-                    //    .catch(error => console.error('Error:', error));
                 },
                 error: function (xhr, status, error) {
 

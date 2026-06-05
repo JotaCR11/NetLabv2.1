@@ -650,7 +650,8 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult AddExamen(int idLaboratorio, int idEnfermedad, string idExamen, int idTipoMuestra, string fechaColeccion,
                                       string horaColeccion, int idMaterial, bool noPrecisaVolumen, decimal volumen, int cantidad, int tipoMaterial,
-                                      string fechaEnvio, string horaEnvio, int IdProyecto, string DcObligatorio = null, bool RechazoObligatorio = false)
+                                      string fechaEnvio, string horaEnvio, int IdProyecto, string DcObligatorio = null, bool RechazoObligatorio = false,
+                                      string RecepcionCDC = null)
         {
             //ENFERMEDADES AGREGADAS
             var enfermedadListAgregados = new List<Enfermedad>();
@@ -675,7 +676,11 @@ namespace NetLab.Controllers
             var laboratorioBl = new LaboratorioBl();
             var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
 
-
+            var recepcionCDC = new RecepcionCdc();
+            if (Session["recepcionCdc"] != null)
+            {
+                recepcionCDC = (RecepcionCdc)Session["recepcionCdc"];
+            }
 
             //LABORATORIO
             if ((List<LaboratorioVMSelect>)Session["laboratorioList"] == null)
@@ -739,7 +744,7 @@ namespace NetLab.Controllers
                 x.Enfermedad.idEnfermedad == idEnfermedad &&
                 x.IdTipoMuestra == idTipoMuestra);
 
-            if (ordenExamen == null)
+            if (ordenExamen == null || recepcionCDC.page == "cdc")
             {
                 ordenExamen = new OrdenExamen
                 {
@@ -764,7 +769,7 @@ namespace NetLab.Controllers
                 ordenExamen.nroMuestra = nroMuestra;
                 ordenExamen.idPaciente = idPaciente;
                 /***********************************************************************************************/
-                if (ordenMuestra == null)
+                if (ordenMuestra == null || recepcionCDC.page == "cdc")
                 {
                     ordenMuestra = new OrdenMuestra
                     {
@@ -1762,124 +1767,94 @@ namespace NetLab.Controllers
             if (Session["recepcionCdc"] != null)
             {
                 orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
-                Session["recepcionCdc"] = null;
+                //Session["recepcionCdc"] = null;
 
-                int idLaboratorio = EstablecimientoSeleccionado.IdEstablecimiento;
+                StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
+
+                //int idLaboratorio = EstablecimientoSeleccionado.IdEstablecimiento;
                 int idEnfermedad = orden.recepcionCdc.IdEnfermedad;
                 string idExamen = orden.recepcionCdc.IdExamen.ToString();
-                int idTipoMuestra = orden.recepcionCdc.IdTipomuestra;
+                //int idTipoMuestra = orden.recepcionCdc.IdTipomuestra;
 
-                DateTime fecha = Convert.ToDateTime(orden.recepcionCdc.FechaNotificacion);
-                string fechaColeccion = fecha.ToString("dd/MM/yyyy");
+                //DateTime fecha = Convert.ToDateTime(orden.recepcionCdc.FechaNotificacion);
+                //string fechaColeccion = fecha.ToString("dd/MM/yyyy");
 
-                DateTime now = DateTime.Now;
-                string horaColeccion = now.ToString("HH:mm");
+                //DateTime now = DateTime.Now;
+                //string horaColeccion = now.ToString("HH:mm");
 
-                int idMaterial = 0;
-                bool noPrecisaVolumen = false; 
-                decimal volumen = 0;
-                int cantidad = 0;
-                int tipoMaterial = 0;
-                string fechaEnvio = fechaColeccion;
-                string horaEnvio = horaColeccion;
-                int IdProyecto = 1;
-                string DcObligatorio = null; 
-                bool RechazoObligatorio = false;
+                //int idMaterial = orden.recepcionCdc.idMaterial;
+                //bool noPrecisaVolumen = false; 
+                //decimal volumen = orden.recepcionCdc.volumen;
+                //int cantidad = 1;
+                //int tipoMaterial = 1;
+                //string fechaEnvio = fechaColeccion;
+                //string horaEnvio = horaColeccion;
+                //int IdProyecto = 1;
+                //string DcObligatorio = null; 
+                //bool RechazoObligatorio = false;
 
                 var enfermedadList = new List<Enfermedad>();
                 enfermedadList.Add(new Enfermedad
                 {
-                    idEnfermedad = idEnfermedad
+                    idEnfermedad = idEnfermedad,
+                    nombre = orden.recepcionCdc.NombreEnfermedad
                 });
                 Session["enfermedadList"] = enfermedadList;
 
                 var examenList = new List<Examen>();
                 examenList.Add(new Examen
                 {
-                    idExamen = Guid.Parse(idExamen)
+                    idExamen = Guid.Parse(idExamen),
+                    nombre = orden.recepcionCdc.NombreExamen
                 });
                 Session["examenList"] = examenList;
 
                 var tipoMuestraList = new List<TipoMuestra>();
-                tipoMuestraList.Add(new TipoMuestra
-                {
-                    idTipoMuestra = idTipoMuestra
-                });
                 Session["tipoMuestraList"] = tipoMuestraList;
 
-                var materialList = new List<Material>();
-                materialList.Add(new Material
-                {
-                    idMaterial = idMaterial
-                });
-                Session["materialList"] = materialList;
-
-                return RedirectToAction("AddExamen", new
-                {
-                    idLaboratorio = idLaboratorio,
-                    idEnfermedad = idEnfermedad,
-                    idExamen = idExamen,
-                    idTipoMuestra = idTipoMuestra,
-                    fechaColeccion = fechaColeccion,
-                    horaColeccion = horaColeccion,
-                    idMaterial = idMaterial,
-                    noPrecisaVolumen = false,
-                    volumen = volumen,
-                    cantidad = cantidad,
-                    tipoMaterial = tipoMaterial,
-                    fechaEnvio = fechaEnvio,
-                    horaEnvio = horaEnvio,
-                    IdProyecto = IdProyecto,
-                    DcObligatorio = DcObligatorio,
-                    RechazoObligatorio = RechazoObligatorio
-            });
-
-                ////Exámenes 
-                //orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
-                //Session["recepcionCdc"] = null;
-
-                //orden.ordenExamenList = new List<OrdenExamen>();
-                //orden.ordenMuestraList = new List<OrdenMuestra>();
-
-                //orden.ordenExamenList.Add(new OrdenExamen
-                //{
-                //    Enfermedad = new Enfermedad
-                //    {
-                //        idEnfermedad = orden.recepcionCdc.IdEnfermedad,
-                //        nombre = orden.recepcionCdc.NombreEnfermedad,
-                //    },
-                //    Examen = new Examen
-                //    {
-                //        idExamen = orden.recepcionCdc.IdExamen,
-                //        nombre = orden.recepcionCdc.NombreExamen,
-                //        PruebaRapida = 0
-                //    },
-                //    ordenMuestraList = new List<OrdenMuestra>
-                //    {
-                //        new OrdenMuestra
-                //        {
-                //            idTipoMuestra = orden.recepcionCdc.IdTipomuestra,
-                //            TipoMuestra = new TipoMuestra
-                //            {
-                //                nombre = orden.recepcionCdc.TipoMuestra
-                //            }
-                //        }
-                //    }
-                //});
-
-                ////Muestra
-                //orden.ordenMuestraList.Add(new OrdenMuestra
-                //{
-                //    fechaColeccionToString = orden.recepcionCdc.FechaNotificacion,
-                //    idTipoMuestra = orden.recepcionCdc.IdTipomuestra,
-                //    TipoMuestra = new TipoMuestra
-                //    {
-                //        nombre = orden.recepcionCdc.TipoMuestra
-                //    }
-                //});
+                //Session["recepcionCdc"] = orden.recepcionCdc;
             }
             return View(orden);
             //return View(nuevaOrden);
+        }
+
+        public ActionResult EjecutaAddExamen()
+        {
+            var cdc = new RecepcionCdc();
+            string _fechaColeccion = "";
+            string _horaColeccion = "";
+
+            if (Session["recepcionCdc"] != null)
+            {              
+                cdc = (RecepcionCdc)Session["recepcionCdc"];
+                //Session["recepcionCdc"] = null;
+                DateTime fecha = Convert.ToDateTime(cdc.FechaNotificacion);
+                string fechaColeccion = fecha.ToString("dd/MM/yyyy");
+                _fechaColeccion = fechaColeccion;
+
+                DateTime now = DateTime.Now;
+                string horaColeccion = now.ToString("HH:mm");
+                _horaColeccion = horaColeccion;
+            }
+            return RedirectToAction("AddExamen", new
+            {
+                idLaboratorio = cdc.IdEstablecimiento,
+                idEnfermedad = cdc.IdEnfermedad,
+                idExamen = cdc.IdExamen,
+                idTipoMuestra = cdc.IdTipomuestra,
+                fechaColeccion = _fechaColeccion,
+                horaColeccion = _horaColeccion,
+                idMaterial = cdc.idMaterial,
+                noPrecisaVolumen = false,
+                volumen = cdc.volumen,
+                cantidad = 1,
+                tipoMaterial = 1,
+                fechaEnvio = _fechaColeccion,
+                horaEnvio = _horaColeccion,
+                IdProyecto = 1,
+                DcObligatorio = false,
+                RechazoObligatorio = false
+            });
         }
 
         /// <summary>
@@ -4629,7 +4604,7 @@ namespace NetLab.Controllers
             MaterialBl materialBl = new MaterialBl();
             List<Material> materialList = materialBl.GetMaterialesByIdTipoMuestra(idTipoMuestra);
             ViewBag.MaterialPorDefecto = materialList.Any() ? materialList.First().idMaterial : 0;
-            this.Session["materialList"] = materialList;
+            Session["materialList"] = materialList;
             return Json(materialList, JsonRequestBehavior.AllowGet);
         }
     }
