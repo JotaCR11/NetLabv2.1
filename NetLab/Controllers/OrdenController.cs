@@ -1628,7 +1628,7 @@ namespace NetLab.Controllers
         /// <param name="codigoOrden"></param>
         /// <param name="tipoRegistro"></param>
         /// <returns></returns>
-        public ActionResult New(String idPaciente, String NroDocumento, String Nombre, String codigoOrden, int? tipoRegistro, bool? recepcionTbc)
+        public ActionResult New(String idPaciente, String NroDocumento, String Nombre, String codigoOrden, int? tipoRegistro, bool? recepcionTbc, string Page)
         {
             DelSessionOrden();
             Session["idPaciente"] = idPaciente;
@@ -1762,37 +1762,14 @@ namespace NetLab.Controllers
                 orden.enfermedadList = tmporden.enfermedadList;
 
                 return View("NewTb", orden);
-            }
+            }      
 
-            if (Session["recepcionCdc"] != null)
+            if (!string.IsNullOrEmpty(Page))
             {
                 orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
-                //Session["recepcionCdc"] = null;
-
                 StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
-
-                //int idLaboratorio = EstablecimientoSeleccionado.IdEstablecimiento;
                 int idEnfermedad = orden.recepcionCdc.IdEnfermedad;
                 string idExamen = orden.recepcionCdc.IdExamen.ToString();
-                //int idTipoMuestra = orden.recepcionCdc.IdTipomuestra;
-
-                //DateTime fecha = Convert.ToDateTime(orden.recepcionCdc.FechaNotificacion);
-                //string fechaColeccion = fecha.ToString("dd/MM/yyyy");
-
-                //DateTime now = DateTime.Now;
-                //string horaColeccion = now.ToString("HH:mm");
-
-                //int idMaterial = orden.recepcionCdc.idMaterial;
-                //bool noPrecisaVolumen = false; 
-                //decimal volumen = orden.recepcionCdc.volumen;
-                //int cantidad = 1;
-                //int tipoMaterial = 1;
-                //string fechaEnvio = fechaColeccion;
-                //string horaEnvio = horaColeccion;
-                //int IdProyecto = 1;
-                //string DcObligatorio = null; 
-                //bool RechazoObligatorio = false;
-
                 var enfermedadList = new List<Enfermedad>();
                 enfermedadList.Add(new Enfermedad
                 {
@@ -1811,11 +1788,12 @@ namespace NetLab.Controllers
 
                 var tipoMuestraList = new List<TipoMuestra>();
                 Session["tipoMuestraList"] = tipoMuestraList;
-
-                //Session["recepcionCdc"] = orden.recepcionCdc;
+            }
+            else
+            {
+                Session["recepcionCdc"] = null;
             }
             return View(orden);
-            //return View(nuevaOrden);
         }
 
         public ActionResult EjecutaAddExamen()
@@ -2771,6 +2749,12 @@ namespace NetLab.Controllers
                 if (this.Session["ordenExamenListAgregados"] != null)
                 {
                     ordenExamenListAgregados = (List<OrdenExamen>)this.Session["ordenExamenListAgregados"];
+
+                    ordenExamenListAgregados = ordenExamenListAgregados?
+                    .Skip(Math.Max(0, ordenExamenListAgregados.Count - 1))
+                    .ToList()
+                    ?? new List<OrdenExamen>();
+
                 }
                 if (nroMuestra != null)
                 {
@@ -2792,6 +2776,11 @@ namespace NetLab.Controllers
                 if (Session["ordenMuestraListAgregados"] != null && ((List<OrdenMuestra>)Session["ordenMuestraListAgregados"]).Count > 0)
                 {
                     ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
+
+                    ordenMuestraListAgregados = ordenMuestraListAgregados?
+                    .Skip(Math.Max(0, ordenMuestraListAgregados.Count - 1))
+                    .ToList()
+                    ?? new List<OrdenMuestra>();
 
                     foreach (var ordenMuestra in ordenMuestraListAgregados)
                     {
@@ -2877,6 +2866,12 @@ namespace NetLab.Controllers
                 if (this.Session["ordenMaterialListAgregados"] != null)
                 {
                     ordenMaterialListAgregados = (List<OrdenMaterial>)this.Session["ordenMaterialListAgregados"];
+
+                    ordenMaterialListAgregados = ordenMaterialListAgregados?
+                    .Skip(Math.Max(0, ordenMaterialListAgregados.Count - 1))
+                    .ToList()
+                    ?? new List<OrdenMaterial>();
+
                     for (int i = 0; i < ordenMaterialListAgregados.Count; i++)
                     {
                         var idRow = ordenMaterialListAgregados[i].idOrdenMaterial;

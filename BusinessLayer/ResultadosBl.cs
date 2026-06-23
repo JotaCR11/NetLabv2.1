@@ -494,8 +494,6 @@ namespace BusinessLayer
         }
         public DatoNotiwebNetlab GetDatoNotiwebNetlabs(RecepcionCdc recepcionCdc)
         {
-            DatoNotiwebNetlab datoNotiwebNetlab = new DatoNotiwebNetlab();
-
             using (var dal = new ResultadosDal())
             {
                 return dal.GetDatoNotiwebNetlabs(recepcionCdc);

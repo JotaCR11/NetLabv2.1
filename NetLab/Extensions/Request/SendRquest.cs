@@ -620,18 +620,30 @@ namespace NetLab.Extensions.Request
         {
             try
             {
-                using (var client = new HttpClient())
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+
+                string uriBase = ConfigurationManager.AppSettings["CdcUriBase"];
+                string urlRegistro = ConfigurationManager.AppSettings["URLGetRegistroNotiweb"];
+
+                using (var cliente = new HttpClient())
                 {
-                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | SecurityProtocolType.Tls11 | SecurityProtocolType.Tls | SecurityProtocolType.Ssl3;
-                    string uribase = ConfigurationManager.AppSettings["CdcUriBase"].ToString();
-                    string URLRegistraFicha = ConfigurationManager.AppSettings["URLGetRegistroNotiweb"].ToString();
-                    var cliente = new HttpClient();
-                    cliente.BaseAddress = new Uri(uribase);
-                    cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-                    var _data = JsonConvert.SerializeObject(data);
-                    var content = new StringContent(_data, Encoding.UTF8, "application/json");
-                    var response = cliente.PostAsync(URLRegistraFicha, content).Result;
-                    return response;
+                    cliente.BaseAddress = new Uri(uriBase);
+
+                    cliente.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", token);
+
+                    string url = string.Format(
+                        "{0}?semana_diag={1}&anio_diag={2}&cod_e_salud={3}&cod_diag={4}&cod_tipo_doc_pac={5}&nro_doc_pac={6}",
+                        urlRegistro,
+                        Uri.EscapeDataString(data.semana_diag ?? ""),
+                        Uri.EscapeDataString(data.anio_diag ?? ""),
+                        Uri.EscapeDataString(data.cod_e_salud ?? ""),
+                        Uri.EscapeDataString(data.cod_diag ?? ""),
+                        Uri.EscapeDataString(data.cod_tipo_doc_pac ?? ""),
+                        Uri.EscapeDataString(data.nro_doc_pac ?? "")
+                    );
+
+                    return cliente.GetAsync(url).Result;
                 }
             }
             catch (Exception ex)

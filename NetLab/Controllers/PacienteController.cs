@@ -1462,7 +1462,7 @@ namespace NetLab.Controllers
                     semana_diag = ObtenerSemanaEpidemiologica(DateTime.Parse(recepcionCdc.FechaNotificacion)).ToString(),
                     anio_diag = recepcionCdc.FechaNotificacion.Substring(0, 4),
                     cod_e_salud = recepcionCdc.CodigoUnico,
-                    cod_diag = "A97.0",
+                    cod_diag = "A97.1",
                     cod_tipo_doc_pac = recepcionCdc.TipoDocumento.ToString(),
                     nro_doc_pac = recepcionCdc.NroDocumento
                 };
@@ -1472,7 +1472,21 @@ namespace NetLab.Controllers
 
                 if (result.statusCode == 200)
                 {
-                    resultado.RegistroDatoNotiwebNetlab(result.data);
+                    if (result.data != null)
+                    {
+                        result.data.cod_estab_salud_est = recepcionCdc.CodigoUnico;
+                        result.data.fecha_ini_sint = FormatoFechaCDC(result.data.fecha_ini_sint);
+                        result.data.fecha_not = FormatoFechaCDC(result.data.fecha_not);
+
+                        resultado.RegistroDatoNotiwebNetlab(result.data);
+                    }
+                    else
+                    {
+                        recepcionCdc.ApiResponseToken = new ApiResponseTokenCDC()
+                        {
+                            message = result.message
+                        };    
+                    }
                 }
             }
             return Json(recepcionCdc, JsonRequestBehavior.AllowGet); ;
@@ -1489,6 +1503,13 @@ namespace NetLab.Controllers
                 CalendarWeekRule.FirstFourDayWeek,
                 DayOfWeek.Sunday
             );
+        }
+
+        public string FormatoFechaCDC(string fecha)
+        {
+            fecha = fecha.Substring(0, 10);
+            DateTime fechaDateTime = DateTime.ParseExact(fecha, "MM/dd/yyyy", CultureInfo.InvariantCulture);
+            return fechaDateTime.ToString("yyyy-MM-dd");
         }
     }
 }

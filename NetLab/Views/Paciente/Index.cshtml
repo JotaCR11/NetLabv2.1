@@ -417,7 +417,10 @@ else
             var glosa = $('#glosa').val();
             var idReactivo = $('#idReactivo').val();
             var volumen = $('#volumen').val();
-
+            debugger;
+            if (TipoDocumento.length == 1) {
+                TipoDocumento = '0' + TipoDocumento;
+            }
 
             if (IdEnfermedad == "0" || IdEnfermedad == "") {
                 alert('Seleccione la enfermedad', 'Alerta');
@@ -469,9 +472,11 @@ else
                 data: JSON.stringify(recepcionCdc),
                 success: function (response) {
                     debugger;
+                    var data = response;
                     var parametes = '?idPaciente=' + recepcionCdc.IdPaciente +
                         '&NroDocumento=' + recepcionCdc.NroDocumento +
-                        '&Nombre=' + nombrePaciente;
+                        '&Nombre=' + nombrePaciente + 
+                        '&Page=' + recepcionCdc.page;
 
                     window.location = URL_BASE + "Orden/New" + parametes;
                 },

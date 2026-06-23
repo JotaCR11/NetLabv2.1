@@ -447,10 +447,10 @@ namespace Model
         public string protegido_diag { get; set; }
         public string tipo_muestra_diag { get; set; }
         public string gestante_diag { get; set; }
-        public DateTime fecha_ini_sint { get; set; }
+        public string fecha_ini_sint { get; set; }
         public string fecha_ini_def { get; set; }
         public string cod_dengue_def { get; set; }
-        public DateTime fecha_not { get; set; }
+        public string fecha_not { get; set; }
         public string codigo_cdc { get; set; }
         public string codigo_Extrerno { get; set; }
         public string codigoOrden { get; set; }
@@ -540,7 +540,7 @@ namespace Model
     {
         public string page { get; set; }
         public Guid IdPaciente { get; set; }
-        public int TipoDocumento { get; set; }
+        public string TipoDocumento { get; set; }
         public string NroDocumento { get; set; }
         public int IdEnfermedad { get; set; }
         public string NombreEnfermedad { get; set; }
@@ -558,6 +558,7 @@ namespace Model
         public string glosa { get; set; }
         public int idReactivo { get; set; }
         public decimal volumen { get; set; }
+        public ApiResponseTokenCDC ApiResponseToken { get; set; }
     }
 }
 

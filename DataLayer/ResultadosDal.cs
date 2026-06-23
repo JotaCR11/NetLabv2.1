@@ -687,10 +687,10 @@ namespace DataLayer
                         protegido_diag = Converter.GetString(row, "protegido_diag"),
                         tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
                         gestante_diag = Converter.GetString(row, "gestante_diag"),
-                        fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint"),
+                        fecha_ini_sint = Converter.GetString(row, "fecha_ini_sint"),
                         fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
                         cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
-                        fecha_not = Converter.GetDateTime(row, "fecha_not"),
+                        fecha_not = Converter.GetString(row, "fecha_not"),
                         codigo_cdc = Converter.GetString(row, "codigo_cdc"),
                         codigo_Extrerno = Converter.GetString(row, "codigo_INS"),
                         codigoOrden = Converter.GetString(row, "codigoOrden")
@@ -742,7 +742,7 @@ namespace DataLayer
         {
             var DatoNotiwebNetlab = new DatoNotiwebNetlab();
             var objCommand = GetSqlCommand("pNLS_ObtenerDatoNotiwebNetlab");
-            InputParameterAdd.Int(objCommand, "cod_tipo_doc_pac", recepcionCdc.TipoDocumento);
+            InputParameterAdd.Int(objCommand, "cod_tipo_doc_pac", Convert.ToInt32(recepcionCdc.TipoDocumento));
             InputParameterAdd.Varchar(objCommand, "nro_doc_pac", recepcionCdc.NroDocumento);
             InputParameterAdd.Varchar(objCommand, "cod_estab_salud_est", recepcionCdc.CodigoUnico);
             InputParameterAdd.Varchar(objCommand, "fecha_not", recepcionCdc.FechaNotificacion);
@@ -788,10 +788,10 @@ namespace DataLayer
                         protegido_diag = Converter.GetString(row, "protegido_diag"),
                         tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
                         gestante_diag = Converter.GetString(row, "gestante_diag"),
-                        fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint"),
+                        fecha_ini_sint = Converter.GetString(row, "fecha_ini_sint"),
                         fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
                         cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
-                        fecha_not = Converter.GetDateTime(row, "fecha_not"),
+                        fecha_not = Converter.GetString(row, "fecha_not"),
                         codigo_cdc = Converter.GetString(row, "codigo_cdc"),
                         codigo_Extrerno = Converter.GetString(row, "codigo_INS")
                     };
@@ -802,7 +802,7 @@ namespace DataLayer
 
         public void RegistroDatoNotiwebNetlab(DatoNotiwebNetlab dato)
         {
-            var objCommand = GetSqlCommand("pNLS_ObtenerDatoNotiwebNetlab");
+            var objCommand = GetSqlCommand("pNLI_RegistroDatoNotiwebNetlab");
             InputParameterAdd.Varchar(objCommand, "cod_estab_salud_est", dato.cod_estab_salud_est);
             InputParameterAdd.Varchar(objCommand, "cod_tipo_doc_pac", dato.cod_tipo_doc_pac);
             InputParameterAdd.Varchar(objCommand, "nro_doc_pac", dato.nro_doc_pac);
@@ -838,10 +838,10 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "protegido_diag", dato.protegido_diag);
             InputParameterAdd.Varchar(objCommand, "tipo_muestra_diag", dato.tipo_muestra_diag);
             InputParameterAdd.Varchar(objCommand, "gestante_diag", dato.gestante_diag);
-            InputParameterAdd.DateTime(objCommand, "fecha_ini_sint", dato.fecha_ini_sint);
+            InputParameterAdd.Varchar(objCommand, "fecha_ini_sint", dato.fecha_ini_sint);
             InputParameterAdd.Varchar(objCommand, "fecha_ini_def", dato.fecha_ini_def);
             InputParameterAdd.Varchar(objCommand, "cod_dengue_def", dato.cod_dengue_def);
-            InputParameterAdd.DateTime(objCommand, "fecha_not", dato.fecha_not);
+            InputParameterAdd.Varchar(objCommand, "fecha_not", dato.fecha_not);
             InputParameterAdd.Varchar(objCommand, "codigo_cdc", dato.codigo_cdc);
             ExecuteNonQuery(objCommand);
         }
