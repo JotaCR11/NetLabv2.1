@@ -408,7 +408,10 @@
 
                                 @if (!string.IsNullOrEmpty(xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4117").Select(x => x.Glosa).DefaultIfEmpty("").First()))
                                 {
-                                    <td colspan="10" align="left">@xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4117").Select(x => x.Glosa).DefaultIfEmpty("").First()</td>
+                                    <td colspan="10" align="left">
+                                        @xresultado.Where(x => x.IdAnalitoOpcionResultado.ToString() == "4117").Select(x => x.Glosa).DefaultIfEmpty("").First():
+                                        @xresultado.Where(x => x.IdAnalitoOpcionParent == "4117").Select(x => x.Glosa).DefaultIfEmpty("").First()
+                                    </td>
                                 }
                                 else
                                 {
