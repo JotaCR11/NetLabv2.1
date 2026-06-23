@@ -737,6 +737,13 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "codigo_INS", codigo_INS);
             ExecuteNonQuery(objCommand);
         }
+        public void ConsultaDatoClinicoNotiwebNetlab(string codigoOrden)
+        {
+            var objCommand = GetSqlCommand("pNLS_ObtieneDCInteroperabilidadCDC");
+            InputParameterAdd.Varchar(objCommand, "codigoOrden", codigoOrden);
+
+            ExecuteNonQuery(objCommand);
+        }
     }
 
 }

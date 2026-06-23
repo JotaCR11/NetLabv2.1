@@ -479,6 +479,7 @@ namespace Model
     {
         public DatoNotiwebNetlab datoNotiwebNetlab { get; set; }
         public DatoResultadoNotiwebNetlab datoResultadoNotiwebNetlab { get; set; }
+        public DatoClinicoNotiwebNetlab datoClinicoNotiwebNetlab { get; set; }
     }
     [Serializable]
     public class ApiResponseTokenCDC
@@ -522,6 +523,12 @@ namespace Model
         public string message { get; set; }
         public DatoNotiwebNetlab data { get; set; }
         public object errors { get; set; }
+    }
+    [Serializable]
+    public class DatoClinicoNotiwebNetlab
+    {
+        public string id { get; set; }
+        public string valor { get; set; }
     }
 }
 
