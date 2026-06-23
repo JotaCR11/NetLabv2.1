@@ -206,7 +206,7 @@ namespace NetLab.Controllers
             var paciente = new Paciente();
             var pacienteDal = new PacienteDal();
             Boolean reniec = pacienteDal.EstadoReniec();
-            paciente.EstadoReniec = reniec;
+            paciente.EstadoReniec = true;// reniec;
 
             //Juan Muga
             //var pacienteList = pacienteBl.getPacientes(pageNumber, numRegPorPagima, tipoDocumentoCriteria, nroDocumentoCriteria);
@@ -657,7 +657,7 @@ namespace NetLab.Controllers
             else if (paciente.tipoSeguroSalud == 9 && (paciente.otroSeguroSalud == null || paciente.otroSeguroSalud.Trim().Length == 0))
             {
                 ModelState.AddModelError(String.Empty, "Ingrese el Tipo de Seguro Salud");
-            }
+            }  
             else if (!FechaNacimientoValida(paciente.FechaNacimiento))
             {
                 ModelState.AddModelError(String.Empty, "La fecha de nacimiento no puede ser mayor o igual a la fecha actual.");

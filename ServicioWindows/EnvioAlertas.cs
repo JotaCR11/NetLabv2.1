@@ -78,8 +78,8 @@ namespace ServicioWindows
                 SmtpClient servidor = new SmtpClient();
                 MailMessage msg = new MailMessage();
                 string correo, contraseña, server;
-                correo = "respuestanetlabv2@ins.gob.pe";//"soportenetlabv2@gmail.com";//"netlab@ins.gob.pe";//WebConfigurationManager.AppSettings["Correo"];
-                contraseña = "1n$R3Spu3st4.2o2o$";//"s0p0rt3NetL@v2";// WebConfigurationManager.AppSettings["Cclave"];
+                correo = "avisosinformaticos@ins.gob.pe";//"soportenetlabv2@gmail.com";//"netlab@ins.gob.pe";//WebConfigurationManager.AppSettings["Correo"];
+                contraseña = "N3tL@v#S3gUR1d@d";//"s0p0rt3NetL@v2";// WebConfigurationManager.AppSettings["Cclave"];
                 server = "mailserver.ins.gob.pe";//"smtp.gmail.com";// WebConfigurationManager.AppSettings["ServidorCorreo"];
                 msg.From = new System.Net.Mail.MailAddress(correo);
                 msg.To.Add(Destinatario);

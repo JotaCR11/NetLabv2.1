@@ -491,5 +491,21 @@ namespace BusinessLayer
                 dal.UpdateCodigoCDCInteriperabilidad(codigo_cdc, codigo_INS);
             }
         }
+        public DatoClinicoNotiwebNetlab ConsultaDatoClinico(string codigoOrden)
+        {
+            DatoClinicoNotiwebNetlab datoClinicoNotiwebNetlab = null;
+            //try
+            //{
+            //    using (var dal = new ResultadosDal())
+            //    {
+            //        datoClinicoNotiwebNetlab = dal.ConsultaDatoClinicoNotiwebNetlab(codigoOrden);
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    new Error { descripcion = ex.StackTrace, codigoerror = 400 };
+            //}
+            return datoClinicoNotiwebNetlab;
+        }
     }
 }
