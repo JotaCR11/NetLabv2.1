@@ -12,21 +12,23 @@ namespace Framework.DAL.Settings
 
         protected DalSettingsBase(string ConnectionStringAttributeDev, string ConnectionStringAttributeQA, string ConnectionStringAttributeProd, string commandTimeoutAttributeName)
         {
-            var section = (ConnectionStringsSection)ConfigurationManager.GetSection("connectionStrings");
-                
-            if (GetSetting<string>(ConnectionStringAttributeDev) == "true")
-            {
-                _connectionString = section.ConnectionStrings["DefaultConnectionDev"].ConnectionString;
-            }
-            else if (GetSetting<string>(ConnectionStringAttributeQA) == "true")
-            {
-                _connectionString = section.ConnectionStrings["DefaultConnectionQA"].ConnectionString;
-            }
-            else if (GetSetting<string>(ConnectionStringAttributeProd) == "true")
-            {
-                _connectionString = section.ConnectionStrings["DefaultConnectionProd"].ConnectionString;
-            }
-            
+
+            _connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            //var section = (ConnectionStringsSection)ConfigurationManager.GetSection("connectionStrings");
+
+            //if (GetSetting<string>(ConnectionStringAttributeDev) == "true")
+            //{
+            //    _connectionString = section.ConnectionStrings["DefaultConnectionDev"].ConnectionString;
+            //}
+            //else if (GetSetting<string>(ConnectionStringAttributeQA) == "true")
+            //{
+            //    _connectionString = section.ConnectionStrings["DefaultConnectionQA"].ConnectionString;
+            //}
+            //else if (GetSetting<string>(ConnectionStringAttributeProd) == "true")
+            //{
+            //    _connectionString = section.ConnectionStrings["DefaultConnectionProd"].ConnectionString;
+            //}
+
             try
             {
                 _commandTimeoutInSeconds = GetSetting<int>(commandTimeoutAttributeName);

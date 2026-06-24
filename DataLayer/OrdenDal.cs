@@ -3404,8 +3404,8 @@ namespace DataLayer
         public List<EnfermedadResultados> OrdenConsultaResultadoCovid(int idUsuario, Guid idPaciente)
         {
             var listaOrdenes = new List<EnfermedadResultados>();
-            var cnn = ConfigurationManager.AppSettings["cnn"];
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_OrdenesConsultaResultadosCovid", conexion))
                 {
@@ -3522,8 +3522,8 @@ namespace DataLayer
         public List<Enfermedad> GetListaEnfermedadByLaboratorio(int idLaboratorio)
         {
             var listaEnfermedad = new List<Enfermedad>();
-            var cnn = ConfigurationManager.AppSettings["cnn"]; ;
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_EnfermedadByEstablecimiento", conexion))
                 {
@@ -3966,8 +3966,8 @@ namespace DataLayer
         public List<ConsultaDatoCitologia> GetListaDatosCitologia(int tipo, DateTime fechaDesde, DateTime fechaHasta, int IdLaboratorioDestino)
         {
             var listaConsultaDatoCitologia = new List<ConsultaDatoCitologia>();
-            var cnn = ConfigurationManager.AppSettings["cnn"]; 
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_DescargaBaseCitologia", conexion))
                 {
@@ -4055,8 +4055,8 @@ namespace DataLayer
         public List<Enfermedad> ListaEnfermedadOci()
         {
             var listaenfermedad = new List<Enfermedad>();
-            var cnn = ConfigurationManager.AppSettings["cnn"];
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("ListaEnfermedadOci", conexion))
                 {
@@ -4096,8 +4096,8 @@ namespace DataLayer
         public List<Examen> ListaExamenOci(int idEnfermedad)
         {
             var listaexamen = new List<Examen>();
-            var cnn = ConfigurationManager.AppSettings["cnn"];
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("ListaExamenOci", conexion))
                 {
@@ -4138,8 +4138,8 @@ namespace DataLayer
         public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI(int esFechaRegistro, int idUsuario, string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
         {
             var listaOrdenes = new List<ConsultaDatosOCI_VIH>();
-            var cnn = ConfigurationManager.AppSettings["cnn"];
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_DescargaDatosNominalesOci", conexion))
                 {
