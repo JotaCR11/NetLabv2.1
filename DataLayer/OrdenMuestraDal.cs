@@ -48,17 +48,10 @@ namespace DataLayer
         {
             fechaDesde = new DateTime(fechaDesde.Year, fechaDesde.Month, fechaDesde.Day);
             fechaHasta = new DateTime(fechaHasta.Year, fechaHasta.Month, fechaHasta.Day);
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
 
-            }
             DataTable muestra = new DataTable();
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 //pNLS_OrdenMuestraByEstablecimiento
                 //pNLS_OrdenMuestraByEstablecimientoAndPaciente

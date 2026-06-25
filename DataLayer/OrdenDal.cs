@@ -1620,16 +1620,10 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "Semaforo", Semaforo);
 
             DataTable dataTable = Execute(objCommand);
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
 
-            }
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            DataTable muestra = new DataTable();
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_OrdenesConsultaExterna", conexion))
                 {
@@ -1762,16 +1756,10 @@ namespace DataLayer
             //}
             //localIP = GetIPAddress();
             var listaOrdenes = new List<OrdenIngresarResultadoVd>();
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
 
-            }
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            DataTable muestra = new DataTable();
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_OrdenesConsultaExterna", conexion))
                 {
@@ -2310,16 +2298,10 @@ namespace DataLayer
             int tipoOrden, int Semaforo, int idUsuario)
         {
             var listaOrdenes = new List<OrdenIngresarResultadoVd>();
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
 
-            }
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            DataTable muestra = new DataTable();
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaSemaforoResultados", conexion))
                 {
@@ -2510,16 +2492,10 @@ namespace DataLayer
         public List<MuestrasODKCoronavirus> GetOrdenesConsultaExternaODK()
         {
             var listaOrdenes = new List<MuestrasODKCoronavirus>();
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("ConnectionNetLabODK"))
-                {
-                    cnn = c.Name;
-                }
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
 
-            }
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            DataTable muestra = new DataTable();
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ObtenerDatosODK", conexion))
                 {
@@ -3218,16 +3194,10 @@ namespace DataLayer
         public List<ConsultaDatosOCI> ObtenerDatosNominalesCovidPorUsuarioOCI(int idUsuario, int tipofecha, string fechaDesde, string fechaHasta)
         {
             var listaOrdenes = new List<ConsultaDatosOCI>();
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
 
-            }
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            DataTable muestra = new DataTable();
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ObtenerDatosNominalesCovid", conexion))
                 {
@@ -3898,16 +3868,10 @@ namespace DataLayer
         public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI_VIH(int esFechaRegistro, int idUsuario, string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
         {
             var listaOrdenes = new List<ConsultaDatosOCI_VIH>();
-            var cnn = "";
-            foreach (ConnectionStringSettings c in System.Configuration.ConfigurationManager.ConnectionStrings)
-            {
-                if (c.Name.StartsWith("DefaultConnection"))
-                {
-                    cnn = c.Name;
-                }
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
 
-            }
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            DataTable muestra = new DataTable();
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_DescargaDatosNominalesOciVIHHEpatitis", conexion))
                 {
