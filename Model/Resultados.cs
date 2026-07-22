@@ -237,6 +237,7 @@ namespace Model
         public string uuid { get; set; }
         public string componente { get; set; }
         public string codigoOrden { get; set; }
+        public Paciente paciente { get; set; }
     }
     [Serializable]
     public class ResultadoPacienteTBC
@@ -244,6 +245,11 @@ namespace Model
         public string codigo_prueba_resultado { get; set; }
         public string estado_solicitud { get; set; }
         public string uuid { get; set; }
+        public string nroDocumento { get; set; }
+        public string nombres { get; set; }
+        public string apellidoPaterno { get; set; }
+        public string apellidoMaterno { get; set; }
+        public string fechaNacimiento { get; set; }
         public List<PacienteMuestraTBC> lista_prueba_muestra { get; set; }
         public Error validacion { get; set; }
         public ResultadoPacienteTBC()

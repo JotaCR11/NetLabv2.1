@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using BusinessLayer.DatoClinico;
 using System.Linq;
 using Newtonsoft.Json;
+using Encriptacion.Utilitario;
 //using Model.Entidades;
 
 namespace BusinessLayer
@@ -313,6 +314,18 @@ namespace BusinessLayer
                                 }
                             }
                             var dato = ListaTotal.Where(a => a.nombre_metodo == x.Key).First();
+
+                            //Encriptacion de Datos personales
+                            //Inicio
+                            string base64Key = "fi36EStzSyKQ2Sybz/qhfHm/FJDEalt+IzP8rr//cJU=";
+                            var crypto = new Util(base64Key);
+
+                            xmuestraPaciente.nroDocumento = crypto.Encrypt(dato.paciente.NroDocumento);
+                            xmuestraPaciente.nombres = crypto.Encrypt(dato.paciente.Nombres);
+                            xmuestraPaciente.apellidoPaterno = crypto.Encrypt(dato.paciente.ApellidoPaterno);
+                            xmuestraPaciente.apellidoMaterno = crypto.Encrypt(dato.paciente.ApellidoMaterno);
+                            xmuestraPaciente.fechaNacimiento = crypto.Encrypt(dato.paciente.NroDocumento);
+                            //Fin
 
                             xmuestraPaciente.codigo_prueba_resultado = dato.codigoOrden;
                             xmuestraPaciente.uuid = dato.uuid;

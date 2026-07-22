@@ -560,14 +560,28 @@ namespace DataLayer
         public List<PacienteMuestraTBCtotal> ResultadoPacienteSIGTB(Guid idOrdenExamen)
         {
             var list = new List<PacienteMuestraTBCtotal>();
+            var paciente = new Paciente();
             var objCommand = GetSqlCommand("Interoperabilidad.InterfazSIGTB_OrdenExamen");
             InputParameterAdd.Guid(objCommand, "idOrdenExamen", idOrdenExamen);
+            var ds = ExecuteDataSet(objCommand);
+            DataTable dataPaciente = ds.Tables[0];
+            DataTable dataResultados = ds.Tables[1];
 
-            DataTable dataTable = Execute(objCommand);
-            foreach (DataRow row in dataTable.Rows)
+            foreach (DataRow item in dataPaciente.Rows)
+            {
+                paciente.NroDocumento = Converter.GetString(item, "nroDocumento");
+                paciente.Nombres = Converter.GetString(item, "nombres");
+                paciente.ApellidoPaterno = Converter.GetString(item, "apellidoPaterno");
+                paciente.ApellidoMaterno = Converter.GetString(item, "apellidoMaterno");
+                paciente.FechaNacimiento = Converter.GetDateTime(item, "fechaNacimiento");
+            }
+
+
+            foreach (DataRow row in dataResultados.Rows)
             {
                 var resultados = new PacienteMuestraTBCtotal()
                 {
+                    paciente = paciente,
                     codigoOrden = Converter.GetString(row, "codigoOrden"),
                     uuid = Converter.GetString(row, "uuid"),
                     codigo_establecimiento = Converter.GetString(row, "codigo_establecimiento"),
