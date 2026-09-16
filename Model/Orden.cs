@@ -161,6 +161,7 @@ namespace Model
         public List<Guid> EditExam { get; set; }
         public List<int> cmbTipoMuestra { get; set; }
         public string correo { get; set; }
+        public RecepcionCdc recepcionCdc { get; set; }
     }
     [Serializable]
     public class OrdenMuestraLinealkobo

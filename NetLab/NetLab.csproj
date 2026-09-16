@@ -6562,6 +6562,7 @@
     <Content Include="Views\PEED\CargaViralVih\_ReporteConstanciaCargaViralVih.cshtml" />
     <Content Include="Views\ReporteResultados\PrintHeaderReport.cshtml" />
     <Content Include="Views\ConsultaResultados\DatosNominalesOci.cshtml" />
+    <Content Include="Views\Paciente\_RecepcionCDC.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>

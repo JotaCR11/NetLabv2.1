@@ -453,10 +453,10 @@ namespace Model
         public string protegido_diag { get; set; }
         public string tipo_muestra_diag { get; set; }
         public string gestante_diag { get; set; }
-        public DateTime fecha_ini_sint { get; set; }
+        public string fecha_ini_sint { get; set; }
         public string fecha_ini_def { get; set; }
         public string cod_dengue_def { get; set; }
-        public DateTime fecha_not { get; set; }
+        public string fecha_not { get; set; }
         public string codigo_cdc { get; set; }
         public string codigo_Extrerno { get; set; }
         public string codigoOrden { get; set; }
@@ -530,11 +530,50 @@ namespace Model
         public DatoNotiwebNetlab data { get; set; }
         public object errors { get; set; }
     }
+
+    [Serializable]
+    public class DatoNotiwebInput
+    {
+        public string semana_diag { get; set; }
+        public string anio_diag { get; set; }
+        public string cod_e_salud { get; set; }
+        public string cod_diag { get; set; }
+        public string cod_tipo_doc_pac { get; set; }
+        public string nro_doc_pac { get; set; }
+    }
+
+    [Serializable]
+    public class RecepcionCdc
+    {
+        public string page { get; set; }
+        public Guid IdPaciente { get; set; }
+        public string TipoDocumento { get; set; }
+        public string NroDocumento { get; set; }
+        public int IdEnfermedad { get; set; }
+        public string NombreEnfermedad { get; set; }
+        public Guid IdExamen { get; set; }
+        public string NombreExamen { get; set; }
+        public int IdTipomuestra { get; set; }
+        public string TipoMuestra { get; set; } 
+        public string FechaNotificacion { get; set; }
+        public string CodigoUnico { get; set; }
+        public string TipoRegistro { get; set; }
+        public int IdEstablecimiento { get; set; }
+        public string Establecimiento { get; set; }
+        public int idMaterial { get; set; }
+        public int idPresentacion { get; set; }
+        public string glosa { get; set; }
+        public int idReactivo { get; set; }
+        public decimal volumen { get; set; }
+        public ApiResponseTokenCDC ApiResponseToken { get; set; }
+    }
+  
     [Serializable]
     public class DatoClinicoNotiwebNetlab
     {
         public string id { get; set; }
         public string valor { get; set; }
+
     }
 }
 

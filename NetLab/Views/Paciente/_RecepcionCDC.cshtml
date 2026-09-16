@@ -1,0 +1,190 @@
+﻿@model Model.Paciente
+
+<h5>
+    <b>Documento: @Model.NroDocumento</b>
+    <br />
+    <b>Paciente: @Model.Nombres</b>
+</h5>
+<input type="hidden" id="IdPaciente" value="@Model.IdPaciente" />
+<input type="hidden" id="cod_tipo_doc_pac" value="@Model.TipoDocumento" />
+<input type="hidden" id="nro_doc_pac" value="@Model.NroDocumento" />
+<input type="hidden" id="NombrePaciente" value="@Model.Nombres" />
+<input type="hidden" id="IdMaterial" />
+<input type="hidden" id="IdPresentacion" />
+<input type="hidden" id="glosa" />
+<input type="hidden" id="IdReactivo" />
+<input type="hidden" id="volumen" />
+<br />
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="ddlEnfermedad" style="margin:0; min-width:100px;">
+        Enfermedad
+    </label>
+    <select id="ddlEnfermedad" class="form-control">
+        <option value="0">-- Seleccione Enfermedad --</option>
+        <option value="1005683">Arbovirosis</option>
+        <option value="1005701">Sarampión</option>
+    </select>
+</div>
+
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="ddlExamen" style="margin:0; min-width:100px;">
+        Examen
+    </label>
+    <select id="ddlExamen" class="form-control">
+        <option value="">-- Seleccione Examen --</option>
+    </select>
+</div>
+
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="ddlTipoMuestra" style="margin:0; min-width:100px;">
+        Tipo Muestra
+    </label>
+    <select id="ddlTipoMuestra" class="form-control">
+        <option value="">-- Seleccione Tipo de Muestra --</option>
+    </select>
+</div>
+
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="txtFecha" style="margin:0; min-width:100px;">
+        Fecha Notificacion
+    </label>
+    <input type="date" id="FechaNotificacion" class="form-control">
+</div>
+
+<div class="form-group" style="display:flex; align-items:center; gap:10px;">
+    <label for="txtEstablecimiento" style="margin:0; min-width:100px;">
+        Centro de origen
+    </label>
+    <div class="ui-autocomplete1 col-lg-12">
+        @Html.TextBox("CodigoUnicoCdc", "", new { @class = "form-control" })
+        @Html.Hidden("nuevoEESSOrigenIdCdc")
+        @Html.Hidden("IdEstablecimiento")
+        @Html.HiddenFor(x => x.idEstablecimiento)
+    </div>
+</div>
+
+<script type="text/javascript">
+    document.getElementById("FechaNotificacion").max = new Date().toISOString().split("T")[0];
+
+    document.getElementById("ddlEnfermedad").addEventListener("change", function () {
+        var IdEnfermedad = $('#ddlEnfermedad').val();
+        debugger;
+        $.ajax({
+            url: '/Orden/GetExamenes',
+            type: 'GET',
+            contentType: 'application/json; charset=utf-8',
+            data: {
+                genero: 3,
+                idenfermedad: IdEnfermedad,
+                tipo: ''
+            },
+            success: function (response) {
+                debugger;
+                var data = JSON.parse(response);
+                var examenes = data.results;
+                var ddlExamen = document.getElementById("ddlExamen");
+                ddlExamen.innerHTML = '<option value="0">-- Seleccione Examen --</option>';
+                examenes.forEach(function (item) {
+                    var option = document.createElement("option");
+                    option.value = item.id;
+                    option.text = item.text;
+                    ddlExamen.appendChild(option);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.log(error);
+            }
+        });
+    });
+
+    document.getElementById("ddlExamen").addEventListener("change", function () {
+        var IdExamen = $('#ddlExamen').val();
+        debugger;
+        $.ajax({
+            url: '/Orden/GetTipoMuestrasPorExamen',
+            type: 'GET',
+            contentType: 'application/json; charset=utf-8',
+            data: {
+                IdExamen: IdExamen
+            },
+            success: function (response) {
+                debugger;
+                /*var data = JSON.parse(response);*/
+                var muestra = response;
+                var ddlTipoMuestra = document.getElementById("ddlTipoMuestra");
+                ddlTipoMuestra.innerHTML = '<option value="0">-- Seleccione Tipo de Muestra --</option>';
+                muestra.forEach(function (item) {
+                    var option = document.createElement("option");
+                    option.value = item.idTipoMuestra;
+                    option.text = item.nombre;
+                    ddlTipoMuestra.appendChild(option);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.log(error);
+            }
+        });
+    });
+
+    document.getElementById("ddlTipoMuestra").addEventListener("change", function () {
+        var IdTipoMuestra = $('#ddlTipoMuestra').val();
+        debugger;
+        $.ajax({
+            url: '/Orden/GetMaterialPorTiposMuestra',
+            type: 'GET',
+            contentType: 'application/json; charset=utf-8',
+            data: {
+                idTipoMuestra: IdTipoMuestra
+            },
+            success: function (response) {
+                
+                var material = response;
+                material.forEach(function (item) {
+                    debugger;
+                    $("#IdMaterial").val(item.idMaterial);
+                    $("#idPresentacion").val(item.idPresentacion);
+                    $("#glosa").val(item.glosa);
+                    $("#idReactivo").val(item.idReactivo);
+                    $("#volumen").val(item.volumen);
+                });
+                          
+            },
+            error: function (xhr, status, error) {
+                console.log(error);
+            }
+        });
+    });
+
+    $("#CodigoUnicoCdc").autocomplete({
+        source: function (request, response) {
+            debugger;
+            $.ajax({
+                url: URL_BASE + "Orden/GetEstablecimientosNew",
+                type: "POST",
+                dataType: "json",
+                contentType: "application/json; charset=utf-8",
+                data: "{ 'prefix': '" + request.term + "'," + "'tipo': 1, 'Departamento': null, 'Provincia': null, 'Distrito': null }",
+                success: function (data) {
+                    console.log(data);
+                    response($.map(data, function (item) {
+                        return { label: item.Nombre, value: item.IdEstablecimiento };
+                    }));
+                }
+            });
+        },
+        select: function (e, i) {
+            e.preventDefault();
+            $("#IdEstablecimiento").val(i.item.value);
+            $("#nuevoEESSOrigenIdCdc").val(i.item.label.substring(0, 8));
+            $("#CodigoUnicoCdc").val(i.item.label);
+        },
+        minLength: 3
+    });
+</script>
+
+<style type="text/css" media="all">
+    .ui-autocomplete {
+        z-index: 99999 !important;
+        position: absolute !important;
+    }
+</style>
