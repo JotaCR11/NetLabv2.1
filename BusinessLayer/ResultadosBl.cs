@@ -6,8 +6,7 @@ using BusinessLayer.DatoClinico;
 using System.Linq;
 using Newtonsoft.Json;
 using System.Globalization;
-//using Model.Entidades;
-
+using Encriptacion.Utilitario;
 namespace BusinessLayer
 {
     public class ResultadosBl
@@ -315,6 +314,18 @@ namespace BusinessLayer
                             }
                             var dato = ListaTotal.Where(a => a.nombre_metodo == x.Key).First();
 
+                            //Encriptacion de Datos personales
+                            //Inicio
+                            string base64Key = "fi36EStzSyKQ2Sybz/qhfHm/FJDEalt+IzP8rr//cJU=";
+                            var crypto = new Util(base64Key);
+
+                            xmuestraPaciente.nroDocumento = crypto.Encrypt(dato.paciente.NroDocumento);
+                            xmuestraPaciente.nombres = crypto.Encrypt(dato.paciente.Nombres);
+                            xmuestraPaciente.apellidoPaterno = crypto.Encrypt(dato.paciente.ApellidoPaterno);
+                            xmuestraPaciente.apellidoMaterno = crypto.Encrypt(dato.paciente.ApellidoMaterno);
+                            xmuestraPaciente.fechaNacimiento = crypto.Encrypt(dato.paciente.NroDocumento);
+                            //Fin
+
                             xmuestraPaciente.codigo_prueba_resultado = dato.codigoOrden;
                             xmuestraPaciente.uuid = dato.uuid;
                             xmuestraPaciente.lista_prueba_muestra.Add(new PacienteMuestraTBC
@@ -492,6 +503,7 @@ namespace BusinessLayer
                 dal.UpdateCodigoCDCInteriperabilidad(codigo_cdc, codigo_INS);
             }
         }
+
         public DatoNotiwebNetlab GetDatoNotiwebNetlabs(RecepcionCdc recepcionCdc)
         {
             using (var dal = new ResultadosDal())
@@ -505,6 +517,23 @@ namespace BusinessLayer
             {
                 dal.RegistroDatoNotiwebNetlab(dato);
             }
+
+        public DatoClinicoNotiwebNetlab ConsultaDatoClinico(string codigoOrden)
+        {
+            DatoClinicoNotiwebNetlab datoClinicoNotiwebNetlab = null;
+            //try
+            //{
+            //    using (var dal = new ResultadosDal())
+            //    {
+            //        datoClinicoNotiwebNetlab = dal.ConsultaDatoClinicoNotiwebNetlab(codigoOrden);
+            //    }
+            //}
+            //catch (Exception ex)
+            //{
+            //    new Error { descripcion = ex.StackTrace, codigoerror = 400 };
+            //}
+            return datoClinicoNotiwebNetlab;
+
         }
     }
 }

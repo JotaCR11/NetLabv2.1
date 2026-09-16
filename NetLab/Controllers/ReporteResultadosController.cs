@@ -295,11 +295,14 @@ namespace NetLab.Controllers
                     QRValidacion = qrbase64
                 };
                 // 1. Ruta del archivo plantilla
+                string nGuid = Guid.NewGuid().ToString();
+                string path = $"~/Temp/TempHeader_{nGuid}.html";
                 string templatePath = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
+                limpiarTempHeaderFiles();
 
-                if (System.IO.File.Exists(Server.MapPath("~/Temp/TempHeader.html")))
+                if (System.IO.File.Exists(Server.MapPath(path)))
                 {
-                    System.IO.File.Delete(Server.MapPath("~/Temp/TempHeader.html"));
+                    System.IO.File.Delete(Server.MapPath(path));
                 }
                 // 2. Leer el contenido HTML del archivo
                 string htmlHeader = System.IO.File.ReadAllText(templatePath);
@@ -402,7 +405,7 @@ namespace NetLab.Controllers
                 #endregion
 
                 // 4. Guardar el nuevo HTML en una ruta temporal
-                string tempHeaderPath = Server.MapPath("~/Temp/TempHeader.html"); // Asegúrate que esta carpeta exista y tenga permisos
+                string tempHeaderPath = Server.MapPath(path); // Asegúrate que esta carpeta exista y tenga permisos
 
                 System.IO.File.WriteAllText(tempHeaderPath, htmlHeader);
 
@@ -459,6 +462,28 @@ namespace NetLab.Controllers
                 lineacorte = string.Format("idorden: {0} - idLaboratorio: {1} - idexamen: {2} - idUsuario: {3} - corte: {4}", idOrden, idLaboratorio, idexamen, Logueado.idUsuario, lineacorte);
                 new bsPage().LogError(ex, "LogNetLab", lineacorte, " ImprimirResultadosBusqueda - Post ");
                 throw ex;
+            }
+        }
+        void limpiarTempHeaderFiles()
+        {
+            string tempFolderPath = Server.MapPath("~/Temp/");
+            var tempFiles = Directory.GetFiles(tempFolderPath, "TempHeader_*.html");
+            foreach (var file in tempFiles)
+            {
+                try
+                {
+                    var fi = new FileInfo(file);
+
+                    if (fi.CreationTime < DateTime.Now.AddMinutes(-10))
+                    {
+                        fi.Delete();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Manejar la excepción si es necesario, por ejemplo, registrar el error
+                    new bsPage().LogError(ex, "LogNetLab", $"Error al eliminar archivo temporal: {file}", " limpiarTempHeaderFiles ");
+                }
             }
         }
         [HttpPost]
@@ -620,12 +645,15 @@ namespace NetLab.Controllers
                     QRValidacion = qrbase64
                 };
 
+                string nGuid = Guid.NewGuid().ToString();
+                string path = $"~/Temp/TempHeader_{nGuid}.html";
+                limpiarTempHeaderFiles();
 
                 // 1. Ruta del archivo plantilla
                 string templatePath = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
-                if (System.IO.File.Exists(Server.MapPath("~/Temp/TempHeader.html")))
+                if (System.IO.File.Exists(Server.MapPath(path)))
                 {
-                    System.IO.File.Delete(Server.MapPath("~/Temp/TempHeader.html"));
+                    System.IO.File.Delete(Server.MapPath(path));
                 }
                 // 2. Leer el contenido HTML del archivo
                 string htmlHeader = System.IO.File.ReadAllText(templatePath);
@@ -728,7 +756,7 @@ namespace NetLab.Controllers
                 #endregion
 
                 // 4. Guardar el nuevo HTML en una ruta temporal
-                string tempHeaderPath = Server.MapPath("~/Temp/TempHeader.html"); // Asegúrate que esta carpeta exista y tenga permisos
+                string tempHeaderPath = Server.MapPath(path); // Asegúrate que esta carpeta exista y tenga permisos
                 System.IO.File.WriteAllText(tempHeaderPath, htmlHeader);
 
                 // 5. Ruta del footer 
@@ -968,9 +996,14 @@ namespace NetLab.Controllers
 
                 // 1. Ruta del archivo plantilla
                 string templatePath = Server.MapPath("~/Views/ReporteResultados/PrintHeader.html");
-                if (System.IO.File.Exists(Server.MapPath("~/Temp/TempHeader.html")))
+
+                string nGuid = Guid.NewGuid().ToString();
+                string path = $"~/Temp/TempHeader_{nGuid}.html";
+                limpiarTempHeaderFiles();
+
+                if (System.IO.File.Exists(Server.MapPath(path)))
                 {
-                    System.IO.File.Delete(Server.MapPath("~/Temp/TempHeader.html"));
+                    System.IO.File.Delete(Server.MapPath(path));
                 }
                 // 2. Leer el contenido HTML del archivo
                 string htmlHeader = System.IO.File.ReadAllText(templatePath);
@@ -1073,7 +1106,7 @@ namespace NetLab.Controllers
                 #endregion
 
                 // 4. Guardar el nuevo HTML en una ruta temporal
-                string tempHeaderPath = Server.MapPath("~/Temp/TempHeader.html"); // Asegúrate que esta carpeta exista y tenga permisos
+                string tempHeaderPath = Server.MapPath(path); // Asegúrate que esta carpeta exista y tenga permisos
                 System.IO.File.WriteAllText(tempHeaderPath, htmlHeader);
 
                 // 5. Ruta del footer 

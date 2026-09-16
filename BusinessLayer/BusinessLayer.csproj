@@ -34,6 +34,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Encriptacion.Utilitario">
+      <HintPath>..\ReferenciasGlobales\Encriptacion.Utilitario.dll</HintPath>
+    </Reference>
     <Reference Include="ExcelDataReader">
       <HintPath>..\ReferenciasGlobales\ExcelDataReader.dll</HintPath>
     </Reference>

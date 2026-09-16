@@ -9,9 +9,292 @@
     ViewBag.Title = "Error";
 }
 
-<div class="alert alert-danger"><h1>
-<i class="fa fa-ban"></i>
-    Error en el sistema: 
+@*<div class="alert alert-danger"><h1>
+    <i class="fa fa-ban"></i>
+        Error en el sistema:
 
-Ocurrió un error al procesar la solicitud. Por favor, Regrese a la pantalla anterior.</h1> </div>
+    Ocurrió un error al procesar la solicitud debido a un problema de conexión. Por favor, Regrese a la pantalla anterior.</h1> </div>*@
 
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Error de Conexión</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fb;
+            min-height: 100vh;
+            color: #1d2b53;
+        }
+
+        .top-bar {
+            background: linear-gradient(135deg, #003b8e, #0052cc);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .support {
+            font-size: 20px;
+        }
+
+        .container-error {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .error-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.08);
+            overflow: hidden;
+        }
+
+        .error-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 50px;
+        }
+
+        .illustration {
+            flex: 1;
+            text-align: center;
+        }
+
+            .illustration i {
+                font-size: 220px;
+                color: #dc3545;
+                animation: pulse 2s infinite;
+            }
+
+        .info {
+            flex: 1;
+        }
+
+        .badge-error {
+            display: inline-block;
+            background: #ffe5e5;
+            color: #dc3545;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 54px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+            .title span {
+                color: #dc3545;
+            }
+
+        .description {
+            font-size: 24px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 35px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-primary {
+            background: #0052cc;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: #003b8e;
+            }
+
+        .btn-outline {
+            border: 2px solid #0052cc;
+            color: #0052cc;
+            background: white;
+        }
+
+            .btn-outline:hover {
+                background: #0052cc;
+                color: white;
+            }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 15px;
+        }
+
+            .feature i {
+                font-size: 40px;
+                color: #0052cc;
+                margin-bottom: 10px;
+            }
+
+            .feature h4 {
+                margin-bottom: 10px;
+            }
+
+        .footer-contact {
+            padding: 25px;
+            text-align: center;
+            background: white;
+            border-top: 1px solid #eee;
+        }
+
+            .footer-contact span {
+                margin: 0 20px;
+                font-size: 18px;
+            }
+
+        @@keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    @*<div class="top-bar">
+            <div class="logo">
+                <i class="fa-solid fa-building-columns"></i>
+                Sistema NetLab
+            </div>
+
+            <div class="support">
+                <i class="fa-solid fa-headset"></i>
+                Soporte
+            </div>
+        </div>*@
+
+    <div class="container-error">
+
+        <div class="error-card">
+
+            <div class="error-content">
+
+                <div class="illustration">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+
+                <div class="info">
+
+                    <div class="badge-error">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Error de conexión
+                    </div>
+
+                    <div class="title">
+                        No pudimos procesar su solicitud
+                    </div>
+
+                    <div class="description">
+                        Estamos experimentando problemas de comunicación con nuestros servicios.
+                        Esto puede ser temporal. Por favor, inténtelo nuevamente dentro de unos minutos.
+                    </div>
+
+                    @*<div class="actions">
+                        <a href="javascript:history.back();" class="btn btn-primary">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            Volver
+                        </a>
+
+                        <a href="javascript:location.reload();" class="btn btn-outline">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            Reintentar
+                        </a>
+                    </div>*@
+
+                </div>
+
+            </div>
+
+            <div class="features">
+
+                <div class="feature">
+                    <i class="fa-regular fa-clock"></i>
+                    <h4>Es temporal</h4>
+                    <p>Estamos trabajando para restablecer el servicio.</p>
+                </div>
+
+                @*<div class="feature">
+                    <i class="fa-solid fa-shield-halved"></i>
+                     <h4>Información segura</h4>
+                     <p>Sus datos permanecen protegidos.</p>
+                        </div>*@
+
+                <div class="feature">
+                    <i class="fa-solid fa-headset"></i>
+                    <h4>Soporte</h4>
+                    <p>Contáctenos si el problema persiste.</p>
+                </div>
+
+                <div class="feature">
+                    <i class="fa-solid fa-heart"></i>
+                    <h4>Gracias</h4>
+                    <p>Agradecemos su comprensión y paciencia.</p>
+                </div>
+
+            </div>
+
+            <div class="footer-contact">
+                <span><i class="fa-solid fa-phone"></i> (01) 7480000 Anexo 2184</span>
+                <span><i class="fa-solid fa-envelope"></i> soportenetlabv2@ins.gob.pe</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

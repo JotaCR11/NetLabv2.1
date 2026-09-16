@@ -862,7 +862,10 @@ namespace DataLayer
         public int DevuelveCorrelativo(string NombreTabla)
         {
             int codigo = 0;
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
+            string connectionString = "Data Source=S2K17STD04;Initial Catalog=Netlab;user=netlab;Password=Netlab3ns06;TrustServerCertificate=True;";
+
+            using (SqlConnection conexion = new SqlConnection(connectionString))
+            //using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
             {
                 using (SqlCommand comando = new SqlCommand("NFL_SiguienteCorrelativo", conexion))
                 {
@@ -885,7 +888,10 @@ namespace DataLayer
 
         public void InsertarSolicitud(SolicitudUsuario net1)
         {
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
+            string connectionString = "Data Source=S2K17STD04;Initial Catalog=Netlab;user=netlab;Password=Netlab3ns06;TrustServerCertificate=True;";
+
+            using (SqlConnection conexion = new SqlConnection(connectionString))
+            //using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
             {
                 using (SqlCommand comando = new SqlCommand("NFL_SOLUsuario", conexion))
                 {
@@ -918,7 +924,10 @@ namespace DataLayer
 
         public void InsertarArchivo(SolicitudUsuario net1)
         {
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
+            string connectionString = "Data Source=S2K17STD04;Initial Catalog=Netlab;user=netlab;Password=Netlab3ns06;TrustServerCertificate=True;";
+
+            using (SqlConnection conexion = new SqlConnection(connectionString))
+            //using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
             {
                 using (SqlCommand comando = new SqlCommand("NFL_MANTUsuarioArchivo", conexion))
                 {
@@ -958,7 +967,10 @@ namespace DataLayer
             ValorNuevo[1] = net1.usuario.login;
             ValorNuevo[2] = net1.usuario.nombres;
 
-            using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
+            string connectionString = "Data Source=S2K17STD04;Initial Catalog=Netlab;user=netlab;Password=Netlab3ns06;TrustServerCertificate=True;";
+
+            using (SqlConnection conexion = new SqlConnection(connectionString))
+            //using (SqlConnection conexion = new SqlConnection(ConfigurationManager.ConnectionStrings["ConnectionNetLabPrueba1"].ConnectionString))
             {
                 using (SqlCommand comando = new SqlCommand("NFL_InsertarAuditoria", conexion))
                 {

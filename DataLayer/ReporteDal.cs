@@ -404,8 +404,8 @@ namespace DataLayer
         public List<reporteProductividadRom> GenerarReporteROM(ReporteRequest request)
         {
             List<reporteProductividadRom> result = new List<reporteProductividadRom>();
-            var cnn = System.Configuration.ConfigurationManager.AppSettings["cnn"];
-            using (System.Data.SqlClient.SqlConnection conexion = new SqlConnection(System.Configuration.ConfigurationManager.ConnectionStrings[cnn].ConnectionString))
+            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaProductividadROM", conexion))
                 {

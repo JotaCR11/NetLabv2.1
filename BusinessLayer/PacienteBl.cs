@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading.Tasks;
+using Utilitario;
 
 namespace BusinessLayer
 {
@@ -348,12 +349,20 @@ namespace BusinessLayer
             //if (Menu != "PacienteController/Busqueda")
             //{
             //    ExistePaciente = getPacientes(1, 1, 1, paciente.NroDocumento, paciente.ApellidoPaterno, paciente.ApellidoMaterno, paciente.IdUsuarioRegistro);
-                
+
             //}
+
+
+
             IReniecConsumer reniecConsumer = new ReniecConsumer();
             Persona persona = reniecConsumer.getReniec(paciente.NroDocumento);
 
             AuditoriaReniec(persona.CodigoRespuesta, paciente.IdUsuarioRegistro, paciente.NroDocumento, Menu, paciente.comentario);
+
+
+
+
+
 
             /*Si Persona es distina de Null quiere decir que se encontro el Paciente*/
             if (persona != null)
@@ -392,6 +401,18 @@ namespace BusinessLayer
                         //Activar registro manual                        
                         new CoreBl().DesactivarReniec();
                         paciente.reniec = false;
+
+                        var valor = string.Format("paciente.nroDoumento: {0} - codigoRespuesta:{1}  ", paciente.NroDocumento, persona.CodigoRespuesta.ToString());
+                        new bsPage().LogInfo(paciente.IdUsuarioRegistro.ToString(),"LogDesactivarReniec", valor);
+
+                    }
+                    else
+                    {                 
+                        new CoreBl().ActivarReniec();
+                        paciente.reniec = true;
+
+                        var valor = string.Format("paciente.nroDoumento: {0} - codigoRespuesta:{1}  ", paciente.NroDocumento, persona.CodigoRespuesta.ToString());
+                        new bsPage().LogInfo(paciente.IdUsuarioRegistro.ToString(), "LogActivarReniec", valor);
                     }
                     paciente.comentario = persona.mensajeRespuesta;
                 }

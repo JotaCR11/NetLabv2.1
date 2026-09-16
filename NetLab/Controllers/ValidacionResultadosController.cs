@@ -1089,6 +1089,8 @@ namespace NetLab.Controllers
                     //Envio datos ficha Netlab a Notiweb
                     if (string.IsNullOrEmpty(data.datoNotiwebNetlab.codigo_cdc))
                     {
+                        //Carga datos clinicos
+                        //data.datoClinicoNotiwebNetlab = resultadoBl.ConsultaDatoClinico(data.datoNotiwebNetlab.codigoOrden);
                         //Envio data a API URLRegistraFicha (fichaIndividual)
                         data.datoNotiwebNetlab.codigo_cdc = new SendRquest().EnviarDatosFichaCDCDengue(data.datoNotiwebNetlab, Logueado.idUsuario);
                         if (!string.IsNullOrEmpty(data.datoNotiwebNetlab.codigo_cdc))

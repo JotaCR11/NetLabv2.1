@@ -45,7 +45,8 @@ namespace Core.Persistencia
                     // object.
                     if (_instance == null)
                     {
-                        _instance = new Database("Netlabv2Entities");
+                        //_instance = new Database("Netlabv2Entities");
+                        _instance = new Database(AppConnections.Netlabv2Entities, DatabaseType.SqlServer2012);
                     }
                 }
             }
@@ -85,11 +86,22 @@ namespace Core.Persistencia
                     // object.
                     if (_instance == null)
                     {
-                        _instance = new Database("NetlabvValidacionEntities");
+                        //_instance = new Database("NetlabvValidacionEntities");
+                        _instance = new Database(AppConnections.NetlabvValidacionEntities, DatabaseType.SqlServer2012);
                     }
                 }
             }
             return _instance;
         }
     }
+
+    public static class AppConnections
+    {
+        public static string Netlabv2Entities =>
+            "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+
+        public static string NetlabvValidacionEntities =>
+            "Data Source=192.168.70.131;Initial Catalog=NLValidacionResultados; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+    }
+
 }
