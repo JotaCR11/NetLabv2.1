@@ -2750,10 +2750,10 @@ namespace NetLab.Controllers
                 {
                     ordenExamenListAgregados = (List<OrdenExamen>)this.Session["ordenExamenListAgregados"];
 
-                    ordenExamenListAgregados = ordenExamenListAgregados?
-                    .Skip(Math.Max(0, ordenExamenListAgregados.Count - 1))
-                    .ToList()
-                    ?? new List<OrdenExamen>();
+                    //ordenExamenListAgregados = ordenExamenListAgregados?
+                    //.Skip(Math.Max(0, ordenExamenListAgregados.Count - 1))
+                    //.ToList()
+                    //?? new List<OrdenExamen>();
 
                 }
                 if (nroMuestra != null)
@@ -2777,10 +2777,10 @@ namespace NetLab.Controllers
                 {
                     ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
 
-                    ordenMuestraListAgregados = ordenMuestraListAgregados?
-                    .Skip(Math.Max(0, ordenMuestraListAgregados.Count - 1))
-                    .ToList()
-                    ?? new List<OrdenMuestra>();
+                    //ordenMuestraListAgregados = ordenMuestraListAgregados?
+                    //.Skip(Math.Max(0, ordenMuestraListAgregados.Count - 1))
+                    //.ToList()
+                    //?? new List<OrdenMuestra>();
 
                     foreach (var ordenMuestra in ordenMuestraListAgregados)
                     {
@@ -2867,10 +2867,10 @@ namespace NetLab.Controllers
                 {
                     ordenMaterialListAgregados = (List<OrdenMaterial>)this.Session["ordenMaterialListAgregados"];
 
-                    ordenMaterialListAgregados = ordenMaterialListAgregados?
-                    .Skip(Math.Max(0, ordenMaterialListAgregados.Count - 1))
-                    .ToList()
-                    ?? new List<OrdenMaterial>();
+                    //ordenMaterialListAgregados = ordenMaterialListAgregados?
+                    //.Skip(Math.Max(0, ordenMaterialListAgregados.Count - 1))
+                    //.ToList()
+                    //?? new List<OrdenMaterial>();
 
                     for (int i = 0; i < ordenMaterialListAgregados.Count; i++)
                     {
