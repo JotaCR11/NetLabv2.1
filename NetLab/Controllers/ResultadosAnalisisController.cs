@@ -756,6 +756,7 @@ namespace NetLab.Controllers
                     }
                     ordenBl.RegistoResultadoAnalitoDetalle(detalle);
                 }
+                ordenBl.ValidaCorreccionDatoOrden(ordenExamen[i]);
             }
             return PartialView("Blank");
         }

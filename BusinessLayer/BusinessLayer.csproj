@@ -35,13 +35,15 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Encriptacion.Utilitario">
-      <HintPath>..\ReferenciasGlobales\Encriptacion.Utilitario.dll</HintPath>
+      <HintPath>..\..\..\Publicaciones\Netlabv2\16092026\bin\Encriptacion.Utilitario.dll</HintPath>
     </Reference>
     <Reference Include="ExcelDataReader">
       <HintPath>..\ReferenciasGlobales\ExcelDataReader.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL" />
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\DataLayer\bin\Debug\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="NPoco, Version=4.0.3.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\NPoco.4.0.3\lib\net45\NPoco.dll</HintPath>
     </Reference>
