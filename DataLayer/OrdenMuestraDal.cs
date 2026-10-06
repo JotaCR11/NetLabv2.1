@@ -3111,6 +3111,12 @@ namespace DataLayer
 
             return ordenMuestraRecepcion;
         }
+
+        public void ValidaCorreccionDatosOrden(Guid idOrdenExamen)
+        {
+            var objCommand = GetSqlCommand("pNLU_ValidaCorreccionDatosOrden");
+            ExecuteNonQuery(objCommand);
+        }
     }
 
     public class MotivoLiberacionDataRecord : IEnumerable<SqlDataRecord>

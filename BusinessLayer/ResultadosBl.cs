@@ -517,6 +517,7 @@ namespace BusinessLayer
             {
                 dal.RegistroDatoNotiwebNetlab(dato);
             }
+        }
 
         public DatoClinicoNotiwebNetlab ConsultaDatoClinico(string codigoOrden)
         {
