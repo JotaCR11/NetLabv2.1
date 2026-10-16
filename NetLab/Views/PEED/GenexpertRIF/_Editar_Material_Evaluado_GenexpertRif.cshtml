@@ -25,6 +25,7 @@
                                             <option value="2">Inválido</option>
                                             <option value="3">Error</option>
                                             <option value="4">Sin resultado</option>
+                                            <option value="5">Trazas</option>
                                         </select>
                                     </div>
                                 </div>
@@ -95,7 +96,7 @@
     $(function () {
         $(".ListaOpcionesNivel").css("display", "none");
         $(".ListaOpcionesResistencia").css("display", "none");
-        MycTubChange();
+        //MycTubChange();
         //NivelDetChange();
     });
 
@@ -111,7 +112,7 @@
             contenido += '<option value="6">Bajo</option >';
             contenido += '<option value="7">Medio</option>';
             contenido += '<option value="8">Alto</option>';
-            contenido += '<option value="9">Trazas</option>';
+            //contenido += '<option value="9">Trazas</option>';
 
             contenido2 += '<option value="10">Resistencia a Rifampicina detectada</option>';
             contenido2 += '<option value="11">Resistencia a Rifampicina no detectada</option >';

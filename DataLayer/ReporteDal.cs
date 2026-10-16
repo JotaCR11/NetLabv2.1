@@ -1,12 +1,13 @@
 ﻿using Framework.DAL;
 using Framework.DAL.Settings.Implementations;
+using Model.GestionPersonal;
 using Model.ReportesDTO;
+using Model.ViewData;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using Model.ViewData;
-using Model.GestionPersonal;
 
 namespace DataLayer
 {
@@ -19,7 +20,24 @@ namespace DataLayer
         public ReporteDal() : this(new NetlabSettings())
         {
         }
+        private static string nuevaconeccion()
+        {
+            string _connectionstring = string.Empty;
 
+            if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
+            {
+                _connectionstring = "data source=192.168.41.31;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
+            {
+                _connectionstring = "data source=192.168.41.31;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
+            {
+                _connectionstring = "data source=192.168.70.131;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            return _connectionstring;
+        }
         //JRCR - 2doProducto
         public List<ReporteResult> GenerarReporte(ReporteRequest request, Enums.TipoReporte tipoReporte)
         {
@@ -404,7 +422,7 @@ namespace DataLayer
         public List<reporteProductividadRom> GenerarReporteROM(ReporteRequest request)
         {
             List<reporteProductividadRom> result = new List<reporteProductividadRom>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaProductividadROM", conexion))
