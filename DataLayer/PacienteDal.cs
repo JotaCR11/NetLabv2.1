@@ -52,6 +52,24 @@ namespace DataLayer
         {
 
         }
+        private static string nuevaconeccion()
+        {
+            string _connectionstring = string.Empty;
+
+            if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
+            {
+                _connectionstring = "data source=192.168.41.31;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
+            {
+                _connectionstring = "data source=192.168.41.31;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
+            {
+                _connectionstring = "data source=192.168.70.131;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            return _connectionstring;
+        }
         /// <summary>
         /// Descripción: Lista todos los pacientes por tipo de documento y nro de documento, RETORNANDO TODA LA INFORMACION DEL PACIENTE.
         /// Author: Terceros.
@@ -644,7 +662,7 @@ namespace DataLayer
         public List<Paciente> ObtenerHistorialPacientePorUsuarioEsSalud(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_BuscarHistorialPacientePorUsuarioEsSalud", conexion))
@@ -705,7 +723,7 @@ namespace DataLayer
         public List<Paciente> ObtenerHistorialPacientePorUsuario(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_BuscarHistorialPacientePorUsuario", conexion))
@@ -757,7 +775,7 @@ namespace DataLayer
         public List<Paciente> HistorialPacienteCoronavirus(Guid idPaciente, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_DatosPacienteByNroDocumentoCovid19", conexion))
@@ -1391,7 +1409,7 @@ namespace DataLayer
         public List<Paciente> ResultadosConsultaExternaPaciente(Guid idPaciente, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaResultadoExamenPaciente", conexion))
@@ -1467,7 +1485,7 @@ namespace DataLayer
         public List<Paciente> ConsultaPacienteSolicitudVIH(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombres)
         {
             var ListaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaPacienteSolicitudVIH", conexion))
@@ -1545,7 +1563,7 @@ namespace DataLayer
         public List<Paciente> GetResultadosSeroPrevalencia(int tipo, DateTime fechaDesde, DateTime fechaHasta)
         {
             var pacienteList = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString =      nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaResultadoSeroPrevalencia", conexion))
@@ -1602,7 +1620,7 @@ namespace DataLayer
         public List<SolicitudExamen> ListaSolicitudExamen(DateTime fechaDesde, DateTime fechaHasta)
         {
             var listSolicitudExamen = new List<SolicitudExamen>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ListaSolicitudesExamenVih", conexion))
@@ -1754,7 +1772,7 @@ namespace DataLayer
         public List<Paciente> ResultadosConsultaExternaPacienteEsSalud(Guid idPaciente, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaResultadoExamenPacienteEsSalud", conexion))
@@ -1812,7 +1830,7 @@ namespace DataLayer
         public List<Paciente> ResultadosConsultaExternaPacienteMINSA(Guid idPaciente, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_ConsultaPacienteMinsaCentral", conexion))
@@ -1870,7 +1888,7 @@ namespace DataLayer
         public List<Paciente> BuscarHistorialPacientePorUsuarioMINSA(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_BuscarHistorialPacientePorUsuarioMINSA", conexion))
@@ -1942,7 +1960,7 @@ namespace DataLayer
         public List<Paciente> BuscarHistorialPacientePlanillaINS(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_BuscarHistorialPacientePlanillaINS", conexion))
@@ -1994,7 +2012,7 @@ namespace DataLayer
         public List<Paciente> BuscarHistorialPacientePlanillaMTC(int? tipoDocumento, string nroDocumento, string apellidoPaterno, string apellidoMaterno, string nombre, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_BuscarHistorialPacientePlanillaMTC", conexion))
@@ -2051,7 +2069,7 @@ namespace DataLayer
         public List<Paciente> HistorialPacienteMonkeyPox(Guid idPaciente, int idUsuario)
         {
             var listaPaciente = new List<Paciente>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_DatosPacienteByNroDocumentoMonkeyPox", conexion))

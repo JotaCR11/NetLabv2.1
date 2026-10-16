@@ -52,6 +52,7 @@
                             <th>Mycobacterium Tuberculosis</th>
                             <th>Nivel Detectado</th>
                             <th>Resistencia</th>
+                            <th>Puntaje</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -65,10 +66,24 @@
                                 <td>@item.MycobacteriumTuberculosisEvaluador</td>
                                 <td>@item.NivelDetectadoEvaluador</td>
                                 <td>@item.ResistenciaEvaluador</td>
+                                <td>
+                                    @if (item.MycobacteriumTuberculosisEvaluado == item.MycobacteriumTuberculosisEvaluador &&
+                                        item.ResistenciaEvaluado == item.NivelDetectadoEvaluador)
+                                    {
+                                        <a>1</a>
+                                    }
+                                    else
+                                    {
+                                        <a>2</a>
+                                    }
+                                </td>
                             </tr>
                         }
                     </tbody>
                 </table>
+            </div>
+            <div>
+
             </div>
         </div>
     </div>

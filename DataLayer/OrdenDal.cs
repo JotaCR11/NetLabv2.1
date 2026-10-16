@@ -31,7 +31,24 @@ namespace DataLayer
         public OrdenDal() : this(new NetlabSettings())
         {
         }
+        private static string nuevaconeccion()
+        {
+            string _connectionstring = string.Empty;
 
+            if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
+            {
+                _connectionstring = "data source=192.168.41.31;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
+            {
+                _connectionstring = "data source=192.168.41.31;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
+            {
+                _connectionstring = "data source=192.168.70.131;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+            }
+            return _connectionstring;
+        }
         /// <summary>
         /// Descripción: Metodo que Inserta orden paciente
         /// Author: Terceros.
@@ -42,7 +59,7 @@ namespace DataLayer
         /// <param name="orden"></param>
         /// <returns></returns>
         public Orden InsertOrden(Orden orden)
-        {
+        {            
             var fechaSolicitud = orden.fechaSolicitud ?? orden.fechaSolicitud;
             DateTime aDate = DateTime.Now;
             var objCommand = GetSqlCommand("pNLI_OrdenPaciente");
@@ -1620,7 +1637,8 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "Semaforo", Semaforo);
 
             DataTable dataTable = Execute(objCommand);
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+
+            var connectionString = nuevaconeccion();
 
             DataTable muestra = new DataTable();
             using (SqlConnection conexion = new SqlConnection(connectionString))
@@ -1756,7 +1774,8 @@ namespace DataLayer
             //}
             //localIP = GetIPAddress();
             var listaOrdenes = new List<OrdenIngresarResultadoVd>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+
+            var connectionString = nuevaconeccion();
 
             DataTable muestra = new DataTable();
             using (SqlConnection conexion = new SqlConnection(connectionString))
@@ -2298,7 +2317,7 @@ namespace DataLayer
             int tipoOrden, int Semaforo, int idUsuario)
         {
             var listaOrdenes = new List<OrdenIngresarResultadoVd>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
 
             DataTable muestra = new DataTable();
             using (SqlConnection conexion = new SqlConnection(connectionString))
@@ -2492,7 +2511,7 @@ namespace DataLayer
         public List<MuestrasODKCoronavirus> GetOrdenesConsultaExternaODK()
         {
             var listaOrdenes = new List<MuestrasODKCoronavirus>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
 
             DataTable muestra = new DataTable();
             using (SqlConnection conexion = new SqlConnection(connectionString))
@@ -3194,7 +3213,7 @@ namespace DataLayer
         public List<ConsultaDatosOCI> ObtenerDatosNominalesCovidPorUsuarioOCI(int idUsuario, int tipofecha, string fechaDesde, string fechaHasta)
         {
             var listaOrdenes = new List<ConsultaDatosOCI>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
 
             DataTable muestra = new DataTable();
             using (SqlConnection conexion = new SqlConnection(connectionString))
@@ -3374,7 +3393,7 @@ namespace DataLayer
         public List<EnfermedadResultados> OrdenConsultaResultadoCovid(int idUsuario, Guid idPaciente)
         {
             var listaOrdenes = new List<EnfermedadResultados>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_OrdenesConsultaResultadosCovid", conexion))
@@ -3492,7 +3511,7 @@ namespace DataLayer
         public List<Enfermedad> GetListaEnfermedadByLaboratorio(int idLaboratorio)
         {
             var listaEnfermedad = new List<Enfermedad>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_EnfermedadByEstablecimiento", conexion))
@@ -3868,7 +3887,7 @@ namespace DataLayer
         public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI_VIH(int esFechaRegistro, int idUsuario, string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
         {
             var listaOrdenes = new List<ConsultaDatosOCI_VIH>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
 
             DataTable muestra = new DataTable();
             using (SqlConnection conexion = new SqlConnection(connectionString))
@@ -3930,7 +3949,7 @@ namespace DataLayer
         public List<ConsultaDatoCitologia> GetListaDatosCitologia(int tipo, DateTime fechaDesde, DateTime fechaHasta, int IdLaboratorioDestino)
         {
             var listaConsultaDatoCitologia = new List<ConsultaDatoCitologia>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_DescargaBaseCitologia", conexion))
@@ -4019,7 +4038,7 @@ namespace DataLayer
         public List<Enfermedad> ListaEnfermedadOci()
         {
             var listaenfermedad = new List<Enfermedad>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("ListaEnfermedadOci", conexion))
@@ -4060,7 +4079,7 @@ namespace DataLayer
         public List<Examen> ListaExamenOci(int idEnfermedad)
         {
             var listaexamen = new List<Examen>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("ListaExamenOci", conexion))
@@ -4102,7 +4121,7 @@ namespace DataLayer
         public List<ConsultaDatosOCI_VIH> ObtenerDatosNominalesOCI(int esFechaRegistro, int idUsuario, string fechaDesde, string fechaHasta, int idEnfermedad, string idExamen)
         {
             var listaOrdenes = new List<ConsultaDatosOCI_VIH>();
-            var connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            var connectionString = nuevaconeccion();
             using (SqlConnection conexion = new SqlConnection(connectionString))
             {
                 using (SqlCommand comando = new SqlCommand("pNLS_DescargaDatosNominalesOci", conexion))

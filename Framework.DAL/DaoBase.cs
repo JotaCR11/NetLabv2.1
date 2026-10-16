@@ -17,8 +17,6 @@ namespace Framework.DAL
                 throw new InvalidOperationException("No se puede inicializar el acceso a datos sin una cadena de conexión válida.");
             _connection = new SqlConnection(settings.ConnectionString);
 
-            //_connection.ConnectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
-
             _connection.Open();
             _commandTimeout = settings.CommandTimeout;
         }

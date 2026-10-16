@@ -1,6 +1,7 @@
 ﻿using NPoco;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -46,6 +47,7 @@ namespace Core.Persistencia
                     if (_instance == null)
                     {
                         //_instance = new Database("Netlabv2Entities");
+                        //_instance = new Database(AppConnections.Netlabv2Entities);//, DatabaseType.SqlServer2012);
                         _instance = new Database(AppConnections.Netlabv2Entities, DatabaseType.SqlServer2012);
                     }
                 }
@@ -85,7 +87,7 @@ namespace Core.Persistencia
                     // already initialized, the thread won't create a new
                     // object.
                     if (_instance == null)
-                    {
+                    {                        
                         //_instance = new Database("NetlabvValidacionEntities");
                         _instance = new Database(AppConnections.NetlabvValidacionEntities, DatabaseType.SqlServer2012);
                     }
@@ -97,11 +99,45 @@ namespace Core.Persistencia
 
     public static class AppConnections
     {
-        public static string Netlabv2Entities =>
-            "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+        public static string Netlabv2Entities => CnxEntities();
 
-        public static string NetlabvValidacionEntities =>
-            "Data Source=192.168.70.131;Initial Catalog=NLValidacionResultados; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+        public static string NetlabvValidacionEntities => CnxValidacion();
+
+        public static string CnxEntities()
+        {
+            string _connectionstring = string.Empty;
+
+            if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
+            {
+                _connectionstring = "Data Source=192.168.41.31;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
+            {
+                _connectionstring = "Data Source=192.168.41.31;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
+            {
+                _connectionstring = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            }
+            return _connectionstring;
+        }
+        public static string CnxValidacion()
+        {
+            string _connectionstring = string.Empty;
+
+            if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
+            {
+                _connectionstring = "Data Source=192.168.41.31;Initial Catalog=NLValidacionResultados; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
+            {
+                _connectionstring = "Data Source=192.168.41.31;Initial Catalog=NLValidacionResultados; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
+            {
+                _connectionstring = "Data Source=192.168.70.131;Initial Catalog=NLValidacionResultados; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+            }
+            return _connectionstring;
+        }
     }
-
 }
