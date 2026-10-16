@@ -58,15 +58,15 @@ namespace DataLayer
 
             if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
             {
-                _connectionstring = "data source=192.168.41.31;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+                _connectionstring = "Data Source=192.168.41.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
             }
             else if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
             {
-                _connectionstring = "data source=192.168.41.31;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+                _connectionstring = "Data Source=192.168.41.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
             }
             else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
             {
-                _connectionstring = "data source=192.168.70.131;initial catalog=netlab_nuevo; user=usersisnetlab; password=#$n*lb*bp_h@m$_714*$;";
+                _connectionstring = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
             }
             return _connectionstring;
         }
