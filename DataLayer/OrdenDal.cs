@@ -37,11 +37,11 @@ namespace DataLayer
 
             if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
             {
-                _connectionstring = "Data Source=192.168.41.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
+                _connectionstring = "Data Source=192.168.40.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
             }
             else if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
             {
-                _connectionstring = "Data Source=192.168.41.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
+                _connectionstring = "Data Source=192.168.40.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
             }
             else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
             {
