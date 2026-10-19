@@ -16,11 +16,11 @@ namespace Framework.DAL.Settings
 
             if (GetSetting<string>(ConnectionStringAttributeDev) == "true")
             {
-                _connectionString = "Data Source=192.168.41.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
+                _connectionString = "Data Source=192.168.40.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
             }
             else if (GetSetting<string>(ConnectionStringAttributeQA) == "true")
             {
-                _connectionString = "Data Source=192.168.41.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
+                _connectionString = "Data Source=192.168.40.31;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
             }
             else if (GetSetting<string>(ConnectionStringAttributeProd) == "true")
             {                
