@@ -45,7 +45,7 @@ namespace DataLayer
             }
             else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
             {
-                _connectionstring = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+                _connectionstring = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$";
             }
             return _connectionstring;
         }
