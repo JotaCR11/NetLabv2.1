@@ -194,13 +194,6 @@
                     </div>
                 </div>
 
-
-
-
-
-
-
-
                 <div class="block" style="border: 1px solid #000000; border-radius: 10px 10px 10px 10px;">
                     <div>
                         <div class="row">
@@ -277,25 +270,8 @@
                 </div>
 
             </div>
-
-
             <br />
             <br />
-
-
-
-
-
-            @*@for (int i = 0; i < 25; i++)
-                {
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.
-                        Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum.
-                        Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa.
-                    </p>
-                }*@
-
-
             @foreach (var muestras in Model.Muestras)
             {
                 var examenes = Model.Examenes;
@@ -343,15 +319,8 @@
                             <table style="width: 900px">
                                 <tr style="background-color: lightgray">
                                     @if (
-                                        //(rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D" ||
-                                        //                   ex.idExamen.ToUpper() == "218584E4-E754-49AC-A0AF-939EEE82EF98" ||
-                                        //                   ex.idExamen.ToUpper() == "1EB13C46-3A49-4E17-ABE1-9DDD435EA956" ||
-                                        //                   ex.idExamen.ToUpper() == "DC5F0276-9B45-46A0-9662-C37BAFE3A898" ||
-                                        //                   ex.idExamen.ToUpper() == "D763F49F-8827-42A6-AD1B-D0536651E3F5"
-                                        //                   ).Any()
-                                        //)
-                                        rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
-                                        && rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
+rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
+&& rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
                                     {
                                         <th style="border: none">
                                             TIPO DE MUESTRA PRIMARIA:
@@ -384,37 +353,6 @@
                                     </th>
                                 </tr>
 
-                                @*@if (rows.Where(ex => ex.idExamen.ToUpper() == "5A4A5684-6FF5-48BC-AD05-79C12B66490D" ||
-                                                          ex.idExamen.ToUpper() == "218584E4-E754-49AC-A0AF-939EEE82EF98" ||
-                                                          ex.idExamen.ToUpper() == "1EB13C46-3A49-4E17-ABE1-9DDD435EA956" ||
-                                                          ex.idExamen.ToUpper() == "DC5F0276-9B45-46A0-9662-C37BAFE3A898" ||
-                                                          ex.idExamen.ToUpper() == "D763F49F-8827-42A6-AD1B-D0536651E3F5"
-                                                          ).Any() &&
-                                        rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
-                                    {
-                                        <tr style="background-color: lightgray">
-                                            <th style="border: none" align="left">
-                                                TIPO DE MUESTRA PROCESADA:
-                                                <label>
-                                                    PLASMA
-                                                </label>
-                                            </th>
-                                        </tr>
-                                    }
-                                    else
-                                    {
-                                        if (rows.FirstOrDefault().FechaEmision > new DateTime(2022, 05, 17))
-                                        {
-                                            <tr style="background-color: lightgray">
-                                                <th style="border: none" align="left">
-                                                    TIPO DE MUESTRA PROCESADA:
-                                                    <label>
-                                                        @Html.DisplayFor(modelItem => muestras.TipoMuestra)
-                                                    </label>
-                                                </th>
-                                            </tr>
-                                        }
-                                    }*@
 
                                 @if (rows.FirstOrDefault().FechaEmision > new DateTime(2022, 05, 17))
                                 {
@@ -429,349 +367,441 @@
                                 }
 
                             </table>
-                            <table style="width: 900px">
-                                <tr style="background-color: lightgray">
-                                    <th width="85px">FECHA DE RESULTADO </th>
-                                    <th width="100px">ANÁLISIS</th>
-                                    @{
-                                        if (ocultaComponente != 1)
-                                        {
-                                            <th width="100px">COMPONENTE</th>
-                                        }
-                                        if (ocultaMetodo > 0)
-                                        {
-                                            <th width="100px">METODO</th>
-                                        }
-
-                                        <th width="300px">RESULTADOS</th>
-
-                                        if (unidad > 0)
-                                        {
-                                            <th>UNIDAD</th>
-                                        }
-
-                                        if (contador > 0)
-                                        {
-                                            <th>VALORES DE REFERENCIA</th>
-                                        }
-                                        if (interpretacion > 0)
-                                        {
-                                            <th>INTERPRETACIÓN</th>
-                                        }
-                                    }
-                                </tr>
-                                @foreach (var row in rows.Distinct())
-                                {
-                                    nrosecuencia = rows.OrderByDescending(x => x.NroSecuencia).FirstOrDefault().NroSecuencia;
-                                    foreach (var item in rows.Distinct())
-                                    {
-                                        if (item.NroSecuencia != nrosecuencia)
-                                        {
-                                            if (item.nroInforme != 0)
-                                            {
-                                                Texto = "Este informe reemplaza al Informe Nro: " + item.nroInforme + ", donde se realizó el cambio de resultado solicitado.";
-                                            }
-                                        }
-                                    }
-
-                                    if (row.NroSecuencia == nrosecuencia)
-                                    {
-                                        <tr>
-                                            <td>
-                                                @row.FechaHoraEmision
-                                            </td>
-                                            <td>
-                                                @row.nombreExamen
-                                            </td>
-
+                            @*aqui debe ir el cambio de tbc*@
+                            @if (rows.Distinct().FirstOrDefault().idExamen.ToUpper() == "D0CC2E73-0963-4E34-8426-DCCF41770A2C")
+                            {
+                                <table style="width: 900px">
+                                    <tr>
+                                        <td class="label"><b>Fecha de resultado</b></td>
+                                        <td>@rows.Distinct().FirstOrDefault().FechaHoraEmision</td>
+                                        <td class="label"><b>Método</b></td>
+                                        <td>@rows.Distinct().FirstOrDefault().metodo</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label"><b>Análisis</b></td>
+                                        <td colspan="3"><i>@rows.Distinct().FirstOrDefault().nombreExamen</i></td>
+                                        @*Secuenciación dirigida de próxima generación para la identificación de micobacterias y detección de resistencia a drogas anti-TB de primera y segunda línea en <i>Mycobacterium tuberculosis*@
+                                    </tr>
+                                    <tr class="blank"><td colspan="4"><br /></td></tr>
+                                    <tr class="result">
+                                        <td class="label" colspan="2"><b>RESULTADO DE LA IDENTIFIACIÓN</b></td>
+                                        <td class="label" align="left" colspan="2">
                                             @{
-                                                if (ocultaComponente != 1)
+                                                foreach (var row in rows.Distinct())
                                                 {
-                                                    <td> @row.Componente</td>
-                                                }
-
-                                            }
-
-                                            @{
-                                                if (ocultaMetodo > 0)
-                                                {
-                                                    <td> @row.metodo</td>
-                                                }
-                                            }
-                                            <td align=@alineado>
-                                                @{
-                                                    string GlosaPadre = "";
-                                                    var CodigoParent = "";
-                                                    var printPadre = 0;
-                                                    foreach (var opcion in row.ListJsResultados.OrderBy(a => a.IdAnalitoOpcionParent).ToList())
+                                                    nrosecuencia = rows.OrderByDescending(x => x.NroSecuencia).FirstOrDefault().NroSecuencia;
+                                                    foreach (var item in rows.Distinct())
                                                     {
-                                                        if (opcion.Tipo == 2 || opcion.Tipo == 5)
+                                                        if (item.NroSecuencia != nrosecuencia)
                                                         {
-                                                            if (CodigoParent != opcion.IdAnalitoOpcionParent && (!string.IsNullOrWhiteSpace(opcion.IdAnalitoOpcionParent) && opcion.IdAnalitoOpcionParent.ToString() == opcion.IdAnalitoOpcionParent.ToString().ToUpper()))
+                                                            if (item.nroInforme != 0)
                                                             {
-                                                                GlosaPadre = opcion.GlosaParent;
-                                                                CodigoParent = opcion.IdAnalitoOpcionParent;
-                                                                if (printPadre == 0)
+                                                                Texto = "Este informe reemplaza al Informe Nro: " + item.nroInforme + ", donde se realizó el cambio de resultado solicitado.";
+                                                            }
+                                                        }
+                                                    }
+                                                    if (row.NroSecuencia == nrosecuencia)
+                                                    {
+                                                        string res1 = row.ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionResultado == 7343)?.Glosa;
+                                                        string linaje = "";
+                                                        if (row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7355").Count() > 0)
+                                                        {
+                                                            linaje = string.Join(",",
+                                                                        row.ListJsResultados
+                                                                        .Where(p => p.IdAnalitoOpcionParent == "7355")
+                                                                        .Select(p => p.Glosa));
+
+                                                            <p><i>@res1 (@linaje)</i></p>
+                                                        }
+                                                        else
+                                                        {
+                                                            <p><i>@res1</i></p>
+                                                        }
+
+                                                        foreach (var opGen in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7344"))
+                                                        {
+                                                            <p><i> @opGen.Glosa </i></p>
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        </td>
+                                    </tr>
+                                    @{
+                                        foreach (var row in rows.Distinct())
+                                        {
+                                            if (row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7356").Count() > 0)
+                                            {
+                                                <tr>
+                                                    <td class="label" align="left" colspan="4"><b>RESULTADOS DEL PANEL DE SUSCEPTIBILIDAD</b></td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2"><b>FÁRMACO</b></td>
+                                                    <td colspan="2"><b>RESULTADO</b></td>
+                                                </tr>
+                                                foreach (var item in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7356" && p.visible == "1"))
+                                                {
+                                                    <tr>
+                                                        <td colspan="2">
+                                                            <label>@item.Glosa</label>
+                                                        </td>
+                                                        <td colspan="2">
+                                                            <label>@row.ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == item.IdAnalitoOpcionResultado.ToString()).Glosa</label>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                </table>
+                            }
+                            else
+                            {
+                                <table style="width: 900px">
+                                    <tr style="background-color: lightgray">
+                                        <th width="85px">FECHA DE RESULTADO </th>
+                                        <th width="100px">ANÁLISIS</th>
+                                        @{
+                                            if (ocultaComponente != 1)
+                                            {
+                                                <th width="100px">COMPONENTE</th>
+                                            }
+                                            if (ocultaMetodo > 0)
+                                            {
+                                                <th width="100px">METODO</th>
+                                            }
+
+                                            <th width="300px">RESULTADOS</th>
+
+                                            if (unidad > 0)
+                                            {
+                                                <th>UNIDAD</th>
+                                            }
+
+                                            if (contador > 0)
+                                            {
+                                                <th>VALORES DE REFERENCIA</th>
+                                            }
+                                            if (interpretacion > 0)
+                                            {
+                                                <th>INTERPRETACIÓN</th>
+                                            }
+                                        }
+                                    </tr>
+                                    @foreach (var row in rows.Distinct())
+                                    {
+                                        nrosecuencia = rows.OrderByDescending(x => x.NroSecuencia).FirstOrDefault().NroSecuencia;
+                                        foreach (var item in rows.Distinct())
+                                        {
+                                            if (item.NroSecuencia != nrosecuencia)
+                                            {
+                                                if (item.nroInforme != 0)
+                                                {
+                                                    Texto = "Este informe reemplaza al Informe Nro: " + item.nroInforme + ", donde se realizó el cambio de resultado solicitado.";
+                                                }
+                                            }
+                                        }
+
+                                        if (row.NroSecuencia == nrosecuencia)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @row.FechaHoraEmision
+                                                </td>
+                                                <td>
+                                                    @row.nombreExamen
+                                                </td>
+
+                                                @{
+                                                    if (ocultaComponente != 1)
+                                                    {
+                                                        <td> @row.Componente</td>
+                                                    }
+
+                                                }
+
+                                                @{
+                                                    if (ocultaMetodo > 0)
+                                                    {
+                                                        <td> @row.metodo</td>
+                                                    }
+                                                }
+                                                <td align=@alineado>
+                                                    @{
+                                                        string GlosaPadre = "";
+                                                        var CodigoParent = "";
+                                                        var printPadre = 0;
+                                                        foreach (var opcion in row.ListJsResultados.OrderBy(a => a.IdAnalitoOpcionParent).ToList())
+                                                        {
+                                                            if (opcion.Tipo == 2 || opcion.Tipo == 5)
+                                                            {
+                                                                if (CodigoParent != opcion.IdAnalitoOpcionParent && (!string.IsNullOrWhiteSpace(opcion.IdAnalitoOpcionParent) && opcion.IdAnalitoOpcionParent.ToString() == opcion.IdAnalitoOpcionParent.ToString().ToUpper()))
                                                                 {
-                                                                    if (!string.IsNullOrEmpty(opcion.GlosaParent))
+                                                                    GlosaPadre = opcion.GlosaParent;
+                                                                    CodigoParent = opcion.IdAnalitoOpcionParent;
+                                                                    if (printPadre == 0)
                                                                     {
-                                                                        <div>
-                                                                            <u>
-                                                                                @Html.DisplayFor(modelItem => opcion.GlosaParent) &nbsp;&nbsp; @opcion.Unidad
-                                                                            </u>
-
-                                                                        </div>
-                                                                    }
-                                                                    printPadre++;
-                                                                }
-
-                                                                string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
-                                                                <br />
-                                                                foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
-                                                                {
-                                                                    foreach (var ValOpcion2 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
-                                                                    {
-
-                                                                        bool valor = false;
-
-                                                                        if (ValOpcion2.visible != null)
+                                                                        if (!string.IsNullOrEmpty(opcion.GlosaParent))
                                                                         {
-                                                                            var str = ValOpcion2.visible.ToString();
-
-                                                                            valor = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
-                                                                        }
-
-
-                                                                        if (valor)
-                                                                        {
-                                                                            <div style="display:inline-block; width:auto;">
-
-                                                                                @Html.DisplayFor(modelItem => ValOpcion2.Glosa): &nbsp;&nbsp; @ValOpcion2.Unidad
+                                                                            <div>
+                                                                                <u>
+                                                                                    @Html.DisplayFor(modelItem => opcion.GlosaParent) &nbsp;&nbsp; @opcion.Unidad
+                                                                                </u>
 
                                                                             </div>
                                                                         }
+                                                                        printPadre++;
+                                                                    }
 
-                                                                        foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                                    string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
+                                                                    <br />
+                                                                    foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
+                                                                    {
+                                                                        foreach (var ValOpcion2 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
                                                                         {
-                                                                            bool valor3 = false;
 
-                                                                            if (ValOpcion3.visible != null)
+                                                                            bool valor = false;
+
+                                                                            if (ValOpcion2.visible != null)
                                                                             {
-                                                                                var str = ValOpcion3.visible.ToString();
+                                                                                var str = ValOpcion2.visible.ToString();
 
-                                                                                valor3 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
+                                                                                valor = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
                                                                             }
 
-                                                                            if (valor3)
+
+                                                                            if (valor)
                                                                             {
-                                                                                if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
+                                                                                <div style="display:inline-block; width:auto;">
+
+                                                                                    @Html.DisplayFor(modelItem => ValOpcion2.Glosa): &nbsp;&nbsp; @ValOpcion2.Unidad
+
+                                                                                </div>
+                                                                            }
+
+                                                                            foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                                            {
+                                                                                bool valor3 = false;
+
+                                                                                if (ValOpcion3.visible != null)
+                                                                                {
+                                                                                    var str = ValOpcion3.visible.ToString();
+
+                                                                                    valor3 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
+                                                                                }
+
+                                                                                if (valor3)
+                                                                                {
+                                                                                    if (!String.IsNullOrEmpty(ValOpcion3.Glosa))
+                                                                                    {
+                                                                                        <div style="display:inline-block; width:auto;">
+                                                                                            <p>
+                                                                                                : @Html.DisplayFor(modelItem => ValOpcion3.Glosa) &nbsp;&nbsp; @ValOpcion3.Unidad
+                                                                                            </p>
+                                                                                        </div>
+                                                                                        <br />
+                                                                                    }
+                                                                                }
+
+                                                                                foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                                                {
+
+                                                                                    bool valor4 = false;
+
+                                                                                    if (ValOpcion4.visible != null)
+                                                                                    {
+                                                                                        var str = ValOpcion4.visible.ToString();
+
+                                                                                        valor4 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
+                                                                                    }
+
+
+                                                                                    if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && valor4)
+                                                                                    {
+                                                                                        <div style="display:inline-block; width:auto;">
+                                                                                            <p>
+                                                                                                - @Html.DisplayFor(modelItem => ValOpcion4.Glosa) &nbsp;&nbsp; @ValOpcion4.Unidad
+                                                                                            </p>
+                                                                                        </div>
+                                                                                        <br />
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+
+                                                                    }
+                                                                }
+                                                            }
+                                                            else
+                                                            {
+                                                                GlosaPadre = opcion.GlosaParent;
+
+                                                                if (CodigoParent != opcion.IdAnalitoOpcionParent && (!string.IsNullOrWhiteSpace(opcion.IdAnalitoOpcionParent) && opcion.IdAnalito != Guid.Empty && opcion.IdAnalito != null && opcion.IdAnalitoOpcionParent.ToString().ToUpper() == opcion.IdAnalito.ToString().ToUpper()))
+                                                                //if(GlosaPadre.Length == 0)
+                                                                {
+
+                                                                    CodigoParent = opcion.IdAnalitoOpcionParent;
+                                                                    if (printPadre == 0)
+                                                                    {
+                                                                        if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
+                                                                        {
+                                                                            <div>
+
+                                                                                <u>
+                                                                                    @Html.DisplayFor(modelItem => opcion.GlosaParent) &nbsp;&nbsp; @opcion.Unidad
+                                                                                </u>
+
+                                                                            </div>
+                                                                        }
+                                                                        printPadre++;
+                                                                    }
+
+                                                                    string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
+                                                                    if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
+                                                                    {
+                                                                        <br />
+                                                                    }
+
+                                                                    foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
+                                                                    {
+                                                                        foreach (var ValOpcion2 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                                        {
+                                                                            bool valor2 = false;
+
+                                                                            if (ValOpcion2.visible != null)
+                                                                            {
+                                                                                var str = ValOpcion2.visible.ToString();
+
+                                                                                valor2 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
+                                                                            }
+                                                                            if (ValOpcion2.GlosaParent == opcion.GlosaParent)
+                                                                            {
+                                                                                if (valor2)
+                                                                                {
+                                                                                    <div style="display:inline-block; width:auto;">
+                                                                                        @Html.DisplayFor(modelItem => ValOpcion2.Glosa) &nbsp;&nbsp; @ValOpcion2.Unidad
+                                                                                    </div>
+                                                                                }
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                if (valor2)
+                                                                                {
+                                                                                    <div style="display:inline-block; width:auto;">
+                                                                                        @Html.DisplayFor(modelItem => ValOpcion2.GlosaParent): @Html.DisplayFor(modelItem => ValOpcion2.Glosa) &nbsp;&nbsp; @ValOpcion2.Unidad
+                                                                                    </div>
+                                                                                }
+                                                                            }
+                                                                            @*<br />*@
+                                                                            foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                                            {
+                                                                                bool valor3 = false;
+
+                                                                                if (ValOpcion3.visible != null)
+                                                                                {
+                                                                                    var str = ValOpcion3.visible.ToString();
+
+                                                                                    valor3 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
+                                                                                }
+
+                                                                                if (!String.IsNullOrEmpty(ValOpcion3.Glosa) && valor3)
                                                                                 {
                                                                                     <div style="display:inline-block; width:auto;">
                                                                                         <p>
                                                                                             : @Html.DisplayFor(modelItem => ValOpcion3.Glosa) &nbsp;&nbsp; @ValOpcion3.Unidad
                                                                                         </p>
                                                                                     </div>
-                                                                                    <br />
-                                                                                }
-                                                                            }
-
-                                                                            foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
-                                                                            {
-
-                                                                                bool valor4 = false;
-
-                                                                                if (ValOpcion4.visible != null)
-                                                                                {
-                                                                                    var str = ValOpcion4.visible.ToString();
-
-                                                                                    valor4 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
-                                                                                }
-
-
-                                                                                if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && valor4)
-                                                                                {
-                                                                                    <div style="display:inline-block; width:auto;">
-                                                                                        <p>
-                                                                                            - @Html.DisplayFor(modelItem => ValOpcion4.Glosa) &nbsp;&nbsp; @ValOpcion4.Unidad
-                                                                                        </p>
-                                                                                    </div>
-                                                                                    <br />
-                                                                                }
-                                                                            }
-                                                                        }
-                                                                    }
-
-                                                                }
-                                                            }
-                                                        }
-                                                        else
-                                                        {
-                                                            GlosaPadre = opcion.GlosaParent;
-
-                                                            if (CodigoParent != opcion.IdAnalitoOpcionParent && (!string.IsNullOrWhiteSpace(opcion.IdAnalitoOpcionParent) && opcion.IdAnalito != Guid.Empty && opcion.IdAnalito != null && opcion.IdAnalitoOpcionParent.ToString().ToUpper() == opcion.IdAnalito.ToString().ToUpper()))
-                                                            //if(GlosaPadre.Length == 0)
-                                                            {
-
-                                                                CodigoParent = opcion.IdAnalitoOpcionParent;
-                                                                if (printPadre == 0)
-                                                                {
-                                                                    if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
-                                                                    {
-                                                                        <div>
-
-                                                                            <u>
-                                                                                @Html.DisplayFor(modelItem => opcion.GlosaParent) &nbsp;&nbsp; @opcion.Unidad
-                                                                            </u>
-
-                                                                        </div>
-                                                                    }
-                                                                    printPadre++;
-                                                                }
-
-                                                                string IdAnalitoOpcionParent = opcion.IdAnalitoOpcionParent;
-                                                                if (!string.IsNullOrEmpty(opcion.GlosaParent.ToString().TrimEnd()))
-                                                                {
-                                                                    <br />
-                                                                }
-
-                                                                foreach (var ValOpcion in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == opcion.IdAnalitoOpcionParent).ToList())
-                                                                {
-                                                                    foreach (var ValOpcion2 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion.IdAnalitoOpcionResultado.ToString()).ToList())
-                                                                    {
-                                                                        bool valor2 = false;
-
-                                                                        if (ValOpcion2.visible != null)
-                                                                        {
-                                                                            var str = ValOpcion2.visible.ToString();
-
-                                                                            valor2 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
-                                                                        }
-                                                                        if (ValOpcion2.GlosaParent == opcion.GlosaParent)
-                                                                        {
-                                                                            if (valor2)
-                                                                            {
-                                                                                <div style="display:inline-block; width:auto;">
-                                                                                    @Html.DisplayFor(modelItem => ValOpcion2.Glosa) &nbsp;&nbsp; @ValOpcion2.Unidad
-                                                                                </div>
-                                                                            }
-                                                                        }
-                                                                        else
-                                                                        {
-                                                                            if (valor2)
-                                                                            {
-                                                                                <div style="display:inline-block; width:auto;">
-                                                                                    @Html.DisplayFor(modelItem => ValOpcion2.GlosaParent): @Html.DisplayFor(modelItem => ValOpcion2.Glosa) &nbsp;&nbsp; @ValOpcion2.Unidad
-                                                                                </div>
-                                                                            }
-                                                                        }
-                                                                        @*<br />*@
-                                                                        foreach (var ValOpcion3 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion2.IdAnalitoOpcionResultado.ToString()).ToList())
-                                                                        {
-                                                                            bool valor3 = false;
-
-                                                                            if (ValOpcion3.visible != null)
-                                                                            {
-                                                                                var str = ValOpcion3.visible.ToString();
-
-                                                                                valor3 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
-                                                                            }
-
-                                                                            if (!String.IsNullOrEmpty(ValOpcion3.Glosa) && valor3)
-                                                                            {
-                                                                                <div style="display:inline-block; width:auto;">
-                                                                                    <p>
-                                                                                        : @Html.DisplayFor(modelItem => ValOpcion3.Glosa) &nbsp;&nbsp; @ValOpcion3.Unidad
-                                                                                    </p>
-                                                                                </div>
-                                                                                @*<br />*@
-                                                                            }
-                                                                            if (ValOpcion3.IdAnalitoOpcionResultado == sars)
-                                                                            {
-                                                                                mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion3.Glosa.ToString();
-                                                                                bSars = 1;
-                                                                            }
-                                                                            foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
-                                                                            {
-                                                                                bool valor4 = false;
-
-                                                                                if (ValOpcion4.visible != null)
-                                                                                {
-                                                                                    var str = ValOpcion4.visible.ToString();
-
-                                                                                    valor4 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
-                                                                                }
-
-                                                                                if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && valor4)
-                                                                                {
-                                                                                    <div style="display:inline-block; width:auto;">
-                                                                                        <p>
-                                                                                            - @Html.DisplayFor(modelItem => ValOpcion4.Glosa) &nbsp;&nbsp; @ValOpcion4.Unidad
-                                                                                        </p>
-                                                                                    </div>
-
                                                                                     @*<br />*@
                                                                                 }
-
-
-                                                                                foreach (var ValOpcion5 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion4.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                                                if (ValOpcion3.IdAnalitoOpcionResultado == sars)
                                                                                 {
-                                                                                    bool valor5 = false;
+                                                                                    mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion3.Glosa.ToString();
+                                                                                    bSars = 1;
+                                                                                }
+                                                                                foreach (var ValOpcion4 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion3.IdAnalitoOpcionResultado.ToString()).ToList())
+                                                                                {
+                                                                                    bool valor4 = false;
 
-                                                                                    if (ValOpcion5.visible != null)
+                                                                                    if (ValOpcion4.visible != null)
                                                                                     {
-                                                                                        var str = ValOpcion5.visible.ToString();
+                                                                                        var str = ValOpcion4.visible.ToString();
 
-                                                                                        valor5 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
+                                                                                        valor4 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
                                                                                     }
-                                                                                    if (!String.IsNullOrEmpty(ValOpcion5.Glosa) && valor5)
+
+                                                                                    if (!String.IsNullOrEmpty(ValOpcion4.Glosa) && valor4)
                                                                                     {
                                                                                         <div style="display:inline-block; width:auto;">
                                                                                             <p>
-                                                                                                - @Html.DisplayFor(modelItem => ValOpcion5.Glosa) &nbsp;&nbsp; @ValOpcion5.Unidad
+                                                                                                - @Html.DisplayFor(modelItem => ValOpcion4.Glosa) &nbsp;&nbsp; @ValOpcion4.Unidad
                                                                                             </p>
                                                                                         </div>
+
+                                                                                        @*<br />*@
                                                                                     }
-                                                                                    if (ValOpcion5.IdAnalitoOpcionResultado == panelsars)
+
+
+                                                                                    foreach (var ValOpcion5 in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent.ToString() == ValOpcion4.IdAnalitoOpcionResultado.ToString()).ToList())
                                                                                     {
-                                                                                        mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion5.Glosa.ToString();
-                                                                                        bSarsPanel = 1;
+                                                                                        bool valor5 = false;
+
+                                                                                        if (ValOpcion5.visible != null)
+                                                                                        {
+                                                                                            var str = ValOpcion5.visible.ToString();
+
+                                                                                            valor5 = str == "1" || str.Equals("true", StringComparison.OrdinalIgnoreCase);
+                                                                                        }
+                                                                                        if (!String.IsNullOrEmpty(ValOpcion5.Glosa) && valor5)
+                                                                                        {
+                                                                                            <div style="display:inline-block; width:auto;">
+                                                                                                <p>
+                                                                                                    - @Html.DisplayFor(modelItem => ValOpcion5.Glosa) &nbsp;&nbsp; @ValOpcion5.Unidad
+                                                                                                </p>
+                                                                                            </div>
+                                                                                        }
+                                                                                        if (ValOpcion5.IdAnalitoOpcionResultado == panelsars)
+                                                                                        {
+                                                                                            mensajeResultadoSars = "* El CT (cycle threshold) molecular es " + ValOpcion5.Glosa.ToString();
+                                                                                            bSarsPanel = 1;
+                                                                                        }
                                                                                     }
                                                                                 }
+                                                                                <br />
                                                                             }
                                                                             <br />
                                                                         }
-                                                                        <br />
+
                                                                     }
-
                                                                 }
-                                                            }
 
+                                                            }
                                                         }
                                                     }
+                                                </td>
+                                                @{
+                                                    if (unidad > 0)
+                                                    {
+                                                        <td>@row.unidad</td>
+                                                    }
+                                                    if (contador > 0)
+                                                    {
+                                                        <td>
+                                                            @row.ValorReferencia
+                                                        </td>
+                                                    }
+                                                    if (interpretacion > 0)
+                                                    {
+                                                        <td>
+                                                            @row.interpretacion
+                                                        </td>
+                                                    }
                                                 }
-                                            </td>
-                                            @{
-                                                if (unidad > 0)
-                                                {
-                                                    <td>@row.unidad</td>
-                                                }
-                                                if (contador > 0)
-                                                {
-                                                    <td>
-                                                        @row.ValorReferencia
-                                                    </td>
-                                                }
-                                                if (interpretacion > 0)
-                                                {
-                                                    <td>
-                                                        @row.interpretacion
-                                                    </td>
-                                                }
-                                            }
-                                        </tr>
+                                            </tr>
+                                        }
                                     }
-                                }
-                            </table>
+                                </table>
+                            }
                         </div>
                         <br />
                         <br />
@@ -793,7 +823,8 @@
                 }
                 //if (Model.Examenes.Count == 1)
                 //{
-                if (Model.Examenes.FirstOrDefault().idEnfermedad != "1005684")
+                if (//Model.Examenes.FirstOrDefault().idEnfermedad != "1005684" ||
+                    Model.Examenes.FirstOrDefault().idExamen.ToUpper() != "D0CC2E73-0963-4E34-8426-DCCF41770A2C")
                 {
                     <div class="block" style="border: 1px solid #000000;height:40px;border-radius: 10px 10px 10px 10px;text-align:left;padding-left:10px;">
                         Valores de decisión clínica:

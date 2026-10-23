@@ -24,7 +24,7 @@ namespace Framework.DAL.Settings
             }
             else if (GetSetting<string>(ConnectionStringAttributeProd) == "true")
             {                
-                _connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$;";
+                _connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$";
             }
 
             try
