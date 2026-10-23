@@ -368,7 +368,7 @@ rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
 
                             </table>
                             @*aqui debe ir el cambio de tbc*@
-                            @if (@rows.Distinct().FirstOrDefault().idExamen.ToUpper() == "D0CC2E73-0963-4E34-8426-DCCF41770A2C")
+                            @if (rows.Distinct().FirstOrDefault().idExamen.ToUpper() == "D0CC2E73-0963-4E34-8426-DCCF41770A2C")
                             {
                                 <table style="width: 900px">
                                     <tr>
@@ -439,7 +439,7 @@ rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
                                                     <td colspan="2"><b>FÁRMACO</b></td>
                                                     <td colspan="2"><b>RESULTADO</b></td>
                                                 </tr>
-                                                foreach (var item in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7356"))
+                                                foreach (var item in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7356" && p.visible == "1"))
                                                 {
                                                     <tr>
                                                         <td colspan="2">
