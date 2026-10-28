@@ -15,6 +15,9 @@ namespace Model
         public string icon { get; set; } //] [varchar](50) NULL,
         public int idMenuPadre {get;set; } //] [int] NULL,
 	    public int orden {get;set; } //] [int] NULL,
+        public int enlaceTx { get; set; }
+        public int enlaceLaboratorio { get; set; }
+        public int enlaceLibre { get; set; }
 
         public List<Menu> hijos { get; set; } //] [List<Menu>] NULL,
     }

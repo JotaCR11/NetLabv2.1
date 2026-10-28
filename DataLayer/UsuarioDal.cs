@@ -1354,5 +1354,23 @@ namespace DataLayer
             InputParameterAdd.Varchar(objCommand, "codigo", codigo.codigo);
             ExecuteNonQuery(objCommand);
         }
+        public List<int> ObtenerMenusPeedInternacionalUsuario(int idUsuario)
+        {
+            var ids = new List<int>();
+            var objCommand = GetSqlCommand("pNLS_ObtenerMenusPeedInternacionalUsuario");
+            InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+
+            DataTable dataUsuarios = Execute(objCommand);
+
+            if (dataUsuarios.Rows.Count == 0)
+                return ids;
+
+            for (int i = 0; i < dataUsuarios.Rows.Count; i++)
+            {
+                var row = dataUsuarios.Rows[i];
+                ids.Add(Converter.GetInt(row, "idMenu"));
+            }
+            return ids;
+        }
     }
 }
