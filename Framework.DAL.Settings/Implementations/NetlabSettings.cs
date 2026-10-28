@@ -9,8 +9,9 @@ namespace Framework.DAL.Settings.Implementations
         private const string ConnectionStringAttributeDev = "useConnectionDev";
         private const string ConnectionStringAttributeQA  = "useConnectionQA";
         private const string ConnectionStringAttributeProd = "useConnectionProd";
+        private const string ConnectionStringAttributePeedInternacional = "useConnectionPeedInternacional";
 
-        public NetlabSettings() : base(ConnectionStringAttributeDev, ConnectionStringAttributeQA, ConnectionStringAttributeProd, CommandTimeoutAttribute)
+        public NetlabSettings() : base(ConnectionStringAttributeDev, ConnectionStringAttributeQA, ConnectionStringAttributeProd, ConnectionStringAttributePeedInternacional, CommandTimeoutAttribute)
         {
         }
     }
