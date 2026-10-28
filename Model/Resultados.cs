@@ -453,10 +453,10 @@ namespace Model
         public string protegido_diag { get; set; }
         public string tipo_muestra_diag { get; set; }
         public string gestante_diag { get; set; }
-        public DateTime fecha_ini_sint { get; set; }
+        public string fecha_ini_sint { get; set; }
         public string fecha_ini_def { get; set; }
         public string cod_dengue_def { get; set; }
-        public DateTime fecha_not { get; set; }
+        public string fecha_not { get; set; }
         public string codigo_cdc { get; set; }
         public string codigo_Extrerno { get; set; }
         public string codigoOrden { get; set; }
