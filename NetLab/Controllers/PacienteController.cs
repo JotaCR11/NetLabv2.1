@@ -12,6 +12,7 @@ using BusinessLayer.Compartido.Enums;
 using Ubigeo = Model.Ubigeo;
 using DataLayer;
 using System.Configuration;
+using NetLab.Extensions.Request;
 
 namespace NetLab.Controllers
 {
@@ -1440,6 +1441,75 @@ namespace NetLab.Controllers
             ViewBag.notFound = "No se encontraron resultados";
             ViewBag.tipo = 1;
             return PartialView("_Busqueda", pageOfPacientes);
+        }
+
+        public ActionResult RecepcionDatoCDC(Paciente paciente)
+        {
+            return PartialView("_RecepcionCDC", paciente);
+        }
+
+        public JsonResult DatoNotiwebNetlab(RecepcionCdc recepcionCdc)
+        {
+            Session["recepcionCdc"] = recepcionCdc;
+            ResultadosBl resultado = new ResultadosBl();
+            var datoNotiwebNetlab = new DatoNotiwebNetlab();
+            datoNotiwebNetlab = resultado.GetDatoNotiwebNetlabs(recepcionCdc);
+            if (string.IsNullOrEmpty(datoNotiwebNetlab.cod_tipo_doc_pac))
+            {
+                //consulta api, carga tabla y registra orden
+                DatoNotiwebInput data = new DatoNotiwebInput()
+                {
+                    semana_diag = ObtenerSemanaEpidemiologica(DateTime.Parse(recepcionCdc.FechaNotificacion)).ToString(),
+                    anio_diag = recepcionCdc.FechaNotificacion.Substring(0, 4),
+                    cod_e_salud = recepcionCdc.CodigoUnico,
+                    cod_diag = "A97.1",
+                    cod_tipo_doc_pac = recepcionCdc.TipoDocumento.ToString(),
+                    nro_doc_pac = recepcionCdc.NroDocumento
+                };
+
+                ResponseDatoNotiwebNetlab result = new ResponseDatoNotiwebNetlab();
+                result = new SendRquest().GetDatosFichaCDC(data, recepcionCdc, Logueado.idUsuario);
+
+                if (result.statusCode == 200)
+                {
+                    if (result.data != null)
+                    {
+                        result.data.cod_estab_salud_est = recepcionCdc.CodigoUnico;
+                        result.data.fecha_ini_sint = FormatoFechaCDC(result.data.fecha_ini_sint);
+                        result.data.fecha_not = FormatoFechaCDC(result.data.fecha_not);
+
+                        resultado.RegistroDatoNotiwebNetlab(result.data);
+                    }
+                    else
+                    {
+                        recepcionCdc.ApiResponseToken = new ApiResponseTokenCDC()
+                        {
+                            message = result.message
+                        };    
+                    }
+                }
+            }
+            return Json(recepcionCdc, JsonRequestBehavior.AllowGet); ;
+        }
+
+        public static int ObtenerSemanaEpidemiologica(DateTime fecha)
+        {
+            CultureInfo culturaInfo = CultureInfo.CurrentCulture;
+            Calendar calendario = culturaInfo.DateTimeFormat.Calendar;
+
+            // Configuración estándar para el conteo de semanas epidemiológicas
+            return calendario.GetWeekOfYear(
+                fecha,
+                CalendarWeekRule.FirstFourDayWeek,
+                DayOfWeek.Sunday
+            );
+        }
+
+        public string FormatoFechaCDC(string fecha)
+        {
+            fecha = fecha.Substring(0, 10);
+            DateTime fechaDateTime = DateTime.ParseExact(fecha, "MM/dd/yyyy", CultureInfo.InvariantCulture);
+            return fechaDateTime.ToString("yyyy-MM-dd");
         }
     }
 }

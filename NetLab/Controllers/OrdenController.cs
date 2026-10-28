@@ -650,7 +650,8 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult AddExamen(int idLaboratorio, int idEnfermedad, string idExamen, int idTipoMuestra, string fechaColeccion,
                                       string horaColeccion, int idMaterial, bool noPrecisaVolumen, decimal volumen, int cantidad, int tipoMaterial,
-                                      string fechaEnvio, string horaEnvio, int IdProyecto, string DcObligatorio = null, bool RechazoObligatorio = false)
+                                      string fechaEnvio, string horaEnvio, int IdProyecto, string DcObligatorio = null, bool RechazoObligatorio = false,
+                                      string RecepcionCDC = null)
         {
             //ENFERMEDADES AGREGADAS
             var enfermedadListAgregados = new List<Enfermedad>();
@@ -675,7 +676,11 @@ namespace NetLab.Controllers
             var laboratorioBl = new LaboratorioBl();
             var laboratorioList = StaticCache.ObtenerLaboratoriosFiltrado();
 
-
+            var recepcionCDC = new RecepcionCdc();
+            if (Session["recepcionCdc"] != null)
+            {
+                recepcionCDC = (RecepcionCdc)Session["recepcionCdc"];
+            }
 
             //LABORATORIO
             if ((List<LaboratorioVMSelect>)Session["laboratorioList"] == null)
@@ -739,7 +744,7 @@ namespace NetLab.Controllers
                 x.Enfermedad.idEnfermedad == idEnfermedad &&
                 x.IdTipoMuestra == idTipoMuestra);
 
-            if (ordenExamen == null)
+            if (ordenExamen == null || recepcionCDC.page == "cdc")
             {
                 ordenExamen = new OrdenExamen
                 {
@@ -764,7 +769,7 @@ namespace NetLab.Controllers
                 ordenExamen.nroMuestra = nroMuestra;
                 ordenExamen.idPaciente = idPaciente;
                 /***********************************************************************************************/
-                if (ordenMuestra == null)
+                if (ordenMuestra == null || recepcionCDC.page == "cdc")
                 {
                     ordenMuestra = new OrdenMuestra
                     {
@@ -1623,7 +1628,7 @@ namespace NetLab.Controllers
         /// <param name="codigoOrden"></param>
         /// <param name="tipoRegistro"></param>
         /// <returns></returns>
-        public ActionResult New(String idPaciente, String NroDocumento, String Nombre, String codigoOrden, int? tipoRegistro, bool? recepcionTbc)
+        public ActionResult New(String idPaciente, String NroDocumento, String Nombre, String codigoOrden, int? tipoRegistro, bool? recepcionTbc, string Page)
         {
             DelSessionOrden();
             Session["idPaciente"] = idPaciente;
@@ -1757,10 +1762,77 @@ namespace NetLab.Controllers
                 orden.enfermedadList = tmporden.enfermedadList;
 
                 return View("NewTb", orden);
-            }
+            }      
 
+            if (!string.IsNullOrEmpty(Page))
+            {
+                orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
+                StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
+                int idEnfermedad = orden.recepcionCdc.IdEnfermedad;
+                string idExamen = orden.recepcionCdc.IdExamen.ToString();
+                var enfermedadList = new List<Enfermedad>();
+                enfermedadList.Add(new Enfermedad
+                {
+                    idEnfermedad = idEnfermedad,
+                    nombre = orden.recepcionCdc.NombreEnfermedad
+                });
+                Session["enfermedadList"] = enfermedadList;
+
+                var examenList = new List<Examen>();
+                examenList.Add(new Examen
+                {
+                    idExamen = Guid.Parse(idExamen),
+                    nombre = orden.recepcionCdc.NombreExamen
+                });
+                Session["examenList"] = examenList;
+
+                var tipoMuestraList = new List<TipoMuestra>();
+                Session["tipoMuestraList"] = tipoMuestraList;
+            }
+            else
+            {
+                Session["recepcionCdc"] = null;
+            }
             return View(orden);
-            //return View(nuevaOrden);
+        }
+
+        public ActionResult EjecutaAddExamen()
+        {
+            var cdc = new RecepcionCdc();
+            string _fechaColeccion = "";
+            string _horaColeccion = "";
+
+            if (Session["recepcionCdc"] != null)
+            {              
+                cdc = (RecepcionCdc)Session["recepcionCdc"];
+                //Session["recepcionCdc"] = null;
+                DateTime fecha = Convert.ToDateTime(cdc.FechaNotificacion);
+                string fechaColeccion = fecha.ToString("dd/MM/yyyy");
+                _fechaColeccion = fechaColeccion;
+
+                DateTime now = DateTime.Now;
+                string horaColeccion = now.ToString("HH:mm");
+                _horaColeccion = horaColeccion;
+            }
+            return RedirectToAction("AddExamen", new
+            {
+                idLaboratorio = cdc.IdEstablecimiento,
+                idEnfermedad = cdc.IdEnfermedad,
+                idExamen = cdc.IdExamen,
+                idTipoMuestra = cdc.IdTipomuestra,
+                fechaColeccion = _fechaColeccion,
+                horaColeccion = _horaColeccion,
+                idMaterial = cdc.idMaterial,
+                noPrecisaVolumen = false,
+                volumen = cdc.volumen,
+                cantidad = 1,
+                tipoMaterial = 1,
+                fechaEnvio = _fechaColeccion,
+                horaEnvio = _horaColeccion,
+                IdProyecto = 1,
+                DcObligatorio = false,
+                RechazoObligatorio = false
+            });
         }
 
         /// <summary>
@@ -2677,6 +2749,12 @@ namespace NetLab.Controllers
                 if (this.Session["ordenExamenListAgregados"] != null)
                 {
                     ordenExamenListAgregados = (List<OrdenExamen>)this.Session["ordenExamenListAgregados"];
+
+                    //ordenExamenListAgregados = ordenExamenListAgregados?
+                    //.Skip(Math.Max(0, ordenExamenListAgregados.Count - 1))
+                    //.ToList()
+                    //?? new List<OrdenExamen>();
+
                 }
                 if (nroMuestra != null)
                 {
@@ -2698,6 +2776,11 @@ namespace NetLab.Controllers
                 if (Session["ordenMuestraListAgregados"] != null && ((List<OrdenMuestra>)Session["ordenMuestraListAgregados"]).Count > 0)
                 {
                     ordenMuestraListAgregados = (List<OrdenMuestra>)Session["ordenMuestraListAgregados"];
+
+                    //ordenMuestraListAgregados = ordenMuestraListAgregados?
+                    //.Skip(Math.Max(0, ordenMuestraListAgregados.Count - 1))
+                    //.ToList()
+                    //?? new List<OrdenMuestra>();
 
                     foreach (var ordenMuestra in ordenMuestraListAgregados)
                     {
@@ -2783,6 +2866,12 @@ namespace NetLab.Controllers
                 if (this.Session["ordenMaterialListAgregados"] != null)
                 {
                     ordenMaterialListAgregados = (List<OrdenMaterial>)this.Session["ordenMaterialListAgregados"];
+
+                    //ordenMaterialListAgregados = ordenMaterialListAgregados?
+                    //.Skip(Math.Max(0, ordenMaterialListAgregados.Count - 1))
+                    //.ToList()
+                    //?? new List<OrdenMaterial>();
+
                     for (int i = 0; i < ordenMaterialListAgregados.Count; i++)
                     {
                         var idRow = ordenMaterialListAgregados[i].idOrdenMaterial;
@@ -4503,6 +4592,15 @@ namespace NetLab.Controllers
         {
             IExamenBl examenBl = new ExamenBl();
             return Json(examenBl.GetExamenesPorEnfermedad(idEnfermedad), JsonRequestBehavior.AllowGet);
+        }
+
+        public JsonResult GetMaterialPorTiposMuestra(int idTipoMuestra)
+        {
+            MaterialBl materialBl = new MaterialBl();
+            List<Material> materialList = materialBl.GetMaterialesByIdTipoMuestra(idTipoMuestra);
+            ViewBag.MaterialPorDefecto = materialList.Any() ? materialList.First().idMaterial : 0;
+            Session["materialList"] = materialList;
+            return Json(materialList, JsonRequestBehavior.AllowGet);
         }
     }
 }

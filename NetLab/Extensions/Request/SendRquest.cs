@@ -615,6 +615,105 @@ namespace NetLab.Extensions.Request
                 throw ex;
             }
         }
+
+        static HttpResponseMessage FichaIndividualNotiweb(DatoNotiwebInput data, string token)
+        {
+            try
+            {
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+
+                string uriBase = ConfigurationManager.AppSettings["CdcUriBase"];
+                string urlRegistro = ConfigurationManager.AppSettings["URLGetRegistroNotiweb"];
+
+                using (var cliente = new HttpClient())
+                {
+                    cliente.BaseAddress = new Uri(uriBase);
+
+                    cliente.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", token);
+
+                    string url = string.Format(
+                        "{0}?semana_diag={1}&anio_diag={2}&cod_e_salud={3}&cod_diag={4}&cod_tipo_doc_pac={5}&nro_doc_pac={6}",
+                        urlRegistro,
+                        Uri.EscapeDataString(data.semana_diag ?? ""),
+                        Uri.EscapeDataString(data.anio_diag ?? ""),
+                        Uri.EscapeDataString(data.cod_e_salud ?? ""),
+                        Uri.EscapeDataString(data.cod_diag ?? ""),
+                        Uri.EscapeDataString(data.cod_tipo_doc_pac ?? ""),
+                        Uri.EscapeDataString(data.nro_doc_pac ?? "")
+                    );
+
+                    return cliente.GetAsync(url).Result;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
+        public ResponseDatoNotiwebNetlab GetDatosFichaCDC(DatoNotiwebInput data, RecepcionCdc recepcionCdc, int IdUsuario)
+        {
+            ResponseDatoNotiwebNetlab result = null;
+            var resultadosBl = new ResultadosBl();
+            var response = new HttpResponseMessage();
+            int idTrama = resultadosBl.RegistrarTramaAuditoria(new TramaLog
+            {
+                IdEnfermedadTrama = recepcionCdc.IdEnfermedad,//Arbovirosis
+                IdEstadoTrama = 0,//Primer Registro - Registro Temporal
+                IdOrigenTrama = 3,//Interoperabilidad Dengue
+                CodigoOrden = "0",
+                Num_solicitud = "0",
+                Trama = JsonConvert.SerializeObject(data)
+            });
+            string respuesta = string.Empty;
+            string token = TokenCDC();
+            if (!string.IsNullOrEmpty(token))
+            {
+                var stopwatch = Stopwatch.StartNew();
+                //respuesta = FichaIndividualDengueNetlabNotiweb(data, token);
+                response = FichaIndividualNotiweb(data, token);
+                stopwatch.Stop();
+                var time = stopwatch.ElapsedMilliseconds;
+
+                string jsonResponse = response.Content.ReadAsStringAsync().Result;
+                result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
+
+                if (result.statusCode == 200)
+                {
+                    resultadosBl.ActualizarTramaAuditoria(new TramaLog
+                    {
+                        IdEstadoTrama = 1,//Data Enviada
+                        IdTrama = idTrama,
+                        Time = time
+                    });
+                }
+                else
+                {
+                    resultadosBl.RegistrarTramaError(new TramaErrorExecption
+                    {
+                        IdError = (int)response.StatusCode,
+                        IdTrama = idTrama,
+                        MensajeExcepcion = "Error:" + result.errors,
+                        StackTrace = jsonResponse,
+                        TipoExecption = "Error Ficha INSCDC"
+                    });
+                }
+            }
+            else
+            {
+                resultadosBl.RegistrarTramaError(new TramaErrorExecption
+                {
+                    IdError = 500,
+                    IdTrama = idTrama,
+                    MensajeExcepcion = "Error al generar token. IdUsuario: " + IdUsuario,
+                    StackTrace = "Error no controlado",
+                    TipoExecption = "Error Token"
+                });
+            }
+            return result;
+        }
+
         #endregion
 
     }

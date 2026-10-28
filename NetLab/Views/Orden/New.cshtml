@@ -58,6 +58,13 @@
         @Html.Hidden("ejecutorPr")
         @*@Html.Hidden("validarfechas", (int)ViewBag.ActivoValidaciones)*@
         @Html.Hidden("validarfechas", ActivoValidaciones)
+
+        @if (Model.recepcionCdc != null)
+        {
+            @Html.Hidden("RecepcionCDC", Model.recepcionCdc.page)
+        }
+        
+
         <input type="hidden" id="hdnsolicitante" name="hdnsolicitante" value="@ViewBag.SolicitanteNombre" />
         <input type="hidden" id="hdnsolicitanteid" name="hdnsolicitanteid" value="@Model.solicitante" />
         @if (string.IsNullOrWhiteSpace(Model.codigoOrden))
@@ -362,10 +369,20 @@
                     }
                     else
                     {
-                        <div class="ui-autocomplete1 col-md-10">
-                            @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
-                            @Html.Hidden("hddDatoEESSOrigen", (string)ViewBag.idEstablecimiento)
-                        </div>
+                        if (Model.recepcionCdc != null)
+                         {
+                            <div class="ui-autocomplete1 col-md-10">
+                                @Html.TextBox("CodigoUnicoOrigen", (string)Model.recepcionCdc.Establecimiento, new { @class = "form-control", @disabled = "disabled" })
+                                @Html.Hidden("hddDatoEESSOrigen", Model.idEstablecimiento.ToString())
+                            </div>
+                        }
+                        else
+                        {
+                             <div class="ui-autocomplete1 col-md-10">
+                                 @Html.TextBox("CodigoUnicoOrigen", (string)ViewBag.nombreEstablecimiento, new { @class = "form-control" })
+                                 @Html.Hidden("hddDatoEESSOrigen", (string)ViewBag.idEstablecimiento)
+                            </div>
+                        }
                     }
                 </div>
                 @*<div class="div-row" style="clear:both;padding-top:5px;">
@@ -892,6 +909,19 @@
         //JRCR - REQ01
         //$(function () {
         $(document).ready(function () {
+            //debugger;
+            var cdc = $("#RecepcionCDC").val();
+            if (cdc == 'cdc') {
+                $.ajax({
+                    url: "/Orden/EjecutaAddExamen",
+                    type: "GET",
+                    cache: false,
+                    success: function (response) {
+                        document.getElementById("btnShowPopupEnfermedadExamen").click();
+                    }
+                });
+            }
+
             //$(".datepickerExtension").setDefaultDatePicker();
             SetDateOnly();
             $(".dtfechaobtencion").setDatePickerWithMaxValue();

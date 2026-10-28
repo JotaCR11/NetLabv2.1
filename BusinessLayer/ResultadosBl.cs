@@ -5,9 +5,8 @@ using System.Collections.Generic;
 using BusinessLayer.DatoClinico;
 using System.Linq;
 using Newtonsoft.Json;
+using System.Globalization;
 using Encriptacion.Utilitario;
-//using Model.Entidades;
-
 namespace BusinessLayer
 {
     public class ResultadosBl
@@ -504,6 +503,22 @@ namespace BusinessLayer
                 dal.UpdateCodigoCDCInteriperabilidad(codigo_cdc, codigo_INS);
             }
         }
+
+        public DatoNotiwebNetlab GetDatoNotiwebNetlabs(RecepcionCdc recepcionCdc)
+        {
+            using (var dal = new ResultadosDal())
+            {
+                return dal.GetDatoNotiwebNetlabs(recepcionCdc);
+            }
+        }
+        public void RegistroDatoNotiwebNetlab(DatoNotiwebNetlab dato)
+        {
+            using (var dal = new ResultadosDal())
+            {
+                dal.RegistroDatoNotiwebNetlab(dato);
+            }
+        }
+
         public DatoClinicoNotiwebNetlab ConsultaDatoClinico(string codigoOrden)
         {
             DatoClinicoNotiwebNetlab datoClinicoNotiwebNetlab = null;
@@ -519,6 +534,7 @@ namespace BusinessLayer
             //    new Error { descripcion = ex.StackTrace, codigoerror = 400 };
             //}
             return datoClinicoNotiwebNetlab;
+
         }
     }
 }
