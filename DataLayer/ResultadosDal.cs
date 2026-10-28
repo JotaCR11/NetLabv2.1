@@ -701,10 +701,10 @@ namespace DataLayer
                         protegido_diag = Converter.GetString(row, "protegido_diag"),
                         tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
                         gestante_diag = Converter.GetString(row, "gestante_diag"),
-                        fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint"),
+                        fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint").ToString("yyyy-MM-ddTHH:mm:ss"),
                         fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
                         cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
-                        fecha_not = Converter.GetDateTime(row, "fecha_not"),
+                        fecha_not = Converter.GetDateTime(row, "fecha_not").ToString("yyyy-MM-ddTHH:mm:ss"),
                         codigo_cdc = Converter.GetString(row, "codigo_cdc"),
                         codigo_Extrerno = Converter.GetString(row, "codigo_INS"),
                         codigoOrden = Converter.GetString(row, "codigoOrden")
