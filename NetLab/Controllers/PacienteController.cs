@@ -150,11 +150,11 @@ namespace NetLab.Controllers
         /// </summary>
         /// <param name="NroDocumento"></param>
         /// <returns></returns>
-        public ActionResult ShowHistoriaClinicaPaciente(int? page, string NroDocumento, int? tipo)
+        public ActionResult ShowHistoriaClinicaPaciente(int? page, string NroDocumento, int? tipo, int TipoDocumento)
         {
             PacienteBl pacienteBL = new PacienteBl();
             List<Paciente> pacienteList = new List<Paciente>();
-            pacienteList = pacienteBL.GetDatosPacienteByNroDocumento(NroDocumento, Logueado.idUsuario);
+            pacienteList = pacienteBL.GetDatosPacienteByNroDocumento(NroDocumento, Logueado.idUsuario, TipoDocumento);
             var pageNumber = page ?? 1;
             var tipoPage = (tipo != 1) ? 0 : tipo;
             const int numRegPorPagima = 1000;
