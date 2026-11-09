@@ -81,6 +81,7 @@ namespace Model
         public int catalogo { get; set; }
         public string diastranscurridos { get; set; }
         public int PermiteVerificacion { get; set; }
+        public int TipoDocumento { get; set; }
     }
     [Serializable]
     public class ValidaResultadoMasivo

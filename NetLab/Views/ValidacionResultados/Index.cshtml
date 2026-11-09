@@ -355,7 +355,7 @@
                                 </td>
                                 @*<td>@item.fechaNacimiento.ToString(CultureInfo.CreateSpecificCulture("es-PE")).Substring(0, 10)</td>*@
                                 <td>
-                                    <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
+                                    <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento','@item.TipoDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
                                         Hist.Paciente
                                     </button>
                                 </td>
