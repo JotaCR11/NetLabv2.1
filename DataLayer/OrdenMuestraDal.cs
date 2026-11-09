@@ -379,6 +379,7 @@ namespace DataLayer
                     idExamenAgrupado = string.IsNullOrWhiteSpace(row["idExamenAgrupado"].ToString()) ? 0 : int.Parse(row["idExamenAgrupado"].ToString()),
                     catalogo = row["catalogo"].ToString(),
                     diastranscurridos = row["diastranscurridos"].ToString(),
+                    TipoDocumento = int.Parse(row["IdTipoDocumento"].ToString())
                 };
 
                 var muestras = int.Parse(row["muestras"].ToString());

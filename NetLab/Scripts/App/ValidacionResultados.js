@@ -1489,12 +1489,12 @@ function ValidacionMasivaMuestras(comentarioList) {
 
 }
 
-function HPacienteClick(NroDocumento) {
+function HPacienteClick(NroDocumento, TipoDocumento) {
     $.ajax({
         type: "POST",
         cache: false,
         url: URL_BASE + "Paciente/ShowHistoriaClinicaPaciente",
-        data: { page: 1, NroDocumento: NroDocumento },
+        data: { page: 1, NroDocumento: NroDocumento, TipoDocumento: TipoDocumento },
         success: function (result) {
             $('#Dato').html(result);
             //alert(result);

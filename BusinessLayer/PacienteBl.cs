@@ -526,11 +526,11 @@ namespace BusinessLayer
         /// </summary>
         /// <param name="nroDocumento"></param>
         /// <returns></returns>
-        public List<Paciente> GetDatosPacienteByNroDocumento(string nroDocumento, int idUsuario)
+        public List<Paciente> GetDatosPacienteByNroDocumento(string nroDocumento, int idUsuario, int TipoDocumento)
         {
             using (var pacienteDal = new PacienteDal())
             {
-                return pacienteDal.GetDatosPacienteByNroDocumento(nroDocumento, idUsuario);
+                return pacienteDal.GetDatosPacienteByNroDocumento(nroDocumento, idUsuario, TipoDocumento);
             }
         }
         /// <summary>

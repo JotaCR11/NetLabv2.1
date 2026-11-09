@@ -405,11 +405,12 @@ namespace DataLayer
         /// </summary>
         /// <param name="nroDocumento"></param>
         /// <returns></returns>
-        public List<Paciente> GetDatosPacienteByNroDocumento(string nroDocumento, int idUsuario)
+        public List<Paciente> GetDatosPacienteByNroDocumento(string nroDocumento, int idUsuario, int TipoDocumento)
         {
             var objCommand = GetSqlCommand("pNLS_DatosPacienteByNroDocumento");
             InputParameterAdd.Varchar(objCommand, PacienteDal.NRO_DOCUMENTO, nroDocumento);
             InputParameterAdd.Int(objCommand, "idUsuario", idUsuario);
+            InputParameterAdd.Int(objCommand, "TipoDocumento", TipoDocumento);
             //DataTable dataTable = Execute(objCommand);
 
             DataSet dataSet = ExecuteDataSet(objCommand);

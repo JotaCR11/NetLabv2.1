@@ -86,7 +86,7 @@ $(document).ready(function () {
             type: "POST",
             cache: false,
             url: $(this).attr('href'),
-            data: { page: 1, NroDocumento: $(this).data('nrodocumento') },
+            data: { page: 1, NroDocumento: $(this).data('nrodocumento'), TipoDocumento: $(this).data('tipodocumento') },
             success: function (result) {
                 /*Cambio el valor del scroll X Y a 100% para que no se mueva el header*/
                 $('#HisClinica').html(result);
