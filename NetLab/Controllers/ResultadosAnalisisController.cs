@@ -1214,18 +1214,18 @@ namespace NetLab.Controllers
 
             return resultado;
         }
-        public JsonResult ShowHistoriaClinicaPaciente(int? page, string NroDocumento)
-        {
-            PacienteBl pacienteBL = new PacienteBl();
-            List<Paciente> pacienteList = new List<Paciente>();
-            pacienteList = pacienteBL.GetDatosPacienteByNroDocumento(NroDocumento, Logueado.idUsuario);
-            var pageNumber = page ?? 1;
-            const int numRegPorPagima = 10;
-            var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
-            ViewBag.notFound = "No se encontraron resultados";
-            ViewBag.NroDocumento = NroDocumento;
-            return Json(pageOfPacientes, JsonRequestBehavior.AllowGet);
-        }
+        //public JsonResult ShowHistoriaClinicaPaciente(int? page, string NroDocumento)
+        //{
+        //    PacienteBl pacienteBL = new PacienteBl();
+        //    List<Paciente> pacienteList = new List<Paciente>();
+        //    pacienteList = pacienteBL.GetDatosPacienteByNroDocumento(NroDocumento, Logueado.idUsuario);
+        //    var pageNumber = page ?? 1;
+        //    const int numRegPorPagima = 10;
+        //    var pageOfPacientes = pacienteList.ToPagedList(pageNumber, numRegPorPagima);
+        //    ViewBag.notFound = "No se encontraron resultados";
+        //    ViewBag.NroDocumento = NroDocumento;
+        //    return Json(pageOfPacientes, JsonRequestBehavior.AllowGet);
+        //}
         [HttpPost]
         public ActionResult ShowSelectorPlantilla(string idOrden)
         {
