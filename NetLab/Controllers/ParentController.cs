@@ -1,12 +1,13 @@
+using DataLayer;
+using Framework.WebCommon;
+using Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
 using System.Web.Routing;
-using DataLayer;
-using Framework.WebCommon;
-using Model;
+using Utilitario;
 
 namespace NetLab.Controllers
 {
@@ -54,8 +55,8 @@ namespace NetLab.Controllers
         private static readonly Dictionary<string, Entorno> EntornosPorHost =
             new Dictionary<string, Entorno>(StringComparer.OrdinalIgnoreCase)
             {
-                { "www.netlabv2QANube.ins.gob.pe",             Entorno.Libre },
-                { "www.netlabv2txQANube.ins.gob.pe",           Entorno.TX },
+                { "www.netlabv2.ins.gob.pe",  Entorno.Libre },
+                { "www.netlabv2txQANube.ins.gob.pe", Entorno.TX },
                 //{ "www.netlabv2laboratorios.ins.gob.pe", Entorno.Laboratorios }, //solo para prod, QA y Dev usan el mismo host    
                 { "www.netlabv2labQANube.ins.gob.pe", Entorno.Laboratorios },
                 { "www.netlabv2PeedMalaria.ins.gob.pe",  Entorno.PeedMalaria }
@@ -155,22 +156,107 @@ namespace NetLab.Controllers
             switch (EntornoActual)
             {
                 case Entorno.PeedMalaria:
-                {
-                    //var idsUsuario = new HashSet<int>(
-                    //    dal.ObtenerMenusPeedInternacionalUsuario(Logueado.idUsuario));
-                    return IncluirConAncestros(menus, idsInternacional);
-                }
+                    {
+                        return EsArbol(menus)
+                            ? FiltrarArbolPorIds(menus, idsInternacional)
+                            : IncluirConAncestros(menus, idsInternacional);
+                    }
                 case Entorno.TX:
-                    return menus.Where(m => m.enlaceTx == 1).ToList();
+                    return FiltrarPorEnlace(menus, m => m.enlaceTx == 1);
                 case Entorno.Laboratorios:
-                    return menus.Where(m => m.enlaceLaboratorio == 1).ToList();
+                    return FiltrarPorEnlace(menus, m => m.enlaceLaboratorio == 1);
                 case Entorno.Libre:
                 default:
                     // Entorno no reconocido (localhost, IP, etc.) => se trata como enlace libre.
-                    return menus.Where(m => m.enlaceLibre == 1).ToList();
+                    return FiltrarPorEnlace(menus, m => m.enlaceLibre == 1);
             }
         }
+        /// <summary>
+        /// Enlace PEED Malaria con menús jerárquicos: conserva los menús cuyo idMenu está en 'ids'
+        /// y los que tienen algún descendiente en 'ids' (para no romper el árbol).
+        /// </summary>
+        private static List<Menu> FiltrarArbolPorIds(List<Menu> menus, HashSet<int> ids)
+        {
+            var resultado = new List<Menu>();
 
+            foreach (var menu in menus)
+            {
+                var hijos = menu.hijos != null
+                    ? FiltrarArbolPorIds(menu.hijos, ids)
+                    : new List<Menu>();
+
+                if (ids.Contains(menu.idMenu) || hijos.Count > 0)
+                {
+                    if (menu.hijos != null)
+                        menu.hijos = hijos;
+
+                    resultado.Add(menu);
+                }
+            }
+
+            return resultado;
+        }
+        /// <summary>
+        /// Lista plana con todos los menús, incluidos los descendientes de 'hijos' (sin repetir idMenu).
+        /// </summary>
+        private static List<Menu> Aplanar(IEnumerable<Menu> menus)
+        {
+            var resultado = new List<Menu>();
+            var vistos = new HashSet<int>();
+            Action<IEnumerable<Menu>> visitar = null;
+
+            visitar = lista =>
+            {
+                foreach (var menu in lista)
+                {
+                    if (!vistos.Add(menu.idMenu))
+                        continue;
+
+                    resultado.Add(menu);
+
+                    if (menu.hijos != null)
+                        visitar(menu.hijos);
+                }
+            };
+
+            visitar(menus);
+            return resultado;
+        }
+
+        // ---- Menús con jerarquía (Menu.hijos) ------------------------------------
+
+        private static bool EsArbol(List<Menu> menus)
+        {
+            return menus.Any(m => m.hijos != null && m.hijos.Count > 0);
+        }
+        /// <summary>
+        /// Deja los menús cuyo propio flag cumple 'pertenece', y poda sus 'hijos' de forma recursiva.
+        /// Si un menú no cumple, desaparece junto con todo su subárbol.
+        /// Funciona igual con listas planas (hijos vacío) y con listas jerárquicas.
+        /// OJO: modifica 'hijos' de los objetos recibidos.
+        /// </summary>
+        private static List<Menu> FiltrarPorEnlace(List<Menu> menus, Func<Menu, bool> pertenece)
+        {
+            var resultado = new List<Menu>();
+
+            foreach (var menu in menus)
+            {
+                var tieneHijos = menu.hijos != null && menu.hijos.Count > 0;
+                var hijosFiltrados = tieneHijos
+                    ? FiltrarPorEnlace(menu.hijos, pertenece)
+                    : new List<Menu>();
+
+                if (!pertenece(menu) && hijosFiltrados.Count == 0)
+                    continue;
+
+                if (tieneHijos)
+                    menu.hijos = hijosFiltrados;
+
+                resultado.Add(menu);
+            }
+
+            return resultado;
+        }
         /// <summary>
         /// Devuelve los menús cuyo idMenu está en 'ids' junto con toda su cadena de menús padre.
         /// </summary>
@@ -265,7 +351,7 @@ namespace NetLab.Controllers
             return denegadas == null
                    || denegadas.Count == 0
                    || !denegadas.Contains(controller + "/" + action);
-        }
+        } 
 
         // ---- Initialize: solo CARGA datos (no redirige) -------------------------
 
@@ -275,12 +361,13 @@ namespace NetLab.Controllers
 
             var request = requestContext.HttpContext.Request;
 
-            HostActual = ObtenerHost(request);
+            HostActual = "www.netlabv2qanube.ins.gob.pe";//ObtenerHost(request);
             EntornoActual = ResolverEntorno(HostActual);
 
             ViewBag.HostActual = HostActual;
             ViewBag.EntornoActual = EntornoActual.ToString();
 
+            new bsPage().LogInfo("ParentController.Inf", "1.- Seteo del hostin actual", HostActual + " - " + EntornoActual);
             if (EsAccionPublica(requestContext.RouteData))
                 return;
 
@@ -297,7 +384,7 @@ namespace NetLab.Controllers
                 ViewBag.establecimientosUsuario = EstablecimientosUsuario;
 
                 int categoriaUsuario = ObtenerCategoriaUsuario();
-
+                new bsPage().LogInfo("ParentController.Inf", "2.- categoriaUsuario", categoriaUsuario.ToString());
                 // El menú se cachea en sesión y se reconstruye si cambió el enlace de acceso.
                 var entornoMenu = Session["menuDataEntorno"] as string;
 
@@ -314,10 +401,14 @@ namespace NetLab.Controllers
                     Session["esUsuarioInternacional"] = idsInternacional.Count > 0;
 
                     var todos = dal.getMenuUsuario(Logueado.idUsuario, categoriaUsuario);
+                    // Aplanar ANTES de filtrar: el filtro poda 'hijos' y después ya no se verían
+                    // los menús denegados (necesarios para bloquear su URL).
+                    var todosPlano = Aplanar(todos);
+
                     var permitidos = FiltrarMenus(todos, idsInternacional);
 
                     Session["menuData"] = permitidos;
-                    Session["menuDenegadoUrls"] = CalcularRutasDenegadas(todos, permitidos, request.ApplicationPath);
+                    Session["menuDenegadoUrls"] = CalcularRutasDenegadas(todosPlano, Aplanar(permitidos), request.ApplicationPath);
                     Session["menuDataEntorno"] = EntornoActual.ToString();
 
                     if (categoriaUsuario == 2) // PEEC
@@ -426,15 +517,20 @@ namespace NetLab.Controllers
             var esInternacional = (Session["esUsuarioInternacional"] as bool?) == true;
             var menus = Session["menuData"] as List<Menu>;
 
+            var acceso = LeerBool("useConnectionPeedInternacional");
+
             var accesoPermitido = EntornoActual == Entorno.PeedMalaria
                 ? esInternacional && menus != null && menus.Count > 0
                 : !esInternacional;
-
-            if (!accesoPermitido)
+            if (acceso)
             {
-                Session.RemoveAll();
-                return false;
+                if (!accesoPermitido)
+                {
+                    Session.RemoveAll();
+                    return false;
+                }
             }
+
 
             return true;
         }
