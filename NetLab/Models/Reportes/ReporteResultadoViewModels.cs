@@ -39,9 +39,6 @@ namespace NetLab.Models.Reportes
     [Serializable]
     public class ResultadoFarmaco
     {
-        public string IdAnalitoOpcionParent { get; set; } = "";
-        public string visible { get; set; } = "";
-        public string IdAnalitoOpcionResultado { get; set; } = "";
         public string GlosaNorm { get; set; } = "";
         public string Resultado { get; set; } = "";
     }
