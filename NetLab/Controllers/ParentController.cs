@@ -361,7 +361,7 @@ namespace NetLab.Controllers
 
             var request = requestContext.HttpContext.Request;
 
-            HostActual = "www.netlabv2qanube.ins.gob.pe";//ObtenerHost(request);
+            HostActual = "www.netlabv2.ins.gob.pe";//ObtenerHost(request);
             EntornoActual = ResolverEntorno(HostActual);
 
             ViewBag.HostActual = HostActual;

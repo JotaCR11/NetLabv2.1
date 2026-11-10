@@ -2,7 +2,8 @@
     Author: Terceros.
     Fecha Creacion: 01/01/2017
     Fecha Modificación: 02/02/2017.
-    Modificación: Se agregaron comentarios.*@
+    Modificación: Se agregaron comentarios.
+*@
 @model NetLab.Models.Reportes.ReporteResultadoViewModels
 @{
     Layout = null;
@@ -20,6 +21,7 @@
     string examenCitologia = "";
     string cabeceraINS = "ORGANISMO PÚBLICO EJECUTOR";
     string cabeceraINS2 = "ORGANISMO TÉCNICO ESPECIALIZADO DEL SECTOR SALUD";
+    var observacionSecueniacionTBC = "La ausencia de mutaciones no excluye la posibilidad de resistencia al fármaco estudiado.";
 
     if (ViewBag.MensajeObservacion != null && !string.IsNullOrWhiteSpace(ViewBag.MensajeObservacion))
     {
@@ -319,8 +321,8 @@
                             <table style="width: 900px">
                                 <tr style="background-color: lightgray">
                                     @if (
-rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
-&& rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
+                                        rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
+                                        && rows.FirstOrDefault().FechaEmision >= new DateTime(2023, 03, 20))
                                     {
                                         <th style="border: none">
                                             TIPO DE MUESTRA PRIMARIA:
@@ -384,7 +386,7 @@ rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
                                     </tr>
                                     <tr class="blank"><td colspan="4"><br /></td></tr>
                                     <tr class="result">
-                                        <td class="label" colspan="2"><b>RESULTADO DE LA IDENTIFIACIÓN</b></td>
+                                        <td class="label" colspan="2"><b>RESULTADO DE LA IDENTIFICACIÓN</b></td>
                                         <td class="label" align="left" colspan="2">
                                             @{
                                                 foreach (var row in rows.Distinct())
@@ -436,18 +438,92 @@ rows.Where(ex => ex.idExamenAgrupado == 13 || ex.idExamenAgrupado == 24).Any()
                                                     <td class="label" align="left" colspan="4"><b>RESULTADOS DEL PANEL DE SUSCEPTIBILIDAD</b></td>
                                                 </tr>
                                                 <tr>
-                                                    <td colspan="2"><b>FÁRMACO</b></td>
-                                                    <td colspan="2"><b>RESULTADO</b></td>
+                                                    <td><b>FÁRMACO</b></td>
+                                                    <td><b>GEN</b></td>
+                                                    <td><b>MUTACIÓN</b></td>
+                                                    <td><b>RESULTADO</b></td>
                                                 </tr>
-                                                foreach (var item in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7356" && p.visible == "1"))
+
+                                                var listafarmacos = row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7356" && p.visible == "1").ToList();
+                                                List<NetLab.Models.Reportes.ResultadoFarmaco> LstResultadoFarmaco = listafarmacos
+                                                                                            .Select(p => new NetLab.Models.Reportes.ResultadoFarmaco
+                                                                                            {
+                                                                                                IdAnalitoOpcionParent = p.IdAnalitoOpcionParent,
+                                                                                                visible = p.visible,
+                                                                                                IdAnalitoOpcionResultado = p.IdAnalitoOpcionResultado.ToString(),
+                                                                                                GlosaNorm = p.Glosa,
+                                                                                                Resultado = NetLab.Models.Reportes.ReglasResistencia.Normalizar(
+                                                                                                    row.ListJsResultados.FirstOrDefault(a => a.IdAnalitoOpcionParent == p.IdAnalitoOpcionResultado.ToString()).Glosa
+                                                                                                    )
+                                                                                            }).ToList();
+                                                string conclusiones = NetLab.Models.Reportes.ReglasResistencia.Evaluar(LstResultadoFarmaco).Conclusiones;
+                                                string nota = "La ausencia de mutaciones no excluye la posibilidad de resistencia al fármaco estudiado.";
+
+                                                List<string> partes = new List<string>();
+
+                                                if (!string.IsNullOrWhiteSpace(Texto))
+                                                {
+                                                    partes.Add(Texto.Trim().TrimEnd('.') + ".");
+                                                }
+
+                                                if (!string.IsNullOrWhiteSpace(conclusiones))
+                                                {
+                                                    partes.Add(conclusiones.Trim().TrimEnd('.') + ".");
+                                                }
+
+                                                partes.Add(nota);
+
+                                                Texto = string.Join(Environment.NewLine, partes.ToArray());
+                                                
+
+                                                foreach (var farmaco in row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == "7356" && p.visible == "1"))
                                                 {
                                                     <tr>
-                                                        <td colspan="2">
-                                                            <label>@item.Glosa</label>
+                                                        <td>
+                                                            <label>@farmaco.Glosa</label>
                                                         </td>
-                                                        <td colspan="2">
-                                                            <label>@row.ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == item.IdAnalitoOpcionResultado.ToString()).Glosa</label>
-                                                        </td>
+                                                        @{
+                                                            var idDetectado = row.ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == farmaco.IdAnalitoOpcionResultado.ToString()).IdAnalitoOpcionResultado;
+                                                            var genes = row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == idDetectado.ToString()).ToList();
+                                                            <td>
+                                                                @for (int i = 0; i < genes.Count; i++)
+                                                                {
+                                                                    <p><i>@genes[i].Glosa</i></p>
+                                                                    if (i < genes.Count - 1)
+                                                                    {
+                                                                        <hr style="margin:4px 0; border:0; border-top:1px solid #999;" />
+                                                                    }
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                @for (int i = 0; i < genes.Count; i++)
+                                                                {
+                                                                    var hijo = row.ListJsResultados
+                                                                        .FirstOrDefault(p => p.IdAnalitoOpcionParent == genes[i].IdAnalitoOpcionResultado.ToString());
+
+                                                                    if (hijo != null)
+                                                                    {
+                                                                        var glosa = hijo.Glosa ?? "";
+                                                                        var pos = glosa.IndexOf('(');
+                                                                        var texto = pos >= 0 ? glosa.Substring(0, pos).Trim() : glosa;
+
+                                                                        <p><i>@texto</i></p>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <p style="color:white">-</p>
+                                                                    }
+
+                                                                    if (i < genes.Count - 1)
+                                                                    {
+                                                                        <hr style="margin:4px 0; border:0; border-top:1px solid #999;" />
+                                                                    }
+                                                                }
+                                                            </td>
+                                                            <td>
+                                                                <label>RESISTENCIA @row.ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == farmaco.IdAnalitoOpcionResultado.ToString()).Glosa</label>
+                                                            </td>
+                                                        }
                                                     </tr>
                                                 }
                                             }

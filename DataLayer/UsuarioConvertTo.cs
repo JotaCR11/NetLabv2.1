@@ -38,7 +38,11 @@ namespace DataLayer
                     URL = row["URL"].ToString(),
                     icon = row["icon"].ToString(),
                     idMenuPadre = GetInt(row, "idMenuPadre"),
-                    orden = GetInt(row, "orden")
+                    orden = GetInt(row, "orden"),
+
+                    enlaceLaboratorio = GetInt(row, "enlaceLaboratorio"),
+                    enlaceLibre = GetInt(row, "enlaceLibre"),
+                    enlaceTx = GetInt(row, "enlaceTx"),
                 };
 
                 listaTemp.Add(item);
