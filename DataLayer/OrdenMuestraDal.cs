@@ -3135,6 +3135,7 @@ namespace DataLayer
         public void ValidaCorreccionDatosOrden(Guid idOrdenExamen)
         {
             var objCommand = GetSqlCommand("pNLU_ValidaCorreccionDatosOrden");
+            InputParameterAdd.Guid(objCommand, "IdOrdenExamen", idOrdenExamen);
             ExecuteNonQuery(objCommand);
         }
     }
