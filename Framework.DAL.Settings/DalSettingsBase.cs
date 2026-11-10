@@ -10,7 +10,7 @@ namespace Framework.DAL.Settings
         private readonly int _commandTimeoutInSeconds;
         private const int DefaultTimeOutInSeconds = 300;
 
-        protected DalSettingsBase(string ConnectionStringAttributeDev, string ConnectionStringAttributeQA, string ConnectionStringAttributeProd,string ConnectionStringAttributePeedInternacional, string commandTimeoutAttributeName)
+        protected DalSettingsBase(string ConnectionStringAttributeDev, string ConnectionStringAttributeQA, string ConnectionStringAttributeProd,string commandTimeoutAttributeName)
         {            
             //var section = (ConnectionStringsSection)ConfigurationManager.GetSection("connectionStrings");
 
@@ -25,10 +25,6 @@ namespace Framework.DAL.Settings
             else if (GetSetting<string>(ConnectionStringAttributeProd) == "true")
             {                
                 _connectionString = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; user=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$";
-            }
-            if (GetSetting<string>(ConnectionStringAttributePeedInternacional) == "true")
-            {
-                _connectionString = "Data Source=192.168.40.31;Initial Catalog=Netlab_Peec; user=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
             }
 
             try
