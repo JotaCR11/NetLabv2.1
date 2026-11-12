@@ -70,28 +70,31 @@ namespace NetLab.Models.Reportes
         {
             ResistenciaVM vm = new ResistenciaVM();
 
-
             // Reglas: agregar una línea por cada nueva condición
             if (Resistente(resultados, "ISONIACIDA") && Sensible(resultados, "RIFAMPICINA"))
-                vm.Conclusiones = "El paciente es TB resitente a isoniacida(TB-Hr)";
+               return new ResistenciaVM() {Conclusiones = "El paciente es TB resitente a isoniacida(TB-Hr)"};
 
             if (Resistente(resultados, "RIFAMPICINA"))
-                vm.Conclusiones = "El paciente es TB resitente a rifampicina(TB RR)";
+                return new ResistenciaVM()
+                {
+                    Conclusiones = "El paciente es TB resitente a rifampicina(TB RR)"
+                };
 
             if (Resistente(resultados, "ISONIACIDA") && Resistente(resultados, "RIFAMPICINA"))
-                vm.Conclusiones = "El paciente es TB mutidrogoresistente(TB-MDR)";
+                return new ResistenciaVM() { Conclusiones = "El paciente es TB mutidrogoresistente(TB-MDR)" };
 
             if (Resistente(resultados, "ISONIACIDA") && Resistente(resultados, "RIFAMPICINA") || Resistente(resultados, "MOXIFLOXACINO/LEVOFLOXACINO"))
-                vm.Conclusiones = "El paciente es TB pre extensamente resistente (TB pre-XDR)";
+                return new ResistenciaVM() { Conclusiones = "El paciente es TB pre extensamente resistente (TB pre-XDR)" };
 
             if ((Resistente(resultados, "ISONIACIDA") && Resistente(resultados, "RIFAMPICINA") && Resistente(resultados, "MOXIFLOXACINO/LEVOFLOXACINO"))
                 && (Resistente(resultados, "BEDAQUILINA") || Resistente(resultados, "LINEZOLID")))
-                vm.Conclusiones = "El paciente es TB extensamente resistente (TB-XDR)";
+                return new ResistenciaVM() { Conclusiones = "El paciente es TB extensamente resistente (TB-XDR)" };
 
             if (Resistente(resultados, "ISONIACIDA") && Resistente(resultados, "BEDAQUILINA") || Resistente(resultados, "MOXIFLOXACINO/LEVOFLOXACINO") && Resistente(resultados, "PIRAZINAMIDA"))
-                vm.Conclusiones = "PACIENTE TB POLI-RESISTENTE";
+                return new ResistenciaVM() { Conclusiones = "PACIENTE TB POLI-RESISTENTE" };
 
             return vm;
+
         }
     }
 }
