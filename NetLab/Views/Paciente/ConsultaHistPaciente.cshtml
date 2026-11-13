@@ -112,7 +112,7 @@
                     @*<button type="button" class="btn btn-default btn-block fa fa-user-md" id="HCPaciente" data-target="#HisClinica"
                         href="@Url.Action("ShowHistoriaClinicaPaciente", "Paciente", new { NroDocumento = item.NroDocumento})"></button>*@
                     <button type="button" class="btn btn-default btn-block fa fa-user-md" data-target="#HisClinica"
-                            onclick="ShowHisClinico('@item.NroDocumento')"></button>
+                            onclick="ShowHisClinico('@item.NroDocumento','@item.TipoDocumento')"></button>
                 </td>
                 @if (item.TienePruebaRapidaSiscovid > 0)
                 {
@@ -179,13 +179,13 @@ else
     @Scripts.Render("~/Scripts/jquery.alerts/jquery.alerts.js")
 
     <script type="text/javascript">
-        function ShowHisClinico(NroDocumento) {
+        function ShowHisClinico(NroDocumento, TipoDocumento) {
             debugger;
             $.ajax({
                 type: "POST",
                 cache: false,
                 url: URL_BASE + "Paciente/ShowHistoriaClinicaPaciente",
-                data: { page: 1, NroDocumento: NroDocumento, tipo: 1 },
+                data: { page: 1, NroDocumento: NroDocumento, tipo: 1, TipoDocumento: TipoDocumento },
                 success: function (result) {
                     /*Cambio el valor del scroll X Y a 100% para que no se mueva el header*/
                     $('#HisClinica').html(result);

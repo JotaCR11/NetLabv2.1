@@ -56,9 +56,10 @@ namespace NetLab.Controllers
             new Dictionary<string, Entorno>(StringComparer.OrdinalIgnoreCase)
             {
                 { "www.netlabv2.ins.gob.pe",  Entorno.Libre },
-                { "www.netlabv2txQANube.ins.gob.pe", Entorno.TX },
-                //{ "www.netlabv2laboratorios.ins.gob.pe", Entorno.Laboratorios }, //solo para prod, QA y Dev usan el mismo host    
-                { "www.netlabv2labQANube.ins.gob.pe", Entorno.Laboratorios },
+                { "www.netlabv2tx.ins.gob.pe", Entorno.TX },
+                //{ "www.netlabv2txQANube.ins.gob.pe", Entorno.TX },
+                { "www.netlabv2laboratorios.ins.gob.pe", Entorno.Laboratorios }, //solo para prod, QA y Dev usan el mismo host    
+                //{ "www.netlabv2labQANube.ins.gob.pe", Entorno.Laboratorios },
                 { "www.netlabv2PeedMalaria.ins.gob.pe",  Entorno.PeedMalaria }
             };
 

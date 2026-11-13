@@ -288,7 +288,7 @@
                         @item.tipoDocumento @item.nroDocumento
                     </td>                    @*SOTERO BUSTAMANTE SE AGREGO NUEVO BOTON PARA NO CONFORMES Y NUEVO EXAMEN*@
                     <td>
-                        <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
+                        <button type="button" class="btn btn-primary" onclick="HPacienteClick('@item.nroDocumento','@item.TipoDocumento')" data-toggle="modal" data-target="#myModal" data-NroDocumento="@item.nroDocumento">
                             Hist. Paciente
                         </button>
 

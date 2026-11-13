@@ -754,6 +754,7 @@ namespace DataLayer
                                 obj.NroDocumento = reader["nroDocumento"].ToString();
                                 obj.TienePruebaRapidaSiscovid = (int)reader["TienePruebaRapidaSiscovid"];
                                 obj.FechaNacimiento = (DateTime)reader["fechaNacimiento"];
+                                obj.TipoDocumento = (int)reader["tipoDocumento"];
                                 listaPaciente.Add(obj);
                             }
                         }
