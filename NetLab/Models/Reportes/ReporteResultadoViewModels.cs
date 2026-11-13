@@ -112,8 +112,8 @@ namespace NetLab.Models.Reportes
             if (Resistente(resultados, "ISONIACIDA")
                  && Resistente(resultados, "RIFAMPICINA")
                  && Resistente(resultados, "MOXIFLOXACINO/LEVOFLOXACINO")
-                 && Resistente(resultados, "BEDAQUILINA")
-                 && Resistente(resultados, "LINEZOLID")
+                 && (Resistente(resultados, "BEDAQUILINA")
+                 || Resistente(resultados, "LINEZOLID"))
                 )
                 return new ResistenciaVM() { Conclusiones = "El paciente es TB extensamente resistente (TB-XDR)" };
 
