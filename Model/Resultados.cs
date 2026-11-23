@@ -477,6 +477,8 @@ namespace Model
         public string CodigoLoinc { get; set; }
         public string Examen { get; set; }
         public string FechaResultado { get; set; }
+        public string FechaObtencion { get; set; }
+        public string FechaRecepcionRom { get; set; }
         public string TipoMuestra { get; set; }
         public List<datoResultadoDengue> ListaResultado { get; set; }
     }
