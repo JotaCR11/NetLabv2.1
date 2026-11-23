@@ -702,7 +702,7 @@ namespace DataLayer
                         tipo_muestra_diag = Converter.GetString(row, "tipo_muestra_diag"),
                         gestante_diag = Converter.GetString(row, "gestante_diag"),
                         fecha_ini_sint = Converter.GetDateTime(row, "fecha_ini_sint").ToString("yyyy-MM-ddTHH:mm:ss"),
-                        fecha_ini_def = Converter.GetString(row, "fecha_ini_def"),
+                        fecha_ini_def = Converter.GetDateTime(row, "fecha_ini_def").ToString("yyyy-MM-ddTHH:mm:ss"),
                         cod_dengue_def = Converter.GetString(row, "cod_dengue_def"),
                         fecha_not = Converter.GetDateTime(row, "fecha_not").ToString("yyyy-MM-ddTHH:mm:ss"),
                         codigo_cdc = Converter.GetString(row, "codigo_cdc"),
@@ -716,7 +716,9 @@ namespace DataLayer
                         codigo_INS = Converter.GetString(row, "codigo_INS"),
                         CodigoLoinc = Converter.GetString(row, "CodigoLoinc"),
                         Examen = Converter.GetString(row, "Examen"),
-                        FechaResultado = Converter.GetString(row, "FechaResultado"),
+                        FechaResultado = Converter.GetDateTime(row, "FechaResultado").ToString("yyyy-MM-ddTHH:mm:ss"),
+                        FechaObtencion = Converter.GetDateTime(row, "FechaObtencion").ToString("yyyy-MM-ddTHH:mm:ss"),
+                        FechaRecepcionRom = Converter.GetDateTime(row, "FechaRecepcionRom").ToString("yyyy-MM-ddTHH:mm:ss"),
                         TipoMuestra = Converter.GetString(row, "TipoMuestra"),
                         ListaResultado = new List<datoResultadoDengue>()
                     };
