@@ -79,7 +79,7 @@ namespace NetLab.Controllers
             ViewBag.ExamenFiltro = string.Empty;
             ViewBag.idExamenFiltro = string.Empty;
             ViewBag.EESSSeleccionado = EstablecimientoSeleccionado.IdEstablecimiento;
-            
+
             return View(new List<OrdenIngresarResultadoVd>());
         }
         /// <summary>
@@ -756,7 +756,7 @@ namespace NetLab.Controllers
                     }
                     ordenBl.RegistoResultadoAnalitoDetalle(detalle);
                 }
-                ordenBl.ValidaCorreccionDatoOrden(ordenExamen[i]);
+                //ordenBl.ValidaCorreccionDatoOrden(ordenExamen[i]);
             }
             return PartialView("Blank");
         }
@@ -1836,7 +1836,7 @@ namespace NetLab.Controllers
         public ActionResult VerArchivo(string file)
         {
             //string ruta = Session[file].ToString();
-            
+
             var f = new FileServer().retornaRutaFicha(file);
             byte[] fileBytes = System.IO.File.ReadAllBytes(f);
             string fileName = file.Trim() + ".pdf";

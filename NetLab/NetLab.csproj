@@ -230,9 +230,11 @@
     <Compile Include="Controllers\MicroRedController.cs" />
     <Compile Include="Controllers\MuestraCodificacionController.cs" />
     <Compile Include="Controllers\MuestrasOdkCollectController.cs" />
+    <Compile Include="Controllers\NotificacionesCancerController.cs" />
     <Compile Include="Controllers\OrdenCovidController.cs" />
     <Compile Include="Controllers\OrdenMuestraController.cs" />
     <Compile Include="Controllers\OrdenNuevoController.cs" />
+    <Compile Include="Controllers\PacientesCdcController.cs" />
     <Compile Include="Controllers\PEED\PEEDController.cs" />
     <Compile Include="Controllers\PEED\PeedMediosTBCController.cs" />
     <Compile Include="Controllers\PreRecepcionController.cs" />
@@ -298,6 +300,7 @@
     </Compile>
     <Compile Include="Helpers\AutoComplete.cs" />
     <Compile Include="Helpers\ControlExtensions.cs" />
+    <Compile Include="Helpers\EmailService.cs" />
     <Compile Include="Helpers\Encriptacion.cs" />
     <Compile Include="Helpers\Extensions.cs" />
     <Compile Include="Helpers\FileHelpers.cs" />
@@ -310,6 +313,7 @@
     <Compile Include="Models\AsignarEstablecimientoViewModels.cs" />
     <Compile Include="Models\DatoClinico\ListaDatoViewModels.cs" />
     <Compile Include="Models\DespachoViewModels.cs" />
+    <Compile Include="Models\EnvioEmailViewModel.cs" />
     <Compile Include="Models\ExamenMetodoViewModels.cs" />
     <Compile Include="Models\ExcelResultadoViewModels.cs" />
     <Compile Include="Models\Login\LocalViewModel.cs" />
@@ -6563,6 +6567,9 @@
     <Content Include="Views\ReporteResultados\PrintHeaderReport.cshtml" />
     <Content Include="Views\ConsultaResultados\DatosNominalesOci.cshtml" />
     <Content Include="Views\Paciente\_RecepcionCDC.cshtml" />
+    <Content Include="Views\Shared\_AlertaCdc.cshtml" />
+    <Content Include="Views\PacientesCdc\Index.cshtml" />
+    <Content Include="Views\NotificacionesCancer\Index.cshtml" />
     <None Include="_Configs\Web.DEV.config" />
     <None Include="_Configs\Web.PROD.config" />
   </ItemGroup>
@@ -6572,6 +6579,7 @@
     <Folder Include="ImprimirCodigosExcel\" />
     <Folder Include="Views\ActualizaEstado\" />
     <Folder Include="Views\GestionPersonal\Evaluacion\" />
+    <Folder Include="Views\NotificacionCancer\" />
     <Folder Include="Views\OrdenNuevo\" />
     <Folder Include="Views\Recepcion\" />
     <Folder Include="Views\UbigeoPaciente\" />

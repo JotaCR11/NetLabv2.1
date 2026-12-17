@@ -176,6 +176,8 @@ namespace Model.ViewData
         public int idExamenAgrupado { get; set; }
         public int idEnfermedad { get; set; } 
         public string diastranscurridos { get; set; }
+        public int idProyecto { get; set; }
+        public string Proyecto { get; set; }
     }
 
     [Serializable]

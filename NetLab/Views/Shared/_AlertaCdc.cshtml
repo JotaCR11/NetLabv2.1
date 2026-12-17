@@ -1,0 +1,423 @@
+﻿@*
+    Views/Shared/_AlertaCdc.cshtml
+
+    Aviso no bloqueante (esquina inferior derecha) que aparece si hay pacientes con datos
+    actualizados del CDC en el establecimiento seleccionado.
+
+    Colócalo en _Layout.cshtml, DESPUÉS de cargar jQuery, justo antes de </body>:
+
+        @if (ViewBag.isLogin == true && ViewBag.establecimientoSeleccionado != null)
+        {
+            @Html.Partial("_AlertaCdc")
+        }
+
+    NOTA Razor: en los bloques <style> las reglas @media y @keyframes se escriben con @@.
+*@
+
+<style>
+    #cdcToast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 2000;
+        width: 390px;
+        max-width: calc(100vw - 32px);
+        display: none;
+        overflow: hidden;
+        background: #ffffff;
+        color: #1f2937;
+        border-radius: 12px;
+        box-shadow: 0 14px 34px rgba(0,0,0,.30), 0 0 0 1px rgba(0,0,0,.06);
+    }
+        /* Franja lateral de color */
+        #cdcToast::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(180deg, #f59e0b, #dc2626);
+        }
+
+        #cdcToast.cdc-entra {
+            animation: cdcEntra .5s cubic-bezier(.2,.9,.3,1.15);
+        }
+
+        #cdcToast .cdc-fila {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 16px 38px 16px 22px;
+        }
+
+        /* Icono de campana con onda pulsante */
+        #cdcToast .cdc-icono {
+            position: relative;
+            flex: 0 0 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #dc2626;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            #cdcToast .cdc-icono::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: 50%;
+                border: 2px solid #dc2626;
+                animation: cdcPulso 1.8s ease-out infinite;
+            }
+
+            #cdcToast .cdc-icono svg {
+                transform-origin: 50% 10%;
+                animation: cdcCampana 1.2s ease-in-out 3;
+            }
+
+        #cdcToast .cdc-titulo {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: #b45309;
+        }
+
+        #cdcToast .cdc-mensaje {
+            margin: 6px 0 14px;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        #cdcToast .cdc-numero {
+            display: inline-block;
+            min-width: 36px;
+            padding: 0 9px;
+            margin-right: 6px;
+            border-radius: 8px;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.35;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        #cdcToast .cdc-acciones {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #cdcToast .cdc-ver {
+            padding: 9px 18px;
+            border-radius: 8px;
+            background: #dc2626;
+            color: #ffffff !important;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none !important;
+            box-shadow: 0 2px 6px rgba(220,38,38,.4);
+        }
+
+            #cdcToast .cdc-ver:hover {
+                background: #b91c1c;
+            }
+
+        #cdcToast .cdc-despues {
+            border: 0;
+            background: transparent;
+            padding: 9px 4px;
+            font-size: 13px;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+            #cdcToast .cdc-despues:hover {
+                color: #111827;
+                text-decoration: underline;
+            }
+
+        #cdcToast .cdc-cerrar {
+            position: absolute;
+            top: 6px;
+            right: 10px;
+            border: 0;
+            background: transparent;
+            font-size: 22px;
+            line-height: 1;
+            color: #9ca3af;
+            cursor: pointer;
+        }
+
+            #cdcToast .cdc-cerrar:hover {
+                color: #111827;
+            }
+
+    @@keyframes cdcEntra {
+        from {
+            transform: translateX(120%);
+            opacity: 0;
+        }
+
+        to {
+            transform: none;
+            opacity: 1;
+        }
+    }
+
+    @@keyframes cdcPulso {
+        0% {
+            transform: scale(1);
+            opacity: .7;
+        }
+
+        100% {
+            transform: scale(1.7);
+            opacity: 0;
+        }
+    }
+
+    @@keyframes cdcCampana {
+        0%, 100% {
+            transform: rotate(0);
+        }
+
+        15% {
+            transform: rotate(14deg);
+        }
+
+        30% {
+            transform: rotate(-12deg);
+        }
+
+        45% {
+            transform: rotate(10deg);
+        }
+
+        60% {
+            transform: rotate(-8deg);
+        }
+
+        75% {
+            transform: rotate(4deg);
+        }
+    }
+
+    /* Respeta a quienes tienen desactivadas las animaciones en su sistema */
+    @@media (prefers-reduced-motion: reduce) {
+        #cdcToast.cdc-entra,
+        #cdcToast .cdc-icono::after,
+        #cdcToast .cdc-icono svg {
+            animation: none;
+        }
+    }
+
+    /* Pantallas pequeñas: tarjeta a todo el ancho */
+    @@media (max-width: 480px) {
+        #cdcToast {
+            right: 8px;
+            left: 8px;
+            bottom: 8px;
+            width: auto;
+            max-width: none;
+        }
+    }
+</style>
+
+<div id="cdcToast" role="alert" aria-live="assertive"></div>
+
+<script>
+    (function () {
+        // En la propia ventana de búsqueda no hace falta el aviso.
+        if (/\/PacientesCdc/i.test(window.location.pathname)) return;
+
+        var URL_CANTIDAD = '@Url.Action("Cantidad", "PacientesCdc")';
+        var EST_KEY = '@(ViewBag.establecimientoSeleccionado == null ? "" : Convert.ToString(ViewBag.establecimientoSeleccionado.IdEstablecimiento))';
+        var STORE = 'cdc_estado';
+
+        // ---------------- Configuración ----------------
+        var MINUTOS = 1;            // cada cuántos minutos se consulta al servidor
+        var REAVISAR_MIN = 1;       // si el usuario cierra el aviso, vuelve a salir pasado este tiempo
+                                    // mientras siga habiendo pacientes (0 = no repetir salvo que aumente la cantidad).
+                                    // Para producción se recomienda un valor mayor (por ejemplo 15).
+        var INACTIVIDAD_MIN = 20;   // sin actividad del usuario durante este tiempo se pausa la consulta
+        var DEBUG = true;           // muestra mensajes en la consola del navegador (F12); poner false al terminar
+        // -----------------------------------------------
+
+        var INTERVALO = MINUTOS * 60 * 1000;
+        var timer = null;
+        var enCurso = false;
+        var detenido = false;
+        var ultimaActividad = Date.now();
+
+        var ICONO_CAMPANA =
+            '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" ' +
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>' +
+            '<path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+
+        function log() {
+            if (DEBUG && window.console) {
+                console.log.apply(console, ['[CDC ' + new Date().toLocaleTimeString() + ']'].concat([].slice.call(arguments)));
+            }
+        }
+        function leer() {
+            try { return JSON.parse(sessionStorage.getItem(STORE)); } catch (e) { return null; }
+        }
+        function guardar(estado) {
+            try { sessionStorage.setItem(STORE, JSON.stringify(estado)); } catch (e) { }
+        }
+        function inactivo() {
+            return (Date.now() - ultimaActividad) > INACTIVIDAD_MIN * 60 * 1000;
+        }
+        function detener() {
+            detenido = true;
+            if (timer) clearInterval(timer);
+            log('consulta detenida');
+        }
+        function reavisoVencido(estado) {
+            return REAVISAR_MIN > 0 && estado.cerradaTs
+                && (Date.now() - estado.cerradaTs) >= REAVISAR_MIN * 60 * 1000;
+        }
+
+        // ---------------- Mostrar / ocultar ----------------
+
+        function ocultar() {
+            $('#cdcToast').stop(true, true).fadeOut(150).removeData('cant');
+        }
+
+        function mostrar(estado) {
+            var $t = $('#cdcToast');
+
+            // Pasó el tiempo de espera tras cerrarlo: vuelve a avisar.
+            if (estado && estado.cerrada && reavisoVencido(estado)) {
+                estado.cerrada = false;
+                guardar(estado);
+                log('reaviso: se vuelve a mostrar');
+            }
+
+            if (!estado || estado.cantidad <= 0 || estado.cerrada) {
+                log('no se muestra:', estado ? ('cantidad=' + estado.cantidad + ', cerrada=' + estado.cerrada) : 'sin datos');
+                if ($t.is(':visible')) ocultar();
+                return;
+            }
+
+            // Sin cambios: no se vuelve a dibujar ni a animar.
+            if ($t.is(':visible') && $t.data('cant') === estado.cantidad) return;
+
+            var etiqueta = estado.cantidad === 1
+                ? 'paciente con datos actualizados del CDC'
+                : 'pacientes con datos actualizados del CDC';
+
+            $t.stop(true, true).html(
+                '<button type="button" class="cdc-cerrar" aria-label="Cerrar aviso">&times;</button>' +
+                '<div class="cdc-fila">' +
+                    '<div class="cdc-icono">' + ICONO_CAMPANA + '</div>' +
+                    '<div class="cdc-cuerpo">' +
+                        '<div class="cdc-titulo">Atenci\u00f3n \u00b7 Datos actualizados</div>' +
+                        '<div class="cdc-mensaje"><span class="cdc-numero">' + estado.cantidad + '</span>' + etiqueta + '</div>' +
+                        '<div class="cdc-acciones">' +
+                            '<a class="cdc-ver" href="' + estado.url + '">Ver pacientes</a>' +
+                            '<button type="button" class="cdc-despues">M\u00e1s tarde</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>'
+            );
+
+            // Reinicia la animación de entrada.
+            $t.removeClass('cdc-entra');
+            void $t[0].offsetWidth;
+            $t.css({ display: 'block', opacity: 1 }).addClass('cdc-entra').data('cant', estado.cantidad);
+            log('aviso mostrado, cantidad =', estado.cantidad);
+
+            $t.find('.cdc-cerrar, .cdc-despues').on('click', function () {
+                var actual = leer() || estado;
+                actual.cerrada = true;
+                actual.cerradaTs = Date.now();
+                guardar(actual);
+                ocultar();
+                log('cerrado por el usuario; reaparece en', REAVISAR_MIN, 'min (0 = no reaparece)');
+
+                if (REAVISAR_MIN > 0) {
+                    setTimeout(function () {
+                        var e = leer();
+                        if (e) mostrar(e);
+                    }, REAVISAR_MIN * 60 * 1000 + 500);
+                }
+            });
+        }
+
+        // ---------------- Consulta al servidor ----------------
+
+        function consultar() {
+            if (detenido) { log('omitida: detenido'); return; }
+            if (enCurso)  { log('omitida: hay una consulta en curso'); return; }
+            if (inactivo()) { log('omitida: usuario inactivo'); return; }
+
+            enCurso = true;
+            log('consultando al servidor...');
+
+            $.ajax({ url: URL_CANTIDAD, dataType: 'json', cache: false, timeout: 20000 })
+                .done(function (r) {
+                    log('respuesta:', r);
+
+                    var previo = leer();
+                    var mismoEst = previo && previo.clave === EST_KEY;
+
+                    var estado = {
+                        clave: EST_KEY,
+                        cantidad: r.cantidad,
+                        url: r.url,
+                        ts: Date.now(),
+                        // Si estaba cerrado, sigue cerrado hasta que venza el tiempo de reaviso
+                        // o hasta que la cantidad AUMENTE.
+                        cerrada: !!(mismoEst && previo.cerrada && r.cantidad <= previo.cantidad),
+                        cerradaTs: mismoEst ? previo.cerradaTs : 0
+                    };
+
+                    guardar(estado);
+                    mostrar(estado);
+                })
+                .fail(function (xhr, estadoTexto) {
+                    log('falló la consulta: HTTP', xhr.status, estadoTexto);
+                    if (xhr.status === 401) detener();   // sesión vencida: no insistir
+                })
+                .always(function () { enCurso = false; });
+        }
+
+        // ---------------- Arranque ----------------
+
+        var previo = leer();
+        var vigente = previo
+            && previo.clave === EST_KEY
+            && (Date.now() - previo.ts) < INTERVALO;
+
+        log('inicio. Estado guardado:', previo, '| vigente:', !!vigente);
+
+        if (vigente) mostrar(previo); else consultar();
+
+        // Consulta periódica (aunque el usuario no cambie de página).
+        timer = setInterval(consultar, INTERVALO);
+
+        // Al volver a la pestaña, si los datos están vencidos se actualiza de inmediato.
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) return;
+            var p = leer();
+            if (!p || p.clave !== EST_KEY || (Date.now() - p.ts) >= INTERVALO) consultar();
+        });
+
+        // Actividad del usuario: si estaba inactivo y vuelve, se consulta enseguida.
+        ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(function (ev) {
+            window.addEventListener(ev, function () {
+                var estabaInactivo = inactivo();
+                ultimaActividad = Date.now();
+                if (estabaInactivo) consultar();
+            }, { passive: true });
+        });
+    })();
+</script>

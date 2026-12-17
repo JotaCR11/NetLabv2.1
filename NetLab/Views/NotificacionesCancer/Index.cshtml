@@ -1,0 +1,258 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*
+    Views/EnvioEmail/Index.cshtml   (copia este archivo con ese nombre y ubicación)
+
+    Ventana para enviar por correo: DNI, enfermedad, fecha de toma de muestra y fecha de resultado,
+    a uno o varios correos escritos a mano. Se envía por AJAX y se muestra el resultado de cada correo.
+*@
+@model NetLab.Models.EnvioEmailViewModel
+
+@{
+    ViewBag.Title = "Envío de información por correo";
+}
+
+<style>
+    .em-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+        min-height: 8px;
+    }
+
+    .em-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 4px 3px 10px;
+        border-radius: 14px;
+        background: #e0ecff;
+        color: #1e3a8a;
+        font-size: 13px;
+    }
+
+        .em-chip button {
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+            color: #1e3a8a;
+            padding: 0 6px;
+        }
+
+            .em-chip button:hover {
+                color: #b91c1c;
+            }
+
+    #emResultado ul {
+        margin: 6px 0 0;
+        padding-left: 20px;
+    }
+
+    .em-ok {
+        color: #15803d;
+    }
+
+    .em-err {
+        color: #b91c1c;
+    }
+</style>
+
+<h2>Envío de información por correo</h2>
+
+<div id="emResultado" role="status" aria-live="polite"></div>
+
+@using (Html.BeginForm("Index", "NotificacionesCancer", FormMethod.Post, new { id = "frmEmail", autocomplete = "off" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.Destinatarios)
+
+    <div class="row">
+        <div class="col-md-3 form-group">
+            <label for="Dni">DNI</label>
+            @Html.TextBoxFor(m => m.Dni, new
+            {
+                @class = "form-control",
+                maxlength = 8,
+                inputmode = "numeric",
+                placeholder = "8 dígitos"
+            })
+        </div>
+
+        <div class="col-md-5 form-group">
+            <label for="IdEnfermedad">Enfermedad</label>
+            @Html.DropDownListFor(m => m.IdEnfermedad, Model.Enfermedades, "-- Seleccione --", new { @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 form-group">
+            <label for="FechaToma">Fecha de toma de muestra</label>
+            @Html.TextBoxFor(m => m.FechaToma, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control" })
+        </div>
+
+        <div class="col-md-4 form-group">
+            <label for="FechaResultado">Fecha de resultado</label>
+            @Html.TextBoxFor(m => m.FechaResultado, "{0:yyyy-MM-dd}", new { type = "date", @class = "form-control" })
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 form-group">
+            <label for="txtEmail">Enviar a (correos)</label>
+            <div class="input-group">
+                <input type="text" id="txtEmail" class="form-control"
+                       placeholder="correo@dominio.gob.pe  (Enter, coma o punto y coma para agregar)" />
+                <span class="input-group-btn">
+                    <button type="button" id="btnAgregarCorreo" class="btn btn-default">Agregar</button>
+                </span>
+            </div>
+            <div id="emChips" class="em-chips"></div>
+            <small class="text-muted" id="emContador"></small>
+        </div>
+    </div>
+
+    <button type="submit" id="btnEnviar" class="btn btn-primary">Enviar</button>
+    <button type="button" id="btnLimpiar" class="btn btn-default">Limpiar</button>
+}
+
+<script>
+    $(function () {
+        var MAX = 10;                                   // debe coincidir con MaxDestinatarios del controlador
+        var RE_CORREO = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+        var correos = [];
+
+        var $resultado = $('#emResultado');
+
+        // ---------------- Mensajes ----------------
+
+        function limpiarMensajes() { $resultado.empty(); }
+
+        function mostrarErrores(lista) {
+            var $box = $('<div class="alert alert-danger" role="alert"></div>');
+            var $ul = $('<ul style="margin:0;padding-left:18px;"></ul>');
+            $.each(lista, function (_, msg) { $ul.append($('<li></li>').text(msg)); });
+            $resultado.empty().append($box.append($ul));
+        }
+
+        function mostrarResultados(r) {
+            var $box = $('<div role="alert"></div>').addClass(r.ok ? 'alert alert-success' : 'alert alert-warning');
+            $box.append($('<strong></strong>').text(r.ok ? 'Correo enviado a todos los destinatarios.' : 'Algunos correos no se pudieron enviar.'));
+
+            var $ul = $('<ul></ul>');
+            $.each(r.resultados, function (_, x) {
+                var $li = $('<li></li>').addClass(x.ok ? 'em-ok' : 'em-err');
+                $li.text((x.ok ? '\u2713 ' : '\u2717 ') + x.email + (x.ok ? '' : ' \u2014 ' + x.error));
+                $ul.append($li);
+            });
+
+            $resultado.empty().append($box.append($ul));
+        }
+
+        // ---------------- Correos (etiquetas) ----------------
+
+        function renderCorreos() {
+            var $chips = $('#emChips').empty();
+
+            $.each(correos, function (i, c) {
+                var $chip = $('<span class="em-chip"></span>').append($('<span></span>').text(c));
+                $('<button type="button" aria-label="Quitar"></button>')
+                    .html('&times;')
+                    .on('click', function () { correos.splice(i, 1); renderCorreos(); })
+                    .appendTo($chip);
+                $chips.append($chip);
+            });
+
+            $('#Destinatarios').val(correos.join(';'));
+            $('#emContador').text(correos.length + ' de ' + MAX + ' correos');
+        }
+
+        function agregarCorreos(texto) {
+            var errores = [];
+
+            $.each((texto || '').split(/[;,\s]+/), function (_, parte) {
+                var c = $.trim(parte).toLowerCase();
+                if (!c) return;
+
+                if (!RE_CORREO.test(c)) { errores.push('Correo no válido: ' + c); return; }
+                if ($.inArray(c, correos) !== -1) return;                       // repetido
+                if (correos.length >= MAX) { errores.push('Máximo ' + MAX + ' correos por envío.'); return false; }
+
+                correos.push(c);
+            });
+
+            renderCorreos();
+            if (errores.length) mostrarErrores(errores); else limpiarMensajes();
+        }
+
+        function confirmarCorreoEscrito() {
+            var texto = $('#txtEmail').val();
+            if ($.trim(texto)) { agregarCorreos(texto); $('#txtEmail').val(''); }
+        }
+
+        $('#txtEmail').on('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ',' || e.key === ';') {
+                e.preventDefault();
+                confirmarCorreoEscrito();
+            }
+        }).on('paste', function () {
+            setTimeout(confirmarCorreoEscrito, 0);       // al pegar una lista de correos, se agregan todos
+        }).on('blur', confirmarCorreoEscrito);           // al salir de la caja también se agrega lo escrito
+
+        $('#btnAgregarCorreo').on('click', confirmarCorreoEscrito);
+
+        // ---------------- DNI: solo números, máximo 8 ----------------
+
+        $('#Dni').on('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 8);
+        });
+
+        // ---------------- Limpiar ----------------
+
+        $('#btnLimpiar').on('click', function () {
+            $('#frmEmail')[0].reset();
+            correos = [];
+            renderCorreos();
+            limpiarMensajes();
+        });
+
+        // ---------------- Envío ----------------
+
+        $('#frmEmail').on('submit', function (e) {
+            e.preventDefault();
+            confirmarCorreoEscrito();               // por si dejó un correo escrito sin agregar
+
+            var $btn = $('#btnEnviar').prop('disabled', true).text('Enviando...');
+            limpiarMensajes();
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("Enviar", "NotificacionesCancer")',
+                data: $(this).serialize(),          // incluye el token antifalsificación
+                dataType: 'json',
+                timeout: 60000
+            })
+            .done(function (r) {
+                if (r.errores) mostrarErrores(r.errores);
+                else mostrarResultados(r);
+            })
+            .fail(function (xhr) {
+                if (xhr.status === 401 && xhr.responseJSON && xhr.responseJSON.Url) {
+                    window.location.href = xhr.responseJSON.Url;      // sesión vencida
+                    return;
+                }
+                mostrarErrores(['No se pudo completar el envío. Intente nuevamente.']);
+            })
+            .always(function () {
+                $btn.prop('disabled', false).text('Enviar');
+            });
+        });
+
+        renderCorreos();
+    });
+</script>

@@ -59,7 +59,7 @@ namespace DataLayer
         /// <param name="orden"></param>
         /// <returns></returns>
         public Orden InsertOrden(Orden orden)
-        {            
+        {
             var fechaSolicitud = orden.fechaSolicitud ?? orden.fechaSolicitud;
             DateTime aDate = DateTime.Now;
             var objCommand = GetSqlCommand("pNLI_OrdenPaciente");
@@ -502,7 +502,7 @@ namespace DataLayer
                 InputParameterAdd.Int(objCommand, "idEnfermedad", ordenExamen.Enfermedad.idEnfermedad);
                 InputParameterAdd.Int(objCommand, "idTipoMuestra", ordenExamen.IdTipoMuestra);
                 InputParameterAdd.Int(objCommand, "idUsuarioRegistro", ordenExamen.IdUsuarioRegistro);
-                InputParameterAdd.Int(objCommand, "estatus", ordenExamen.estatus); 
+                InputParameterAdd.Int(objCommand, "estatus", ordenExamen.estatus);
                 InputParameterAdd.Varchar(objCommand, "codigoExamen", ordenExamen.codigoExamen);
                 OutputParameterAdd.UniqueIdentifier(objCommand, "newIdOrdenExamen");
                 ExecuteNonQuery(objCommand);
@@ -1132,7 +1132,27 @@ namespace DataLayer
             }
 
             List<OrdenDatoClinico> todosODC = new List<OrdenDatoClinico>();
-            foreach (var item in listaCategoriaDatos.SelectMany(x => x.OrdenDatoClinicoList))
+
+            if (listaCategoriaDatos == null)
+            {
+                throw new Exception("listaCategoriaDatos es NULL");
+            }
+
+            foreach (var categoria in listaCategoriaDatos)
+            {
+                if (categoria == null)
+                    continue;
+
+                if (categoria.OrdenDatoClinicoList == null)
+                {
+                    // Identificar la categoría que no tiene lista
+                    continue;
+                }
+            }
+
+
+            //foreach (var item in listaCategoriaDatos.SelectMany(x => x.OrdenDatoClinicoList))
+            foreach (var item in (listaCategoriaDatos.Where(x => x != null).SelectMany(x => x.OrdenDatoClinicoList ?? Enumerable.Empty<OrdenDatoClinico>())))
             {
                 var odc = new OrdenDatoClinico
                 {

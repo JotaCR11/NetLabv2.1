@@ -873,5 +873,12 @@ namespace BusinessLayer
             }
             return ipLocal;
         }
+        public List<PacienteCdcActualizado> ObtenerActualizados(int idEstablecimiento)
+        {
+            using (var pacienteDal = new PacienteCdcDal())
+            {
+                return pacienteDal.ObtenerActualizados(idEstablecimiento);
+            }
+        }
     }
 }

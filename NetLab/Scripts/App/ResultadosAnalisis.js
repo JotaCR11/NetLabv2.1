@@ -1844,7 +1844,7 @@ $("body #dialog-edit, body #IngresarResultado").on("change", ".classSelect", fun
     //
     //var campoSeleccionado = campos.filter(v=> v.IdAnalitoOpcionResultado.toString().trim() == $(this).val().trim() && v. == $(this).data("idordenexamen"))[0];
     var campoPadre = campos.filter(v => v.IdAnalitoOpcionResultado.toString().trim() == campoSeleccionado.IdAnalitoOpcionResultado.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito)[0];
-    debugger;
+    //debugger;
     var todosloshijos = campos.filter(v => v.IdAnalitoOpcionParent.toString().trim() == campoPadre.IdAnalitoOpcionParent.toString().trim() && v.IdOrdenExamen == IdOrdenExamen && v.IdOrdenResultadoAnalito == idOrdenResultadoAnalito);
     $.each(todosloshijos, function (i, item) {
         if (item.IdAnalitoOpcionResultado.toString().trim() != campoSeleccionado.IdAnalitoOpcionResultado.toString().trim()) {
@@ -2170,6 +2170,35 @@ function CargarHijos(IdOrdenExamen, idPadre, id, tipo, glosaPadre, tipoPadre, id
                     $(item).trigger("click");
                 });
             }
+
+            ///ESTE CODIGO SIRVE PARA QUE TODOS LOS CHECK SE MARQUEN DE MANERA AUTOMATICA DESDE EL INICIO DE LA SELECCION
+            //var itemsParaClick = [];
+
+            //// 1) Checks que ya estaban guardados
+            //$.each(document.getElementsByClassName("classCheckbox " + idOrdenResultadoAnalito), function (i, item) {
+            //    var itemFiltered = selectedValues.filter(v => v == item.dataset.optid && item.dataset.idordenresultadoanalito == idOrdenResultadoAnalito && item.dataset.idordenexamen == IdOrdenExamen);
+            //    if (itemFiltered && itemFiltered.length > 0) {
+            //        itemsParaClick.push(item);
+            //    }
+            //});
+
+            //// 2) Si no había ninguno guardado, marcar todos los hijos recién creados
+            //if (itemsParaClick.length == 0) {
+            //    var idsHijos = seleccionadoHijos.map(h => h.IdAnalitoOpcionResultado.toString().trim());
+
+            //    $.each(document.getElementsByClassName("classCheckbox " + idOrdenResultadoAnalito), function (i, item) {
+            //        if (idsHijos.indexOf(String(item.dataset.optid).trim()) >= 0
+            //            && item.dataset.idordenexamen == IdOrdenExamen
+            //            && item.dataset.idordenresultadoanalito == idOrdenResultadoAnalito
+            //            && !item.checked) {
+            //            itemsParaClick.push(item);
+            //        }
+            //    });
+            //}
+            // 3) Click sobre cada uno (dispara el handler y carga a sus propios hijos)
+            $.each(itemsParaClick, function (i, item) {
+                $(item).trigger("click");
+            });
         }
         else if (tipo == 6) {
             $.each(selectedValues, function (key, item) {

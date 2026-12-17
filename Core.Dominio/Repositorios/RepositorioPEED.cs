@@ -138,6 +138,11 @@ namespace Core.Dominio.Repositorios
                     panelLab.Panel.Evaluacion = db.Query<PEEDEvaluacion>().Include(x => x.EstablecimientoEvaluador).Include(x => x.Enfermedad).Where(x => x.IdEvaluacion == panelLab.Panel.IdEvaluacion).First();
                 });
 
+
+                var ev = db.SingleById<PEEDEvaluacion>(idEstablecimiento);
+                ev.EstablecimientoEvaluador = db.SingleOrDefaultById<Establecimiento>(ev.IdLaboratorioEvaluador);
+
+
                 return paneles;
             }
         }

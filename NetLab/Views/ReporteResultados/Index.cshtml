@@ -453,7 +453,8 @@
                                                         </td>
                                                         @{
                                                             var idResistencia = row.ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == farmaco.IdAnalitoOpcionResultado.ToString() && p.Tipo == 6).IdAnalitoOpcionResultado;
-                                                            var idGenes = row.ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == farmaco.IdAnalitoOpcionResultado.ToString() && p.Tipo == 3).IdAnalitoOpcionResultado;
+                                                            var ExisteGen = row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == farmaco.IdAnalitoOpcionResultado.ToString() && p.Tipo == 3).ToList();
+                                                            var idGenes = row.ListJsResultados.FirstOrDefault(p => p.IdAnalitoOpcionParent == ExisteGen.FirstOrDefault().IdAnalitoOpcionResultado.ToString()).IdAnalitoOpcionResultado;
                                                             var LstGenes = row.ListJsResultados.Where(p => p.IdAnalitoOpcionParent == idGenes.ToString()).ToList();
                                                             <td>
                                                                 @for (int i = 0; i < LstGenes.Count; i++)

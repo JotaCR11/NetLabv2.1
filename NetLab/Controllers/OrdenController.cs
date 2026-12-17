@@ -1766,28 +1766,42 @@ namespace NetLab.Controllers
 
             if (!string.IsNullOrEmpty(Page))
             {
-                orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
+                var xOrdenRecepcionCdc = new RecepcionCdc();
+                //orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
+                string[] valores = Page.Split('/');
+                int idEnfermedad = int.Parse(valores[0]);
+                var nombreEnfermedad = valores[1];
+                var idEstablecimiento = valores[2];
+                var codigoEstablecimiento = valores[3];
+                var establecimiento = valores[4];
                 StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
-                int idEnfermedad = orden.recepcionCdc.IdEnfermedad;
-                string idExamen = orden.recepcionCdc.IdExamen.ToString();
+                //int idEnfermedad = orden.recepcionCdc.IdEnfermedad;
+                //string idExamen = orden.recepcionCdc.IdExamen.ToString();
                 var enfermedadList = new List<Enfermedad>();
                 enfermedadList.Add(new Enfermedad
                 {
                     idEnfermedad = idEnfermedad,
-                    nombre = orden.recepcionCdc.NombreEnfermedad
+                    nombre = nombreEnfermedad
                 });
                 Session["enfermedadList"] = enfermedadList;
 
-                var examenList = new List<Examen>();
-                examenList.Add(new Examen
-                {
-                    idExamen = Guid.Parse(idExamen),
-                    nombre = orden.recepcionCdc.NombreExamen
-                });
-                Session["examenList"] = examenList;
+                xOrdenRecepcionCdc.page = "cdc";// se renombra para que continue
+                xOrdenRecepcionCdc.IdEstablecimiento = int.Parse(idEstablecimiento);
+                xOrdenRecepcionCdc.Establecimiento = establecimiento;
+                xOrdenRecepcionCdc.CodigoUnico = codigoEstablecimiento;
 
-                var tipoMuestraList = new List<TipoMuestra>();
-                Session["tipoMuestraList"] = tipoMuestraList;
+                orden.recepcionCdc = xOrdenRecepcionCdc;
+                orden.enfermedadList = enfermedadList;
+                //var examenList = new List<Examen>();
+                //examenList.Add(new Examen
+                //{
+                //    idExamen = Guid.Parse(idExamen),
+                //    nombre = orden.recepcionCdc.NombreExamen
+                //});
+                //Session["examenList"] = examenList;
+
+                //var tipoMuestraList = new List<TipoMuestra>();
+                //Session["tipoMuestraList"] = tipoMuestraList;
             }
             else
             {
@@ -3002,9 +3016,14 @@ namespace NetLab.Controllers
                 var ValidacionDatoClinico = "";
                 //     if (idDato != null)
                 {
-                    var datosClinicos =
-                        enfermedadListAgregados.SelectMany(e => e.categoriaDatoList)
-                            .SelectMany(c => c.OrdenDatoClinicoList);
+                    List<OrdenDatoClinico> datosClinicos = new List<OrdenDatoClinico>();
+
+                    datosClinicos = (enfermedadListAgregados ?? Enumerable.Empty<Enfermedad>())
+                                    .Where(e => e?.categoriaDatoList != null)
+                                    .SelectMany(e => e.categoriaDatoList)
+                                    .Where(c => c?.OrdenDatoClinicoList != null)
+                                    .SelectMany(c => c.OrdenDatoClinicoList)
+                                    .ToList();
 
                     if (datosClinicos.ToList().Count() == 0)
                     {

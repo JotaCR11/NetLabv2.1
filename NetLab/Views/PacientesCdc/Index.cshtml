@@ -1,0 +1,137 @@
+﻿@*
+    Views/PacientesCdc/Index.cshtml
+
+    Búsqueda y selección múltiple. El filtro es del lado del navegador, así que la selección
+    se conserva aunque cambies el texto de búsqueda. Si el SP devuelve miles de filas, conviene
+    pasar a paginación en el servidor (avísame y lo adapto).
+*@
+@model List<Model.PacienteCdcActualizado>
+
+@{ ViewBag.Title = "Pacientes con datos actualizados del CDC"; }
+
+<h2>Pacientes con datos actualizados del CDC</h2>
+
+@if (TempData["MensajeCdc"] != null)
+{
+<div class="alert alert-info" role="alert">@TempData["MensajeCdc"]</div>}
+
+@if (Model == null || Model.Count == 0)
+{
+<p>No hay pacientes con datos actualizados para el establecimiento seleccionado.</p> }
+else
+{
+<div style="margin: 12px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+    <input type="text" id="txtBuscar" class="form-control" style="max-width: 360px;"
+           placeholder="Buscar por documento, nombre o detalle..." autocomplete="off" />
+    <span id="lblResumen" aria-live="polite"></span>
+</div> using (Html.BeginForm("Procesar", "PacientesCdc", FormMethod.Post, new { id = "frmCdc" }))
+{
+@Html.AntiForgeryToken()
+
+                    <div style="overflow-x: auto;">
+                        <table id="tblCdc" class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th style="width: 110px;">Acción</th>
+                                    <th>Tipo doc.</th>
+                                    <th>Documento</th>
+                                    <th>Paciente</th>
+                                    <th>Enfermedad</th>
+                                    <th>Establecimiento</th>
+                                    <th>Historia clinica</th>
+                                    <th>Gestante</th>
+                                    <th>Fec. Inicio Sintomas</th>
+                                    <th>Fec. Defunsión</th>
+                                    <th>Fec. Notificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var p in Model)
+                                {
+            <tr data-texto="@((p.NumeroDocumento + " " + p.NombreCompleto).ToLowerInvariant())">
+                <td>
+                    @* name="id": al presionar, solo se envía el id de ESTA fila *@
+                    <button type="submit" name="id" value="@p.IdPaciente"
+                            class="btn btn-primary btn-xs btnProcesar"
+                            data-nombre="@p.NombreCompleto"
+                            data-NumeroDocumento="@p.NumeroDocumento"
+                            data-enfermedad="@p.examen"
+                            data-IdEnfermedad="@p.idEnfermedad"
+                            data-IdPaciente="@p.IdPaciente"
+                            data-IdEstablecimiento="@p.idEstablecimiento"
+                            data-Establecimiento="@p.establecimiento"
+                            data-CodigoEstablecimiento="@p.CodigoEstablecimiento">
+                        Procesar
+                    </button>
+                </td>
+                <td>DNI</td>
+                <td>@p.NumeroDocumento</td>
+                <td>@p.NombreCompleto</td>
+                <td>@p.examen</td>
+                <td>@p.establecimiento</td>
+                <td>@p.hist_clinica_pac</td>
+                <td>@p.gestante_diag</td>
+                <td>@p.fecha_ini_sint</td>
+                <td>@p.fecha_ini_def</td>
+                <td>@p.fecha_not</td>
+            </tr>
+}
+                            </tbody>
+                        </table>
+                    </div> @*<button type="submit" id="btnProcesar" class="btn btn-primary" disabled>Procesar seleccionados</button>*@ }
+
+                    <script>
+                        $(function () {
+                            // Al entrar aquí se descarta el estado del aviso para que se vuelva a evaluar.
+                            try { sessionStorage.removeItem('cdc_estado'); } catch (e) { }
+
+                            var $filas = $('#tblCdc tbody tr');
+
+                            function normalizar(t) {
+                                return (t || '').toLowerCase()
+                                    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // sin tildes
+                            }
+
+                            function actualizarResumen() {
+                                var visibles = $filas.filter(':visible').length;
+                                var marcados = $('.chkFila:checked').length;
+
+                                $('#lblResumen').text(visibles + ' de ' + $filas.length + ' mostrados · ' + marcados + ' seleccionado(s)');
+                                $('#btnProcesar').prop('disabled', marcados === 0);
+
+                                var $visiblesChk = $filas.filter(':visible').find('.chkFila');
+                                $('#chkTodos').prop('checked',
+                                    $visiblesChk.length > 0 && $visiblesChk.filter(':checked').length === $visiblesChk.length);
+                            }
+
+                            $('#txtBuscar').on('input', function () {
+                                var q = normalizar($(this).val()).trim();
+
+                                $filas.each(function () {
+                                    var texto = normalizar($(this).attr('data-texto'));
+                                    $(this).toggle(q === '' || texto.indexOf(q) !== -1);
+                                });
+
+                                actualizarResumen();
+                            });
+
+                            // Confirmación por paciente. Si cancela, no se envía nada.
+                            $('#tblCdc').on('click', '.btnProcesar', function () {
+                                var nombre = $(this).attr('data-nombre') || 'este paciente';
+
+                                if (!confirm('¿Procesar a ' + nombre + '?')) return false;
+                                // Evita doble clic: se bloquean los botones DESPUÉS de que el navegador arma el envío.
+                                setTimeout(function () { $('.btnProcesar').prop('disabled', true); }, 0);
+
+                                var parameters = '?idPaciente=' + $(this).attr('data-IdPaciente') +
+                                    '&NroDocumento=' + $(this).attr('data-NumeroDocumento') +
+                                    '&Nombre=' + $(this).attr('data-nombre') +
+                                    '&Page=' + $(this).attr('data-idenfermedad') + '/' + $(this).attr('data-enfermedad') + '/' + $(this).attr('data-IdEstablecimiento') + '/' + $(this).attr('data-CodigoEstablecimiento') + '/' + $(this).attr('data-Establecimiento');
+
+                                window.location.href = URL_BASE + "Orden/New" + parameters;
+                            });
+
+                            actualizarResumen();
+                        });
+                    </script>}
+

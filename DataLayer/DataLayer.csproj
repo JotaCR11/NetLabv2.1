@@ -132,6 +132,7 @@
     <Compile Include="LaboratorioExamenDal.cs" />
     <Compile Include="LiberadosDal.cs" />
     <Compile Include="MicroRedMantDal.cs" />
+    <Compile Include="PacienteCdcDal.cs" />
     <Compile Include="PEEDMediosTBCDal.cs" />
     <Compile Include="PEED\ConfiguracionEvalControlCalidadDal.cs" />
     <Compile Include="PEED\ConfiguracionMaterialControlCalidadDal.cs" />

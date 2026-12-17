@@ -107,7 +107,11 @@ namespace Core.Persistencia
         {
             string _connectionstring = string.Empty;
 
-            if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
+            if (ConfigurationManager.AppSettings["useConnectionPeedInternacional"] == "true")
+            {
+                _connectionstring = @"Data Source=192.168.41.31;Initial Catalog=Netlab_Peec; User id=userNetlabPeec; password=26#\X5B8B5b#8Dn*$";
+            }
+            else if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
             {
                 _connectionstring = "Data Source=192.168.40.31;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
             }
@@ -119,19 +123,24 @@ namespace Core.Persistencia
             {
                 _connectionstring = "Data Source=192.168.70.131;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=#$N*lb*Bp_H@m$_714*$";
             }
+            
             return _connectionstring;
         }
         public static string CnxValidacion()
         {
             string _connectionstring = string.Empty;
 
+            if (ConfigurationManager.AppSettings["useConnectionPeedInternacional"] == "true")
+            {
+                _connectionstring = @"Data Source=192.168.40.31;Initial Catalog=Netlab_Peec; User id=userNetlabPeec; password=26#\X5B8B5b#8Dn*$";
+            }
             if (ConfigurationManager.AppSettings["useConnectionDev"] == "true")
             {
-                _connectionstring = "Data Source=192.168.40.31;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
+                _connectionstring = "Data Source=192.168.40.31;Initial Catalog=NLValidacionResultados; User id=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
             }
             else if (ConfigurationManager.AppSettings["useConnectionQA"] == "true")
             {
-                _connectionstring = "Data Source=192.168.40.31;Initial Catalog=Netlab_Nuevo; User id=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
+                _connectionstring = "Data Source=192.168.40.31;Initial Catalog=NLValidacionResultados; User id=userSisNetlab; password=$QA*_xBp_H0m$_963*$";
             }
             else if (ConfigurationManager.AppSettings["useConnectionProd"] == "true")
             {
