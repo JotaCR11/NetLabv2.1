@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using DataLayer.DalConverter;
 using Framework.DAL;
 using Framework.DAL.Settings.Implementations;
@@ -46,8 +48,23 @@ namespace DataLayer
             var lista = new List<PacienteCdcActualizado>();
            
             DataTable dataTable = Execute(objCommand);
+
+            // Una notificación ya procesada llega dos veces: con codigo_cdc y sin él (NULL).
+            // Se excluyen ambas filas para que salga de la bandeja y del contador.
+            Func<DataRow, string> notificacion = r => string.Join("|",
+                Converter.GetString(r, "IdPaciente"), Converter.GetString(r, "idEnfermedad"),
+                Converter.GetString(r, "idEstablecimiento"), Converter.GetString(r, "fecha_not"));
+            var procesadas = new HashSet<string>(dataTable.Rows.Cast<DataRow>()
+                .GroupBy(notificacion)
+                .Where(g => g.Any(r => string.IsNullOrWhiteSpace(Converter.GetString(r, "codigo_cdc")))
+                         && g.Any(r => !string.IsNullOrWhiteSpace(Converter.GetString(r, "codigo_cdc"))))
+                .Select(g => g.Key));
+
             foreach (DataRow row in dataTable.Rows)
             {
+                if (procesadas.Contains(notificacion(row)))
+                    continue;
+
                 var resultados = new PacienteCdcActualizado()
                 {
                     IdPaciente = Converter.GetString(row, "IdPaciente"),
