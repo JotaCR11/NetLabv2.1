@@ -34,7 +34,7 @@ function selectorPlantilla(element) {
 
 
 $(document).ready(function () {
-    debugger;
+    //debugger;
     var textoRegistro = $("#textoRegistro").val();
     var ficha = $("#ficha").val();
 

@@ -74,64 +74,104 @@ else
                 <td>@p.fecha_ini_sint</td>
                 <td>@p.fecha_ini_def</td>
                 <td>@p.fecha_not</td>
-            </tr>
-}
+            </tr>}
                             </tbody>
                         </table>
                     </div> @*<button type="submit" id="btnProcesar" class="btn btn-primary" disabled>Procesar seleccionados</button>*@ }
 
-                    <script>
-                        $(function () {
-                            // Al entrar aquí se descarta el estado del aviso para que se vuelva a evaluar.
-                            try { sessionStorage.removeItem('cdc_estado'); } catch (e) { }
+<script>
+    $(function () {
+        // Al entrar aquí se descarta el estado del aviso para que se vuelva a evaluar.
+        try { sessionStorage.removeItem('cdc_estado'); } catch (e) { }
 
-                            var $filas = $('#tblCdc tbody tr');
+        var $filas = $('#tblCdc tbody tr');
 
-                            function normalizar(t) {
-                                return (t || '').toLowerCase()
-                                    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // sin tildes
-                            }
+        function normalizar(t) {
+            return (t || '').toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // sin tildes
+        }
 
-                            function actualizarResumen() {
-                                var visibles = $filas.filter(':visible').length;
-                                var marcados = $('.chkFila:checked').length;
+        function actualizarResumen() {
+            var visibles = $filas.filter(':visible').length;
+            var marcados = $('.chkFila:checked').length;
 
-                                $('#lblResumen').text(visibles + ' de ' + $filas.length + ' mostrados · ' + marcados + ' seleccionado(s)');
-                                $('#btnProcesar').prop('disabled', marcados === 0);
+            $('#lblResumen').text(visibles + ' de ' + $filas.length + ' mostrados · ' + marcados + ' seleccionado(s)');
+            $('#btnProcesar').prop('disabled', marcados === 0);
 
-                                var $visiblesChk = $filas.filter(':visible').find('.chkFila');
-                                $('#chkTodos').prop('checked',
-                                    $visiblesChk.length > 0 && $visiblesChk.filter(':checked').length === $visiblesChk.length);
-                            }
+            var $visiblesChk = $filas.filter(':visible').find('.chkFila');
+            $('#chkTodos').prop('checked',
+                $visiblesChk.length > 0 && $visiblesChk.filter(':checked').length === $visiblesChk.length);
+        }
 
-                            $('#txtBuscar').on('input', function () {
-                                var q = normalizar($(this).val()).trim();
+        $('#txtBuscar').on('input', function () {
+            var q = normalizar($(this).val()).trim();
 
-                                $filas.each(function () {
-                                    var texto = normalizar($(this).attr('data-texto'));
-                                    $(this).toggle(q === '' || texto.indexOf(q) !== -1);
-                                });
+            $filas.each(function () {
+                var texto = normalizar($(this).attr('data-texto'));
+                $(this).toggle(q === '' || texto.indexOf(q) !== -1);
+            });
 
-                                actualizarResumen();
-                            });
+            actualizarResumen();
+        });
 
-                            // Confirmación por paciente. Si cancela, no se envía nada.
-                            $('#tblCdc').on('click', '.btnProcesar', function () {
-                                var nombre = $(this).attr('data-nombre') || 'este paciente';
+        // Confirmación por paciente. Si cancela, no se envía nada.
+        $('#tblCdc').on('click', '.btnProcesar', function () {
 
-                                if (!confirm('¿Procesar a ' + nombre + '?')) return false;
-                                // Evita doble clic: se bloquean los botones DESPUÉS de que el navegador arma el envío.
-                                setTimeout(function () { $('.btnProcesar').prop('disabled', true); }, 0);
+            var nombre = $(this).attr('data-nombre') || 'este paciente';
 
-                                var parameters = '?idPaciente=' + $(this).attr('data-IdPaciente') +
-                                    '&NroDocumento=' + $(this).attr('data-NumeroDocumento') +
-                                    '&Nombre=' + $(this).attr('data-nombre') +
-                                    '&Page=' + $(this).attr('data-idenfermedad') + '/' + $(this).attr('data-enfermedad') + '/' + $(this).attr('data-IdEstablecimiento') + '/' + $(this).attr('data-CodigoEstablecimiento') + '/' + $(this).attr('data-Establecimiento');
+            if (!confirm('¿Procesar a ' + nombre + '?')) return false;
+            // Evita doble clic: se bloquean los botones DESPUÉS de que el navegador arma el envío.
+            setTimeout(function () { $('.btnProcesar').prop('disabled', true); }, 0);
 
-                                window.location.href = URL_BASE + "Orden/New" + parameters;
-                            });
+            var page = "cdc";
 
-                            actualizarResumen();
-                        });
-                    </script>}
+            var recepcionCdc = {
+                page: page,
+                origen: 1,
+                IdPaciente: $(this).attr('data-IdPaciente')
+            } 
+
+            var parameters = '?idPaciente=' + $(this).attr('data-IdPaciente') +
+                '&NroDocumento=' + $(this).attr('data-NumeroDocumento') +
+                '&Nombre=' + $(this).attr('data-nombre') + '&Page=cdc';
+
+            alert(parameters);
+            debugger;
+
+            $.ajax({
+                url: '/Paciente/DatoNotiwebNetlab',
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                data: JSON.stringify(recepcionCdc),
+                success: function (response) {
+                    debugger;
+                    var data = response;
+                    //var parameters = '?idPaciente=' + recepcionCdc.IdPaciente +
+                    //    '&NroDocumento=' + recepcionCdc.NroDocumento +
+                    //    '&Nombre=' + nombrePaciente +
+                    //    '&Page=' + recepcionCdc.page;
+                    window.location = URL_BASE + "Orden/New" + parameters;
+                },
+                error: function (xhr, status, error) {
+
+                    console.log(error);
+
+                }
+            });
+
+
+
+
+            //var parameters = '?idPaciente=' + $(this).attr('data-IdPaciente') +
+            //    '&NroDocumento=' + $(this).attr('data-NumeroDocumento') +
+            //    '&Nombre=' + $(this).attr('data-nombre') +
+            //    '&Page=' + $(this).attr('data-idenfermedad') + '/' + $(this).attr('data-enfermedad') + '/' + $(this).attr('data-IdEstablecimiento') + '/' + $(this).attr('data-CodigoEstablecimiento') + '/' + $(this).attr('data-Establecimiento');
+
+            //window.location.href = URL_BASE + "Orden/New" + parameters;
+        });
+
+        actualizarResumen();
+    });
+</script>
+}
 

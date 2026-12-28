@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 
 namespace Model
 {
@@ -25,7 +26,14 @@ namespace Model
         public Reactivo Reactivo { get; set; }
 
         [Display(Name = "Descripción")]
-        public string descripcion => Presentacion.glosa + " " + Reactivo.glosa + " " + volumen + "ml";
+        public string descripcion =>
+                                    string.Join(" ", new[]
+                                    {
+                                        Presentacion?.glosa,
+                                        Reactivo?.glosa,
+                                        volumen > 0 ? volumen.ToString() : null,
+                                        "ml"
+                                    }.Where(x => !string.IsNullOrWhiteSpace(x)));
 
         public int estado { get; set; }
         public Material()

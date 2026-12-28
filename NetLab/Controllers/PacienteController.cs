@@ -14,6 +14,7 @@ using DataLayer;
 using System.Configuration;
 using NetLab.Extensions.Request;
 
+
 namespace NetLab.Controllers
 {
     public class PacienteController : ParentController
@@ -239,7 +240,7 @@ namespace NetLab.Controllers
                         paciente.IdUsuarioRegistro = Logueado.idUsuario;
                         paciente = pacienteBl.getReniec(paciente, "PacienteController/Busqueda");
                         if (paciente != null)
-                        {                            
+                        {
                             if (string.IsNullOrWhiteSpace(paciente.comentario))
                             {
                                 //paciente.IdPaciente = Guid.Parse("d6e2684a-e6f4-49cf-ba2d-6a3c1993690e");
@@ -658,7 +659,7 @@ namespace NetLab.Controllers
             else if (paciente.tipoSeguroSalud == 9 && (paciente.otroSeguroSalud == null || paciente.otroSeguroSalud.Trim().Length == 0))
             {
                 ModelState.AddModelError(String.Empty, "Ingrese el Tipo de Seguro Salud");
-            }  
+            }
             else if (!FechaNacimientoValida(paciente.FechaNacimiento))
             {
                 ModelState.AddModelError(String.Empty, "La fecha de nacimiento no puede ser mayor o igual a la fecha actual.");
@@ -1447,14 +1448,90 @@ namespace NetLab.Controllers
         {
             return PartialView("_RecepcionCDC", paciente);
         }
+        public class EnfermedadCatalogo
+        {
+            public string Nombre { get; set; }
+            public string CodigoCieX { get; set; }
+        }
+        public static readonly List<EnfermedadCatalogo> Lista =
+             new List<EnfermedadCatalogo>
+         {
+            new EnfermedadCatalogo { Nombre = "RUBEOLA", CodigoCieX = "B06" },
+            new EnfermedadCatalogo { Nombre = "INFECCIONES RESPIRATORIAS", CodigoCieX = "IR_INS" },
+            new EnfermedadCatalogo { Nombre = "FIEBRE AMARILLA", CodigoCieX = "A95.0" },
+            new EnfermedadCatalogo { Nombre = "VIH", CodigoCieX = "B24_INS" },
+            new EnfermedadCatalogo { Nombre = "INFECCION POR EL VIRUS DE LA HEPATITIS B", CodigoCieX = "B16" },
+            new EnfermedadCatalogo { Nombre = "INFECCION POR EL VIRUS DE LA HEPATITIS C", CodigoCieX = "B17.1" },
+            new EnfermedadCatalogo { Nombre = "INFECCION POR EL VIRUS DE LA HEPATITIS D", CodigoCieX = "B17.0" },
+            new EnfermedadCatalogo { Nombre = "INFECCION POR VIRUELA DEL SIMIO", CodigoCieX = "B04" },
+            new EnfermedadCatalogo { Nombre = "SIFILIS", CodigoCieX = "A53" },
+            new EnfermedadCatalogo { Nombre = "INFECCION POR GONORREA Y CLAMIDIASIS", CodigoCieX = "A54" },
+            new EnfermedadCatalogo { Nombre = "DENGUE", CodigoCieX = "A97.0" },
+            new EnfermedadCatalogo { Nombre = "DENGUE", CodigoCieX = "A97.1" },
+            new EnfermedadCatalogo { Nombre = "DENGUE", CodigoCieX = "A97.2" }
+         };
+        public List<PacienteCdcActualizado> DatoNotiWebNetlab2(RecepcionCdc recepcionCdc)
+        {
+            var ListaPacienteCdcActualizado = new List<PacienteCdcActualizado>();
+           
+            var codigosDengue = Lista
+                                 .Where(x => x.Nombre == "DENGUE")
+                                 .Select(x => x.CodigoCieX)
+                                 .ToList();
+            foreach (var item in codigosDengue)
+            {
+                var x = new DatoNotiwebInput()
+                {
+                    semana_diag = ObtenerSemanaEpidemiologica(DateTime.Parse(recepcionCdc.FechaNotificacion)).ToString(),
+                    anio_diag = recepcionCdc.FechaNotificacion.Substring(0, 4),
+                    cod_e_salud = recepcionCdc.CodigoUnico,
+                    cod_diag = item,
+                    cod_tipo_doc_pac = recepcionCdc.TipoDocumento.ToString(),
+                    nro_doc_pac = recepcionCdc.NroDocumento
+                };
 
+                var result = new ResponseDatoNotiwebNetlab();
+
+                result = new SendRquest().GetDatosFichaCDC(x, recepcionCdc, Logueado.idUsuario);
+                if (result.statusCode == 200)
+                {
+                    if (result.data != null)
+                    {
+                        result.data.cod_estab_salud_est = recepcionCdc.CodigoUnico;
+                        result.data.fecha_ini_sint = FormatoFechaCDC(result.data.fecha_ini_sint);
+                        result.data.fecha_not = FormatoFechaCDC(result.data.fecha_not);
+
+                      //var r =  new ResultadosBl().RegistroDatoNotiwebNetlab(result.data);
+                    }
+                    else
+                    {
+                        recepcionCdc.ApiResponseToken = new ApiResponseTokenCDC()
+                        {
+                            message = result.message
+                        };
+                    }
+                }
+                var n = new PacienteCdcActualizado()
+                {
+
+                };
+
+                ListaPacienteCdcActualizado.Add(n);
+
+            }
+
+
+
+
+            return ListaPacienteCdcActualizado;
+        }
         public JsonResult DatoNotiwebNetlab(RecepcionCdc recepcionCdc)
         {
             Session["recepcionCdc"] = recepcionCdc;
             ResultadosBl resultado = new ResultadosBl();
             var datoNotiwebNetlab = new DatoNotiwebNetlab();
             datoNotiwebNetlab = resultado.GetDatoNotiwebNetlabs(recepcionCdc);
-            if (string.IsNullOrEmpty(datoNotiwebNetlab.cod_tipo_doc_pac))
+            if (!string.IsNullOrEmpty(datoNotiwebNetlab.cod_tipo_doc_pac))
             {
                 //consulta api, carga tabla y registra orden
                 DatoNotiwebInput data = new DatoNotiwebInput()
@@ -1468,6 +1545,7 @@ namespace NetLab.Controllers
                 };
 
                 ResponseDatoNotiwebNetlab result = new ResponseDatoNotiwebNetlab();
+
                 result = new SendRquest().GetDatosFichaCDC(data, recepcionCdc, Logueado.idUsuario);
 
                 if (result.statusCode == 200)
@@ -1485,9 +1563,46 @@ namespace NetLab.Controllers
                         recepcionCdc.ApiResponseToken = new ApiResponseTokenCDC()
                         {
                             message = result.message
-                        };    
+                        };
                     }
                 }
+            }
+            else
+            {
+                var pacBl = new PacienteBl();
+                var dato = pacBl.ObtenerActualizados(1);
+                var detalle = pacBl.ObtenerDetalleActualizados();
+                var xdetalle = detalle.FirstOrDefault();
+                foreach (var item in dato.Where(d => d.IdPaciente == recepcionCdc.IdPaciente.ToString()))
+                {
+                    recepcionCdc.IdPaciente = Guid.Parse(item.IdPaciente);
+                    recepcionCdc.TipoDocumento = item.TipoDocumento;
+                    recepcionCdc.NroDocumento = item.NumeroDocumento;
+                    recepcionCdc.IdEnfermedad = int.Parse(item.idEnfermedad.ToString());
+                    recepcionCdc.NombreEnfermedad = item.examen;
+                    recepcionCdc.IdExamen = Guid.Parse(xdetalle.idExamen);
+                    recepcionCdc.NombreExamen = xdetalle.nombreExamen;
+                    recepcionCdc.IdTipomuestra = xdetalle.idTIpoMuestra;
+                    recepcionCdc.TipoMuestra = xdetalle.nombreTipoMuestra;
+                    recepcionCdc.CodigoUnico = item.CodigoEstablecimiento;
+                    recepcionCdc.IdEstablecimiento = int.Parse(item.idEstablecimiento.ToString());
+                    recepcionCdc.Establecimiento = item.establecimiento;
+                    recepcionCdc.idMaterial = xdetalle.idMaterial;
+                    recepcionCdc.idPresentacion = xdetalle.idPresentacion;
+                    recepcionCdc.glosa = "";
+                    recepcionCdc.idReactivo = xdetalle.idReactivo;
+                    recepcionCdc.volumen = decimal.Parse(xdetalle.volumen);
+
+                    recepcionCdc.FechaInicioSintomas = item.fecha_ini_sint;
+                    recepcionCdc.FechaNotificacion = item.fecha_not;
+                    recepcionCdc.FechaFallecimiento = item.fecha_ini_def;
+                    recepcionCdc.FechaHospitalizacion = item.fecha_hosp;
+                    recepcionCdc.HistClinica = item.hist_clinica_pac;
+                    recepcionCdc.gestante = item.gestante_diag;
+
+                    Session["recepcionCdc"] = recepcionCdc;
+                }
+
             }
             return Json(recepcionCdc, JsonRequestBehavior.AllowGet); ;
         }

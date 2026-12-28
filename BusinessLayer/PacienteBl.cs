@@ -880,5 +880,12 @@ namespace BusinessLayer
                 return pacienteDal.ObtenerActualizados(idEstablecimiento);
             }
         }
+        public List<DetalleExamenCdc> ObtenerDetalleActualizados()
+        {
+            using (var pacienteDal = new PacienteCdcDal())
+            {
+                return pacienteDal.ObtenerDetalleActualizados();
+            }
+        }
     }
 }

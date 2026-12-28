@@ -558,6 +558,8 @@ namespace Model
         public int IdTipomuestra { get; set; }
         public string TipoMuestra { get; set; } 
         public string FechaNotificacion { get; set; }
+        public string FechaInicioSintomas { get; set; }
+        public string FechaHospitalizacion { get; set; }
         public string CodigoUnico { get; set; }
         public string TipoRegistro { get; set; }
         public int IdEstablecimiento { get; set; }
@@ -568,6 +570,10 @@ namespace Model
         public int idReactivo { get; set; }
         public decimal volumen { get; set; }
         public ApiResponseTokenCDC ApiResponseToken { get; set; }
+        public int origen { get; set; }
+        public string FechaFallecimiento { get; set; }
+        public string HistClinica { get; set; }
+        public string gestante { get; set; }
     }
   
     [Serializable]

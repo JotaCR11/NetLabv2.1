@@ -146,139 +146,140 @@
         </thead>
         @foreach (var item in Model)
         {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.NombrePais)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.listaDetalleTipoDocumento.Glosa)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.NroDocumento)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ApellidoPaterno)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.ApellidoMaterno)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Nombres)
-                </td>
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.NombrePais)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.listaDetalleTipoDocumento.Glosa)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.NroDocumento)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ApellidoPaterno)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.ApellidoMaterno)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Nombres)
+        </td>
 
+        <td>
+            @Html.DisplayFor(modelItem => item.FechaNacimiento)
+        </td>
+
+        @if (ViewBag.RegistroOrdenRecepcion == 1)
+        {
+            if (ViewBag.CrearNuevaOrden)
+            {
                 <td>
-                    @Html.DisplayFor(modelItem => item.FechaNacimiento)
+                    @Html.ActionLink(" Recepción", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                 </td>
-
-                @if (ViewBag.RegistroOrdenRecepcion == 1)
-                {
-                    if (ViewBag.CrearNuevaOrden)
-                    {
-                        <td>
-                            @Html.ActionLink(" Recepción", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
-                        </td>
-                        if (recpcionTBC)
-                        {
-                            <td>1
-                                @Html.ActionLink(" Recepción TBC", "CrearTBC", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
-                            </td>
-                        }
-
-                        <td>
-                            <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
-                                CDC
-                            </button>
-                        </td>
-
-                        if (ViewBag.MostrarPlantillas)
-                        {
-                            <td>
-                                @Html.ActionLink(" Recepción", "MostrarPlantillas", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false;" })
-                            </td>
-                        }
-                    }
-                    else
-                    {
-                        <td>
-                            @Html.ActionLink(" Recepción", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1", recepcionTbc = false }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
-                        </td>
-                        if (recpcionTBC)
-                        {
-                            <td>
-                                @Html.ActionLink(" Recepción TBC", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1", recepcionTbc = true }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
-                            </td>
-                        }
-
-                        <td>
-                            <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')" >
-                                CDC
-                            </button>
-                        </td>
-
-                        if (ViewBag.MostrarPlantillas)
-                        {
-                            <td>
-                                @Html.ActionLink(" Recepción", "ShowSelectorPlantilla", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1" }, new { @class = "btn btn-default  btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false;" })
-                            </td>
-                        }
-                    }
-                }
-                else
+                if (recpcionTBC)
                 {
                     <td>
-                        @Html.ActionLink(" ", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                        @Html.ActionLink(" Recepción TBC", "CrearTBC", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
                     </td>
-                    @*if (ViewBag.CrearNuevaOrden)
+                }
+
+                <td>
+                    @Html.ActionLink(" CDC", "GetDatosActualizadosCdc", "Orden", new { idPaciente = item.IdPaciente, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                </td>
+                @*<button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
+                    CDC
+                </button>*@
+
+                if (ViewBag.MostrarPlantillas)
+                {
+                    <td>
+                        @Html.ActionLink(" Recepción", "MostrarPlantillas", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "1" }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false;" })
+                    </td>
+                }
+            }
+            else
+            {
+                <td>
+                    @Html.ActionLink(" Recepción", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1", recepcionTbc = false }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                </td>
+                if (recpcionTBC)
+                {
+                    <td>
+                        @Html.ActionLink(" Recepción TBC", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1", recepcionTbc = true }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+                    </td>
+                }
+
+                <td>
+                    <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
+                        CDC
+                    </button>
+                </td>
+
+                if (ViewBag.MostrarPlantillas)
+                {
+                    <td>
+                        @Html.ActionLink(" Recepción", "ShowSelectorPlantilla", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno, tipoRegistro = "1" }, new { @class = "btn btn-default  btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false;" })
+                    </td>
+                }
+            }
+        }
+        else
+        {
+            <td>
+                @Html.ActionLink(" ", "New", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
+            </td>
+            @*if (ViewBag.CrearNuevaOrden)
             {
             <td>
                 @Html.ActionLink(" Nuevo", "Crear", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty, tipoRegistro = "-1" }, new { @class = "btn btn-default btn-block fa fa-file-text-o ", style = "font-size: 13px" })
             </td>
             }*@
-                    <td>
-                        <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
-                            CDC
-                        </button>
-                    </td>
+            <td>
+                <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
+                    CDC
+                </button>
+            </td>
 
-                    if (ViewBag.MostrarPlantillas)
-                    {
-                        if (ViewBag.CrearNuevaOrden)
-                        {
-                            @Html.ActionLink(" Recepción", "MostrarPlantillas", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false;" })
-                        }
-                        else
-                        {
-                            <td>
-                                @Html.ActionLink("  ", "ShowSelectorPlantilla", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false; " })
-                            </td>
-                        }
-                    }
+            if (ViewBag.MostrarPlantillas)
+            {
+                if (ViewBag.CrearNuevaOrden)
+                {
+                    @Html.ActionLink(" Recepción", "MostrarPlantillas", "Orden", new { idPaciente = item.IdPaciente, codigoOrden = string.Empty }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false;" })
                 }
+                else
+                {
+                    <td>
+                        @Html.ActionLink("  ", "ShowSelectorPlantilla", "Orden", new { idPaciente = item.IdPaciente, item.NroDocumento, Nombre = item.Nombres + " " + item.ApellidoPaterno + " " + item.ApellidoMaterno }, new { @class = "btn btn-default btn-block fa fa-file-archive-o", style = "font-size: 13px", onclick = "selectorPlantilla(this); return false; " })
+                    </td>
+                }
+            }
+        }
 
-                <td>
-                    <button class="btn btn-default btn-block fa fa-user-md" id="Referenciar"
-                            data-toggle="collapse" data-target="#RefPaciente"
-                            onclick="Referenciar('@item.IdPaciente')" data-sIdPaciente="@item.IdPaciente"></button>
-                </td>
-                <td>
-                    @Html.ActionLink(" ", "Edit", "Paciente", new { idPaciente = item.IdPaciente, ViewBag.RegistroOrdenRecepcion }, new { @class = "btn btn-default btn-block fa fa-pencil-square-o ", style = "font-size: 13px" })
-                </td>
-                <td>
-                    @*<button class="HCPaciente btn btn-default btn-sm" data-nrodocumento="@item.NroDocumento"
+        <td>
+            <button class="btn btn-default btn-block fa fa-user-md" id="Referenciar"
+                    data-toggle="collapse" data-target="#RefPaciente"
+                    onclick="Referenciar('@item.IdPaciente')" data-sIdPaciente="@item.IdPaciente"></button>
+        </td>
+        <td>
+            @Html.ActionLink(" ", "Edit", "Paciente", new { idPaciente = item.IdPaciente, ViewBag.RegistroOrdenRecepcion }, new { @class = "btn btn-default btn-block fa fa-pencil-square-o ", style = "font-size: 13px" })
+        </td>
+        <td>
+            @*<button class="HCPaciente btn btn-default btn-sm" data-nrodocumento="@item.NroDocumento"
                     data-toggle="collapse" data-target="#HisClinica"
                     href="@Url.Action("ShowHistoriaClinicaPaciente", "Paciente")">
                 Hist. de Laboratorio
             </button>*@
-                    <button class="btn btn-default btn-block fa fa-user-md" id="HCPaciente"
-                            data-toggle="collapse" data-target="#HisClinica"
-                            href="@Url.Action("ShowHistoriaClinicaPaciente", "Paciente")" data-nrodocumento="@item.NroDocumento"></button>
-                </td>
-                @*<td>
+            <button class="btn btn-default btn-block fa fa-user-md" id="HCPaciente"
+                    data-toggle="collapse" data-target="#HisClinica"
+                    href="@Url.Action("ShowHistoriaClinicaPaciente", "Paciente")" data-nrodocumento="@item.NroDocumento"></button>
+        </td>
+        @*<td>
             <button class="btn btn-default  btn-block fa fa-book" id="HCPacienteNetLab1"
                     data-toggle="collapse" data-target="#HisNetLab1" onclick="Paginacion()"
                     href="@Url.Action("ShowInformacionNetLabv1", "Paciente")" data-nrodocumento="@item.NroDocumento"></button>
         </td>*@
-            </tr>
+    </tr>
         }
     </table>
 }

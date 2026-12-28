@@ -808,7 +808,7 @@ namespace NetLab.Controllers
                 //idMaterial = 0 está mal, debe cargar el valor x default
                 //var material = materialList.FirstOrDefault(x => x.idMaterial == Convert.ToInt32(idMaterial));
                 var material = new Material();
-                if (materialList.Any())
+                if (materialList != null && materialList.Any())
                 {
                     material = materialList.FirstOrDefault();
                     if (material.TipoMuestra == null)
@@ -1277,13 +1277,74 @@ namespace NetLab.Controllers
         /// <returns></returns>
         public ActionResult GetDatosClinicos(int idEnfermedad)
         {
+            var recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
             var enfermedadListAgregados = new List<Enfermedad>();
 
             if (Session["enfermedadListAgregados"] != null)
                 enfermedadListAgregados = (List<Enfermedad>)Session["enfermedadListAgregados"];
 
-            var enfermedad = enfermedadListAgregados.FirstOrDefault(x => x.idEnfermedad == idEnfermedad);
+            //var enfermedad = enfermedadListAgregados.FirstOrDefault(x => x.idEnfermedad == idEnfermedad);
+           
+            var enfermedad = enfermedadListAgregados?.FirstOrDefault(x => x.idEnfermedad == idEnfermedad);
 
+            if (enfermedad?.categoriaDatoList != null)
+            {
+                var categoria = enfermedad.categoriaDatoList.FirstOrDefault(x => x.IdCategoriaDato == 105);
+
+                if (categoria?.OrdenDatoClinicoList != null)
+                {
+                    foreach (var item in categoria.OrdenDatoClinicoList)
+                    {
+                        if (item.Dato?.IdDato == 236)
+                        {
+                            item.ValorString = recepcionCdc.FechaInicioSintomas;
+                        }
+                    }
+                }
+                var categoria2 = enfermedad.categoriaDatoList.FirstOrDefault(x => x.IdCategoriaDato == 98);
+                if (categoria2?.OrdenDatoClinicoList != null)
+                {
+                    foreach (var item in categoria2.OrdenDatoClinicoList)
+                    {
+                        if (item.Dato?.IdDato == 217 && !string.IsNullOrEmpty(recepcionCdc.gestante))
+                        {
+                            item.ValorString = recepcionCdc.gestante == "S" ? "1" : "0";
+                        }
+                    }
+                }
+
+               var categoria3 = enfermedad.categoriaDatoList.FirstOrDefault(x => x.IdCategoriaDato == 108);
+                if (categoria3?.OrdenDatoClinicoList != null)
+                {
+                    foreach (var item in categoria3.OrdenDatoClinicoList)
+                    {
+                        if (item.Dato?.IdDato == 1935)
+                        {
+                            item.ValorString = recepcionCdc.FechaHospitalizacion;
+                        }
+                        if (item.Dato?.IdDato == 1936)//defuncion
+                        {
+                            item.ValorString = recepcionCdc.FechaFallecimiento;
+                        }
+                        if (item.Dato?.IdDato == 1937)//defuncion
+                        {
+                            item.ValorString = recepcionCdc.FechaNotificacion;
+                        }
+                        if (item.Dato?.IdDato == 1938)//defuncion
+                        {
+                            item.ValorString = recepcionCdc.HistClinica;
+                        }
+                        if (item.Dato?.IdDato == 263 && !string.IsNullOrEmpty(recepcionCdc.FechaHospitalizacion))//defuncion
+                        {
+                            item.ValorString = "1";
+                        }
+                        if (item.Dato?.IdDato == 265 && !string.IsNullOrEmpty(recepcionCdc.FechaFallecimiento))//defuncion
+                        {
+                            item.ValorString = "1";
+                        }
+                    }
+                }
+            }
             return PartialView("_TblDatoClinico", enfermedad);
         }
         /// <summary>
@@ -1762,46 +1823,32 @@ namespace NetLab.Controllers
                 orden.enfermedadList = tmporden.enfermedadList;
 
                 return View("NewTb", orden);
-            }      
+            }
 
             if (!string.IsNullOrEmpty(Page))
             {
-                var xOrdenRecepcionCdc = new RecepcionCdc();
-                //orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
-                string[] valores = Page.Split('/');
-                int idEnfermedad = int.Parse(valores[0]);
-                var nombreEnfermedad = valores[1];
-                var idEstablecimiento = valores[2];
-                var codigoEstablecimiento = valores[3];
-                var establecimiento = valores[4];
+                orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
                 StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
-                //int idEnfermedad = orden.recepcionCdc.IdEnfermedad;
-                //string idExamen = orden.recepcionCdc.IdExamen.ToString();
+                int idEnfermedad = orden.recepcionCdc.IdEnfermedad;
+                string idExamen = orden.recepcionCdc.IdExamen.ToString();
                 var enfermedadList = new List<Enfermedad>();
                 enfermedadList.Add(new Enfermedad
                 {
                     idEnfermedad = idEnfermedad,
-                    nombre = nombreEnfermedad
+                    nombre = orden.recepcionCdc.NombreEnfermedad
                 });
                 Session["enfermedadList"] = enfermedadList;
 
-                xOrdenRecepcionCdc.page = "cdc";// se renombra para que continue
-                xOrdenRecepcionCdc.IdEstablecimiento = int.Parse(idEstablecimiento);
-                xOrdenRecepcionCdc.Establecimiento = establecimiento;
-                xOrdenRecepcionCdc.CodigoUnico = codigoEstablecimiento;
+                var examenList = new List<Examen>();
+                examenList.Add(new Examen
+                {
+                    idExamen = Guid.Parse(idExamen),
+                    nombre = orden.recepcionCdc.NombreExamen
+                });
+                Session["examenList"] = examenList;
 
-                orden.recepcionCdc = xOrdenRecepcionCdc;
-                orden.enfermedadList = enfermedadList;
-                //var examenList = new List<Examen>();
-                //examenList.Add(new Examen
-                //{
-                //    idExamen = Guid.Parse(idExamen),
-                //    nombre = orden.recepcionCdc.NombreExamen
-                //});
-                //Session["examenList"] = examenList;
-
-                //var tipoMuestraList = new List<TipoMuestra>();
-                //Session["tipoMuestraList"] = tipoMuestraList;
+                var tipoMuestraList = new List<TipoMuestra>();
+                Session["tipoMuestraList"] = tipoMuestraList;
             }
             else
             {
@@ -1817,7 +1864,7 @@ namespace NetLab.Controllers
             string _horaColeccion = "";
 
             if (Session["recepcionCdc"] != null)
-            {              
+            {
                 cdc = (RecepcionCdc)Session["recepcionCdc"];
                 //Session["recepcionCdc"] = null;
                 DateTime fecha = Convert.ToDateTime(cdc.FechaNotificacion);
@@ -2528,19 +2575,7 @@ namespace NetLab.Controllers
             //Boolean eesstomamuestrachbx, int eesstomamuestraselect, String eesstomamuestranombre,
             Boolean chkActualizarUbicacion = false)
         {
-            //bool eesstomamuestraChecked = !string.IsNullOrWhiteSpace(Request.Form["eesstomamuestrachbx"]) && Request.Form["eesstomamuestrachbx"] == "on";
-            //if (eesstomamuestraChecked)
-            //{
-            //    orden.TipoEESSTomaMuestra = TipoEstablecimiento.SinSeleccion;
-            //}
-            //else
-            //{
-            //    int eesstomamuestraTipo = Convert.ToInt32(Request.Form["eesstomamuestraselect"]);
-            //    string eesstomamuestraNombreTipo = Request.Form["eesstomamuestranombre"];
-            //    orden.TipoEESSTomaMuestra = (TipoEstablecimiento)eesstomamuestraTipo;
-            //    orden.NombreEESSTipoMuestra = eesstomamuestraNombreTipo;
-            //}
-
+            
             string logInfoData = string.Empty;
             //logInfoData = string.Format(" - FechaHora:{2} - IdUsuario: {0}, EstablecimientoOrigen: {1} ", Logueado.idUsuario, hddDatoEESSOrigen, DateTime.Now);
             //new bsPage().LogInfo(Logueado.idUsuario.ToString(), "Inicio metodo Save", logInfoData);
@@ -2796,7 +2831,7 @@ namespace NetLab.Controllers
                     //.ToList()
                     //?? new List<OrdenMuestra>();
 
-                    foreach (var ordenMuestra in ordenMuestraListAgregados)
+                    foreach (var ordenMuestra in ordenMuestraListAgregados.Where(x => x != null).ToList())// la segunda data si esta bien
                     {
                         lineaDeCorte = " comienzo de revision si ordenMuestra.TipoMuestra es nulo";
                         if (ordenMuestra.TipoMuestra == null || (ordenMuestra.TipoMuestra != null && ordenMuestra.TipoMuestra.idTipoMuestra == 0))
@@ -2841,14 +2876,20 @@ namespace NetLab.Controllers
                         }
 
                         var fechatmp = Request.Params["fechaMuestra" + idMuestra];
-                        var fecha = fechatmp.Split('/');
-                        ordenMuestra.fechaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
-                            Convert.ToInt32(fecha[0]));
 
-                        var horatmp = Request.Params["horaMuestra" + idMuestra];
+                        var fecha = string.IsNullOrEmpty(fechatmp)
+                                    ? DateTime.Now.ToString("dd/MM/yyyy")
+                                    : fechatmp;
+
+                       var fecha2 = fecha.Split('/');
+
+                        ordenMuestra.fechaColeccion = new DateTime(Convert.ToInt32(fecha2[2]), Convert.ToInt32(fecha2[1]),
+                            Convert.ToInt32(fecha2[0]));
+
+                        var horatmp = "16:30";//Request.Params["horaMuestra" + idMuestra];
                         var hora = horatmp.Split(':');
-                        ordenMuestra.horaColeccion = new DateTime(Convert.ToInt32(fecha[2]), Convert.ToInt32(fecha[1]),
-                            Convert.ToInt32(fecha[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
+                        ordenMuestra.horaColeccion = new DateTime(Convert.ToInt32(fecha2[2]), Convert.ToInt32(fecha2[1]),
+                            Convert.ToInt32(fecha2[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);
                     }
                 }
 
@@ -2886,7 +2927,7 @@ namespace NetLab.Controllers
                     //.ToList()
                     //?? new List<OrdenMaterial>();
 
-                    for (int i = 0; i < ordenMaterialListAgregados.Count; i++)
+                    for (int i = 0; i < ordenMaterialListAgregados.Where(x => x != null).ToList().Count; i++)
                     {
                         var idRow = ordenMaterialListAgregados[i].idOrdenMaterial;
                         OrdenMaterial ordenMaterial = ordenMaterialListAgregados[i];
@@ -2910,7 +2951,11 @@ namespace NetLab.Controllers
                     {*/
                         //LaboratorioBl laboratorioBl = new LaboratorioBl();
                         //ordenMaterial.Laboratorio.Nombre = laboratorioBl.GetLaboratorioById(ordenMaterial.Laboratorio.IdLaboratorio).Nombre;
-                        ordenMaterial.Laboratorio.Nombre = StaticCache.ObtenerLaboratoriosFiltrado().FirstOrDefault(x => x.IdEstablecimiento == ordenMaterial.Laboratorio.IdLaboratorio).NombreEstablecimiento;
+                        if (!string.IsNullOrEmpty(ordenMaterial.Laboratorio.IdLaboratorio.ToString()))
+                        {
+                            ordenMaterial.Laboratorio.Nombre = StaticCache.ObtenerLaboratoriosFiltrado().FirstOrDefault(x => x.IdEstablecimiento == ordenMaterial.Laboratorio.IdLaboratorio).NombreEstablecimiento;
+                        }
+                        
                         //}
 
                         //ordenMaterial.Laboratorio.Nombre = Request.Params["laboratorioNombre" + idRow];
@@ -3097,61 +3142,15 @@ namespace NetLab.Controllers
                             }
 
                             //Juan Muga - inicio - 01/10/2018
-                            //int Proyecto = Request.Form["Proyecto.IdProyecto"] == null ? 0 : int.Parse(Request.Form["Proyecto.IdProyecto"]);
-                            //if (ordenDatoClinico.Dato.Obligatorio && String.IsNullOrEmpty(formValue) &&
-                            //    (ordenDatoClinico.Dato.idProyecto == Proyecto || ordenDatoClinico.Dato.idProyecto == 0))
 
                             if (ordenDatoClinico.Dato.Obligatorio)
                             {
                                 if (string.IsNullOrWhiteSpace(formValue)
-                                    || formValue == "NO INDICA"  || formValue == "NO PRECISA"
+                                    || formValue == "NO INDICA" || formValue == "NO PRECISA"
                                     )
                                 {
                                     ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
                                 }
-                                //else
-                                //{
-                                //    int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
-                                //    if (NoIndica_NoPrecisa >= 1)
-                                //    {
-                                //        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                //    }
-                                //}
-
-
-                                //switch (ordenDatoClinico.Dato.idProyecto)
-                                //{
-                                //    case 0:
-                                //        if (Proyecto == 1)
-                                //        {
-                                //            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
-                                //            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                //        }
-                                //        if (Proyecto == 2)
-                                //        {
-                                //            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
-                                //            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                //        }
-                                //        break;
-                                //    case 1:
-                                //        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
-                                //            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                //        break;
-                                //    case 2:
-                                //        ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." :
-                                //            ValidacionDatoClinico + "\n" + "Para el motivo: " + ordenDatoClinico.Dato.Proyecto +
-                                //            ", el campo: " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                                //        break;
-                                //    default:
-                                //        break;
-                                //}
                             }
 
                             if (existeDatoObligatorio)
@@ -3164,44 +3163,7 @@ namespace NetLab.Controllers
 
                             //Juan Muga - fin - 01/10/2018
 
-                            //if (Session["HepatitisBObligatorio"] != null &&
-                            //    !string.IsNullOrEmpty(Session["HepatitisBObligatorio"].ToString()))
-                            //{
-                            //    if (datoClinico.IdDato == 809)
-                            //    {
-                            //        if (string.IsNullOrWhiteSpace(formValue))
-                            //        {
-                            //            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                            //        }
-                            //        else
-                            //        {
-                            //            int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
-                            //            if (NoIndica_NoPrecisa >= 1)
-                            //            {
-                            //                ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                            //            }
-                            //        }
-                            //    }
-                            //}
-                            //if (Session["HepatitisCObligatorio"] != null &&
-                            //    !string.IsNullOrEmpty(Session["HepatitisCObligatorio"].ToString()))
-                            //{
-                            //    if (datoClinico.IdDato == 834)
-                            //    {
-                            //        if (string.IsNullOrWhiteSpace(formValue))
-                            //        {
-                            //            ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                            //        }
-                            //        else
-                            //        {
-                            //            int NoIndica_NoPrecisa = new DatoBl().GetDatosByIdOpcionDato(formValue);
-                            //            if (NoIndica_NoPrecisa >= 1)
-                            //            {
-                            //                ValidacionDatoClinico = string.IsNullOrEmpty(ValidacionDatoClinico) ? "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio." : ValidacionDatoClinico + "\n" + "El campo (DC): " + ordenDatoClinico.Dato.Prefijo + " es obligatorio.";
-                            //            }
-                            //        }
-                            //    }
-                            //}
+                            
                             ordenDatoClinicoFormulario.noPrecisa = ordenDatoClinico.noPrecisa;
                             ordenDatoClinicoFormulario.ValorString = ordenDatoClinico.ValorString;
                         }
@@ -4620,6 +4582,19 @@ namespace NetLab.Controllers
             ViewBag.MaterialPorDefecto = materialList.Any() ? materialList.First().idMaterial : 0;
             Session["materialList"] = materialList;
             return Json(materialList, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult GetDatosActualizadosCdc(Guid idPaciente, int tipoRegistro)
+        {
+            Guid ordenId = Guid.Empty;
+            var paciente = new Paciente();
+
+            using (var coreBl = new CoreBl())
+            {
+               // ordenId = coreBl.CrearOrdenInicial(idPaciente, Logueado.idUsuario, tipoRegistro, EstablecimientoSeleccionado.IdEstablecimiento, idPlantilla);
+            }
+
+            return RedirectToAction("Procesar", new { ordenId, idPaciente });
         }
     }
 }

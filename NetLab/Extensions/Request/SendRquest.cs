@@ -633,11 +633,14 @@ namespace NetLab.Extensions.Request
                         new AuthenticationHeaderValue("Bearer", token);
 
                     string url = string.Format(
-                        "{0}?cod_tipo_doc_pac={1}&nro_doc_pac={2}",
+                        "{0}?semana_diag={1}&anio_diag={2}&cod_e_salud={3}&cod_diag={4}&cod_tipo_doc_pac={5}&nro_doc_pac={6}",
                         urlRegistro,
+                        Uri.EscapeDataString(data.semana_diag ?? ""),
+                        Uri.EscapeDataString(data.anio_diag ?? ""),
+                        Uri.EscapeDataString(data.cod_e_salud ?? ""),
+                        Uri.EscapeDataString(data.cod_diag ?? ""),
                         Uri.EscapeDataString(data.cod_tipo_doc_pac ?? ""),
-                        Uri.EscapeDataString(data.nro_doc_pac ?? "")
-                    );
+                        Uri.EscapeDataString(data.nro_doc_pac ?? ""));
 
                     return cliente.GetAsync(url).Result;
                 }
