@@ -529,7 +529,7 @@ namespace Model
         public int statusCode { get; set; }
         public bool success { get; set; }
         public string message { get; set; }
-        public DatoNotiwebNetlab data { get; set; }
+        public List<DatoNotiwebNetlab> data { get; set; }
         public object errors { get; set; }
     }
 

@@ -107,7 +107,8 @@ namespace NetLab.Controllers
                 examen = esArbovirosis ? "ARBOVIROSIS" : "Sin configurar (" + diagnostico + ")",
                 idEstablecimiento = establecimiento == null ? null : establecimiento.IdEstablecimiento.ToString(),
                 establecimiento = establecimiento == null ? f.cod_estab_salud_est : establecimiento.Nombre,
-                CodigoEstablecimiento = f.cod_estab_salud_est,
+                CodigoEstablecimiento = string.IsNullOrWhiteSpace(f.cod_estab_salud_est)
+                    ? establecimiento?.CodigoUnico : f.cod_estab_salud_est,
                 hist_clinica_pac = f.hist_clinica_pac,
                 gestante_diag = f.gestante_diag,
                 gestante = f.gestante_diag,
@@ -120,8 +121,9 @@ namespace NetLab.Controllers
 
         private Establecimiento BuscarEstablecimiento(string codigo)
         {
+            // Si la ficha no trae establecimiento, se usa el seleccionado por el usuario
             if (string.IsNullOrWhiteSpace(codigo))
-                return null;
+                return EstablecimientoSeleccionado;
             if (EstablecimientoSeleccionado != null && EstablecimientoSeleccionado.CodigoUnico == codigo)
                 return EstablecimientoSeleccionado;
             return new EstablecimientoBl().GetEstablecimientosAllByTextoBusqueda(codigo)

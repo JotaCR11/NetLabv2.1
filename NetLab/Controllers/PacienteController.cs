@@ -1495,13 +1495,14 @@ namespace NetLab.Controllers
                 result = new SendRquest().GetDatosFichaCDC(x, recepcionCdc, Logueado.idUsuario);
                 if (result.statusCode == 200)
                 {
-                    if (result.data != null)
+                    var dato = result.data?.FirstOrDefault();
+                    if (dato != null)
                     {
-                        result.data.cod_estab_salud_est = recepcionCdc.CodigoUnico;
-                        result.data.fecha_ini_sint = FormatoFechaCDC(result.data.fecha_ini_sint);
-                        result.data.fecha_not = FormatoFechaCDC(result.data.fecha_not);
+                        dato.cod_estab_salud_est = recepcionCdc.CodigoUnico;
+                        dato.fecha_ini_sint = FormatoFechaCDC(dato.fecha_ini_sint);
+                        dato.fecha_not = FormatoFechaCDC(dato.fecha_not);
 
-                      //var r =  new ResultadosBl().RegistroDatoNotiwebNetlab(result.data);
+                      //var r =  new ResultadosBl().RegistroDatoNotiwebNetlab(dato);
                     }
                     else
                     {
@@ -1554,13 +1555,14 @@ namespace NetLab.Controllers
 
                 if (result.statusCode == 200)
                 {
-                    if (result.data != null)
+                    var dato = result.data?.FirstOrDefault();
+                    if (dato != null)
                     {
-                        result.data.cod_estab_salud_est = recepcionCdc.CodigoUnico;
-                        result.data.fecha_ini_sint = FormatoFechaCDC(result.data.fecha_ini_sint);
-                        result.data.fecha_not = FormatoFechaCDC(result.data.fecha_not);
+                        dato.cod_estab_salud_est = recepcionCdc.CodigoUnico;
+                        dato.fecha_ini_sint = FormatoFechaCDC(dato.fecha_ini_sint);
+                        dato.fecha_not = FormatoFechaCDC(dato.fecha_not);
 
-                        resultado.RegistroDatoNotiwebNetlab(result.data);
+                        resultado.RegistroDatoNotiwebNetlab(dato);
                     }
                     else
                     {

@@ -435,7 +435,7 @@ namespace NetLab.Extensions.Request
                 var time = stopwatch.ElapsedMilliseconds;
 
                 string jsonResponse = response.Content.ReadAsStringAsync().Result;
-                var result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
+                var result = LeerRespuestaCdc(jsonResponse);
                 
                 if (result.statusCode == 200)
                 {
@@ -545,7 +545,7 @@ namespace NetLab.Extensions.Request
                 var time = stopwatch.ElapsedMilliseconds;
 
                 string jsonResponse = response.Content.ReadAsStringAsync().Result;               
-                var result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
+                var result = LeerRespuestaCdc(jsonResponse);
 
                 if (result.statusCode == 200)
                 {
@@ -557,7 +557,7 @@ namespace NetLab.Extensions.Request
                         CodigoOrden = data.codigoOrden,
                         Time = time
                     });
-                    respuesta = result.data.codigo_cdc;
+                    respuesta = result.data?.FirstOrDefault()?.codigo_cdc;
                 }
                 else
                 {
@@ -651,6 +651,37 @@ namespace NetLab.Extensions.Request
             }
         }
 
+        private static ResponseDatoNotiwebNetlab LeerRespuestaCdc(string json)
+        {
+            return JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(json, new FichasCdcConverter());
+        }
+
+        // "data" llega como lista al consultar fichas; otros servicios pueden devolver un solo objeto
+        private class FichasCdcConverter : JsonConverter
+        {
+            public override bool CanWrite { get { return false; } }
+
+            public override bool CanConvert(Type objectType)
+            {
+                return objectType == typeof(List<DatoNotiwebNetlab>);
+            }
+
+            public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+            {
+                var token = Newtonsoft.Json.Linq.JToken.Load(reader);
+                if (token.Type == Newtonsoft.Json.Linq.JTokenType.Array)
+                    return token.Children().Select(x => x.ToObject<DatoNotiwebNetlab>()).ToList();
+                if (token.Type == Newtonsoft.Json.Linq.JTokenType.Object)
+                    return new List<DatoNotiwebNetlab> { token.ToObject<DatoNotiwebNetlab>() };
+                return new List<DatoNotiwebNetlab>();
+            }
+
+            public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+            {
+                throw new NotSupportedException();
+            }
+        }
+
         // Fichas del CDC filtradas solo por tipo y número de documento
         public List<DatoNotiwebNetlab> GetListaFichasCDC(string tipoDocumento, string nroDocumento, int idUsuario, out string mensaje)
         {
@@ -690,17 +721,19 @@ namespace NetLab.Extensions.Request
                     cliente.BaseAddress = new Uri(ConfigurationManager.AppSettings["CdcUriBase"]);
                     cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
                     string url = string.Format("{0}?cod_tipo_doc_pac={1}&nro_doc_pac={2}",
-                        ConfigurationManager.AppSettings["URLGetListaNotiweb"],
+                        ConfigurationManager.AppSettings["URLGetListaNotiweb"]
+                            ?? ConfigurationManager.AppSettings["URLGetRegistroNotiweb"],
                         Uri.EscapeDataString(tipoDocumento), Uri.EscapeDataString(nroDocumento));
                     var stopwatch = System.Diagnostics.Stopwatch.StartNew();
                     var response = cliente.GetAsync(url).Result;
                     stopwatch.Stop();
                     string jsonResponse = response.Content.ReadAsStringAsync().Result;
-                    var json = Newtonsoft.Json.Linq.JObject.Parse(jsonResponse);
-                    var data = json["data"];
-                    if (response.IsSuccessStatusCode && data != null && data.Type == Newtonsoft.Json.Linq.JTokenType.Array)
+                    // Si no llega un objeto JSON (ruta errada, sin autorización, página de error) se informa el estado HTTP
+                    var result = jsonResponse.TrimStart().StartsWith("{") ? LeerRespuestaCdc(jsonResponse) : null;
+
+                    if (response.IsSuccessStatusCode && result != null && result.success)
                     {
-                        lista = data.ToObject<List<DatoNotiwebNetlab>>();
+                        lista = result.data ?? lista;
                         resultadosBl.ActualizarTramaAuditoria(new TramaLog
                         {
                             IdEstadoTrama = 1,//Data Enviada
@@ -710,12 +743,14 @@ namespace NetLab.Extensions.Request
                     }
                     else
                     {
-                        mensaje = (string)json["message"];
+                        mensaje = result != null && !string.IsNullOrEmpty(result.message)
+                            ? result.message
+                            : "El CDC respondió HTTP " + (int)response.StatusCode + " sin los datos esperados.";
                         resultadosBl.RegistrarTramaError(new TramaErrorExecption
                         {
                             IdError = (int)response.StatusCode,
                             IdTrama = idTrama,
-                            MensajeExcepcion = "Error:" + json["errors"],
+                            MensajeExcepcion = "Error:" + (result == null ? mensaje : result.errors),
                             StackTrace = jsonResponse,
                             TipoExecption = "Error Ficha INSCDC"
                         });
@@ -773,7 +808,7 @@ namespace NetLab.Extensions.Request
                 var time = stopwatch.ElapsedMilliseconds;
 
                 string jsonResponse = response.Content.ReadAsStringAsync().Result;
-                result = JsonConvert.DeserializeObject<ResponseDatoNotiwebNetlab>(jsonResponse);
+                result = LeerRespuestaCdc(jsonResponse);
 
                 if (result.statusCode == 200)
                 {
