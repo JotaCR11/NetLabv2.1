@@ -8,6 +8,14 @@
 @*<link rel="stylesheet" href="~/Content/chosen.css">*@
 
 @Html.AntiForgeryToken()
+@if (ViewBag.datosCdc != null)
+{
+    var cdc = (Model.RecepcionCdc)ViewBag.datosCdc;
+    <div id="datosCdcPopup" style="display:none"
+         data-idenfermedad="@cdc.IdEnfermedad" data-enfermedad="@cdc.NombreEnfermedad"
+         data-idexamen="@cdc.IdExamen" data-examen="@cdc.NombreExamen"
+         data-idtipomuestra="@cdc.IdTipomuestra" data-idmaterial="@cdc.idMaterial"></div>
+}
 <div>
     <div>
         @if (ViewBag.tipoRegistro == Enums.TipoRegistroOrden.ORDEN_RECEPCION)

@@ -264,6 +264,8 @@ function agregarEventosPopupEnfermedadExamen(x) {
         }
     });
     $("#idEstablecimientoMuestra").val("1").trigger("liszt:updated");
+
+    PrecargarDatosCdc();
     //Agregar Examen a la Orden 
     $("#btnAgregarExamen").on("click", function () {
         console.log("btnAgregarExamen click");
@@ -701,4 +703,46 @@ function PintarExamenAgregado(msg, idEnfermedad, textEnfermedad, tipoRegistro) {
 
 
         }
+}
+
+// Selecciona en la ventana Agregar Examen los datos recibidos del CDC (el usuario puede cambiarlos)
+function PrecargarDatosCdc() {
+    var $cdc = $("#datosCdcPopup");
+    if ($cdc.length == 0) return;
+
+    var seleccionar = function (selector, valor, texto) {
+        var $select = $(selector);
+        if ($select.find("option[value='" + valor + "']").length == 0 && texto) {
+            $select.append($("<option>", { value: valor, text: texto }));
+        }
+        $select.val(valor).trigger("liszt:updated").trigger("chosen:updated");
+    };
+
+    seleccionar("#idEnfermedad", $cdc.attr("data-idenfermedad"), $cdc.attr("data-enfermedad"));
+    $("#idEnfermedad").trigger("change");
+
+    var idExamen = $cdc.attr("data-idexamen");
+    seleccionar("#idExamen", idExamen, $cdc.attr("data-examen"));
+
+    $.ajax({
+        url: URL_BASE + "Orden/GetTiposMuestraByIdExamen?idExamen=" + idExamen,
+        cache: false,
+        method: "GET"
+    }).done(function (msg) {
+        $("#dvPopupTipoMuestra").html(msg);
+        $("#idTipoMuestra").chosen({ placeholder_text_single: "Seleccione el Tipo de Muestra", no_results_text: "No existen coincidencias con el texto" });
+        seleccionar("#idTipoMuestra", $cdc.attr("data-idtipomuestra"));
+        // carga la lista de materiales del tipo de muestra
+        $("#idTipoMuestra").trigger("change");
+    });
+
+    // el material del CDC se asigna cuando termina de cargar la lista de materiales
+    var alCargarMaterial = function (e, xhr, settings) {
+        if (settings.url.indexOf("Orden/GetMaterialByTiposMuestra") < 0) return;
+        $(document).off("ajaxComplete", alCargarMaterial);
+        setTimeout(function () {
+            if ($cdc.attr("data-idmaterial") != "0") $("#idMaterial").val($cdc.attr("data-idmaterial"));
+        }, 0);
+    };
+    $(document).on("ajaxComplete", alCargarMaterial);
 }

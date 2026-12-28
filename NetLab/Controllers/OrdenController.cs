@@ -2034,6 +2034,17 @@ namespace NetLab.Controllers
             */
             CargarDatosParaPopupEnfermedadExamen();
 
+            // Precarga CDC: solo para el mismo paciente y mientras no se haya agregado un examen
+            var cdc = Session["recepcionCdc"] as RecepcionCdc;
+            var agregados = Session["ordenExamenListAgregados"] as List<OrdenExamen>;
+            Guid idPacienteOrden;
+            if (cdc != null && cdc.page == "cdc" && (agregados == null || !agregados.Any())
+                && Guid.TryParse(Convert.ToString(Session["idPaciente"]), out idPacienteOrden)
+                && idPacienteOrden == cdc.IdPaciente)
+            {
+                ViewBag.datosCdc = cdc;
+            }
+
             return PartialView("_FormPopupEnfermedadExamen");
         }
 
