@@ -10,6 +10,7 @@ namespace Model
     {
         public PacienteCdcActualizado MyProperty { get; set; }
     }
+    [System.Serializable] // se guarda en sesión (StateServer/SQLServer lo exige)
     public class PacienteCdcActualizado
     {
         public string IdPaciente { get; set; }
