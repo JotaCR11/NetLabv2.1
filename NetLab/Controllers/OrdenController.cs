@@ -1287,7 +1287,7 @@ namespace NetLab.Controllers
            
             var enfermedad = enfermedadListAgregados?.FirstOrDefault(x => x.idEnfermedad == idEnfermedad);
 
-            if (enfermedad?.categoriaDatoList != null)
+            if (recepcionCdc != null && enfermedad?.categoriaDatoList != null)
             {
                 var categoria = enfermedad.categoriaDatoList.FirstOrDefault(x => x.IdCategoriaDato == 105);
 
@@ -1828,6 +1828,11 @@ namespace NetLab.Controllers
             if (!string.IsNullOrEmpty(Page))
             {
                 orden.recepcionCdc = (RecepcionCdc)Session["recepcionCdc"];
+                if (orden.recepcionCdc == null || orden.recepcionCdc.IdExamen == Guid.Empty)
+                {
+                    TempData["MensajeCdc"] = "No se cargaron los datos CDC. Vuelva a procesar el paciente.";
+                    return RedirectToAction("Index", "PacientesCdc");
+                }
                 StaticCache.DevuelveDatosOrdenExamen(Logueado.idUsuario);
                 int idEnfermedad = orden.recepcionCdc.IdEnfermedad;
                 string idExamen = orden.recepcionCdc.IdExamen.ToString();
@@ -2886,7 +2891,8 @@ namespace NetLab.Controllers
                         ordenMuestra.fechaColeccion = new DateTime(Convert.ToInt32(fecha2[2]), Convert.ToInt32(fecha2[1]),
                             Convert.ToInt32(fecha2[0]));
 
-                        var horatmp = "16:30";//Request.Params["horaMuestra" + idMuestra];
+                        var horatmp = Request.Params["horaMuestra" + idMuestra];
+                        if (string.IsNullOrEmpty(horatmp)) horatmp = "16:30";
                         var hora = horatmp.Split(':');
                         ordenMuestra.horaColeccion = new DateTime(Convert.ToInt32(fecha2[2]), Convert.ToInt32(fecha2[1]),
                             Convert.ToInt32(fecha2[0]), Convert.ToInt32(hora[0]), Convert.ToInt32(hora[1]), 0);

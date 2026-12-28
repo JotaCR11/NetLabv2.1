@@ -115,7 +115,8 @@ else
         });
 
         // Confirmación por paciente. Si cancela, no se envía nada.
-        $('#tblCdc').on('click', '.btnProcesar', function () {
+        $('#tblCdc').on('click', '.btnProcesar', function (e) {
+            e.preventDefault(); // evita que el formulario se envíe y cancele la carga
 
             var nombre = $(this).attr('data-nombre') || 'este paciente';
 
@@ -135,18 +136,27 @@ else
                 '&NroDocumento=' + $(this).attr('data-NumeroDocumento') +
                 '&Nombre=' + $(this).attr('data-nombre') + '&Page=cdc';
 
-            alert(parameters);
-            debugger;
-
             $.ajax({
-                url: '/Paciente/DatoNotiwebNetlab',
+                url: URL_BASE + 'Paciente/DatoNotiwebNetlab',
                 type: 'POST',
                 contentType: 'application/json; charset=utf-8',
                 data: JSON.stringify(recepcionCdc),
                 success: function (response) {
-                    debugger;
-                    var data = response;
-                    //var parameters = '?idPaciente=' + recepcionCdc.IdPaciente +
+                    if (!response || response.error) {
+                        alert(response ? response.error : 'No se obtuvieron datos.');
+                        $('.btnProcesar').prop('disabled', false);
+                        return;
+                    }
+                    window.location = URL_BASE + "Orden/New" + parameters;
+                },
+                error: function (xhr, status, error) {
+                    console.log(error);
+                    alert('Ocurrió un error al cargar los datos del paciente.');
+                    $('.btnProcesar').prop('disabled', false);
+                }
+            });
+
+            //var parameters = '?idPaciente=' + recepcionCdc.IdPaciente +
                     //    '&NroDocumento=' + recepcionCdc.NroDocumento +
                     //    '&Nombre=' + nombrePaciente +
                     //    '&Page=' + recepcionCdc.page;

@@ -1528,10 +1528,14 @@ namespace NetLab.Controllers
         public JsonResult DatoNotiwebNetlab(RecepcionCdc recepcionCdc)
         {
             Session["recepcionCdc"] = recepcionCdc;
+            if (recepcionCdc.origen == 1)
+            {
+                return CargarDesdeBandejaCdc(recepcionCdc);
+            }
             ResultadosBl resultado = new ResultadosBl();
             var datoNotiwebNetlab = new DatoNotiwebNetlab();
             datoNotiwebNetlab = resultado.GetDatoNotiwebNetlabs(recepcionCdc);
-            if (!string.IsNullOrEmpty(datoNotiwebNetlab.cod_tipo_doc_pac))
+            if (string.IsNullOrEmpty(datoNotiwebNetlab.cod_tipo_doc_pac))
             {
                 //consulta api, carga tabla y registra orden
                 DatoNotiwebInput data = new DatoNotiwebInput()
@@ -1567,44 +1571,67 @@ namespace NetLab.Controllers
                     }
                 }
             }
-            else
-            {
-                var pacBl = new PacienteBl();
-                var dato = pacBl.ObtenerActualizados(1);
-                var detalle = pacBl.ObtenerDetalleActualizados();
-                var xdetalle = detalle.FirstOrDefault();
-                foreach (var item in dato.Where(d => d.IdPaciente == recepcionCdc.IdPaciente.ToString()))
-                {
-                    recepcionCdc.IdPaciente = Guid.Parse(item.IdPaciente);
-                    recepcionCdc.TipoDocumento = item.TipoDocumento;
-                    recepcionCdc.NroDocumento = item.NumeroDocumento;
-                    recepcionCdc.IdEnfermedad = int.Parse(item.idEnfermedad.ToString());
-                    recepcionCdc.NombreEnfermedad = item.examen;
-                    recepcionCdc.IdExamen = Guid.Parse(xdetalle.idExamen);
-                    recepcionCdc.NombreExamen = xdetalle.nombreExamen;
-                    recepcionCdc.IdTipomuestra = xdetalle.idTIpoMuestra;
-                    recepcionCdc.TipoMuestra = xdetalle.nombreTipoMuestra;
-                    recepcionCdc.CodigoUnico = item.CodigoEstablecimiento;
-                    recepcionCdc.IdEstablecimiento = int.Parse(item.idEstablecimiento.ToString());
-                    recepcionCdc.Establecimiento = item.establecimiento;
-                    recepcionCdc.idMaterial = xdetalle.idMaterial;
-                    recepcionCdc.idPresentacion = xdetalle.idPresentacion;
-                    recepcionCdc.glosa = "";
-                    recepcionCdc.idReactivo = xdetalle.idReactivo;
-                    recepcionCdc.volumen = decimal.Parse(xdetalle.volumen);
-
-                    recepcionCdc.FechaInicioSintomas = item.fecha_ini_sint;
-                    recepcionCdc.FechaNotificacion = item.fecha_not;
-                    recepcionCdc.FechaFallecimiento = item.fecha_ini_def;
-                    recepcionCdc.FechaHospitalizacion = item.fecha_hosp;
-                    recepcionCdc.HistClinica = item.hist_clinica_pac;
-                    recepcionCdc.gestante = item.gestante_diag;
-
-                    Session["recepcionCdc"] = recepcionCdc;
-                }
-
-            }
             return Json(recepcionCdc, JsonRequestBehavior.AllowGet); ;
+        }
+
+        private JsonResult CargarDesdeBandejaCdc(RecepcionCdc recepcionCdc)
+        {
+            Session["recepcionCdc"] = null;
+            if (EstablecimientoSeleccionado == null)
+                return ErrorCdc("No hay un establecimiento seleccionado.");
+
+            var pacBl = new PacienteBl();
+            var item = pacBl.ObtenerActualizados(EstablecimientoSeleccionado.IdEstablecimiento)
+                .FirstOrDefault(d => string.Equals(d.IdPaciente, recepcionCdc.IdPaciente.ToString(), StringComparison.OrdinalIgnoreCase));
+            if (item == null)
+                return ErrorCdc("El paciente ya no figura en la bandeja.");
+
+            var detalle = pacBl.ObtenerDetalleActualizados().FirstOrDefault();
+            Guid idExamen;
+            if (detalle == null || !Guid.TryParse(detalle.idExamen, out idExamen))
+                return ErrorCdc("No hay un examen configurado para procesar.");
+
+            int idEnfermedad, idEstablecimiento;
+            if (!int.TryParse(item.idEnfermedad, out idEnfermedad) || !int.TryParse(item.idEstablecimiento, out idEstablecimiento))
+                return ErrorCdc("Falta la enfermedad o el establecimiento del paciente.");
+
+            DateTime fechaNotificacion;
+            if (!DateTime.TryParse(item.fecha_not, out fechaNotificacion))
+                return ErrorCdc("El paciente no tiene una fecha de notificación válida.");
+
+            decimal volumen;
+            decimal.TryParse(detalle.volumen, NumberStyles.Number, CultureInfo.InvariantCulture, out volumen);
+
+            recepcionCdc.TipoDocumento = item.TipoDocumento;
+            recepcionCdc.NroDocumento = item.NumeroDocumento;
+            recepcionCdc.IdEnfermedad = idEnfermedad;
+            recepcionCdc.NombreEnfermedad = item.examen;
+            recepcionCdc.IdExamen = idExamen;
+            recepcionCdc.NombreExamen = detalle.nombreExamen;
+            recepcionCdc.IdTipomuestra = detalle.idTIpoMuestra;
+            recepcionCdc.TipoMuestra = detalle.nombreTipoMuestra;
+            recepcionCdc.CodigoUnico = item.CodigoEstablecimiento;
+            recepcionCdc.IdEstablecimiento = idEstablecimiento;
+            recepcionCdc.Establecimiento = item.establecimiento;
+            recepcionCdc.idMaterial = detalle.idMaterial;
+            recepcionCdc.idPresentacion = detalle.idPresentacion;
+            recepcionCdc.idReactivo = detalle.idReactivo;
+            recepcionCdc.glosa = "";
+            recepcionCdc.volumen = volumen;
+            recepcionCdc.FechaInicioSintomas = item.fecha_ini_sint;
+            recepcionCdc.FechaNotificacion = item.fecha_not;
+            recepcionCdc.FechaFallecimiento = item.fecha_ini_def;
+            recepcionCdc.FechaHospitalizacion = item.fecha_hosp;
+            recepcionCdc.HistClinica = item.hist_clinica_pac;
+            recepcionCdc.gestante = item.gestante_diag;
+
+            Session["recepcionCdc"] = recepcionCdc;
+            return Json(recepcionCdc, JsonRequestBehavior.AllowGet);
+        }
+
+        private JsonResult ErrorCdc(string mensaje)
+        {
+            return Json(new { error = mensaje }, JsonRequestBehavior.AllowGet);
         }
 
         public static int ObtenerSemanaEpidemiologica(DateTime fecha)
