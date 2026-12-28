@@ -2939,10 +2939,15 @@ namespace NetLab.Controllers
                         OrdenMaterial ordenMaterial = ordenMaterialListAgregados[i];
                         ordenMaterial.cantidad = 1;
 
-                        var valor = Request.Params["laboratorio" + idRow];
-
+                        // Si el formulario no envía el laboratorio, se conserva el asignado al agregar el examen
+                        int idLab;
+                        if (!int.TryParse(Request.Params["laboratorio" + idRow], out idLab) || idLab == 0)
+                        {
+                            idLab = ordenMaterial.Laboratorio != null ? ordenMaterial.Laboratorio.IdLaboratorio : 0;
+                        }
+                        
                         ordenMaterial.Laboratorio = new Laboratorio();
-                        ordenMaterial.Laboratorio.IdLaboratorio = Convert.ToInt32(Request.Params["laboratorio" + idRow]);
+                        ordenMaterial.Laboratorio.IdLaboratorio = idLab;
                         //if (tipoRegistro == TipoRegistroOrden.ORDEN_RECEPCION)
                         //{
                         //    ordenMaterial.Laboratorio.IdLaboratorio = 983;
@@ -2957,11 +2962,14 @@ namespace NetLab.Controllers
                     {*/
                         //LaboratorioBl laboratorioBl = new LaboratorioBl();
                         //ordenMaterial.Laboratorio.Nombre = laboratorioBl.GetLaboratorioById(ordenMaterial.Laboratorio.IdLaboratorio).Nombre;
-                        if (!string.IsNullOrEmpty(ordenMaterial.Laboratorio.IdLaboratorio.ToString()))
+                        var labSeleccionado = StaticCache.ObtenerLaboratoriosFiltrado()
+                            .FirstOrDefault(x => x.IdEstablecimiento == ordenMaterial.Laboratorio.IdLaboratorio);
+                        if (labSeleccionado == null)
                         {
-                            ordenMaterial.Laboratorio.Nombre = StaticCache.ObtenerLaboratoriosFiltrado().FirstOrDefault(x => x.IdEstablecimiento == ordenMaterial.Laboratorio.IdLaboratorio).NombreEstablecimiento;
+                            throw new Exception("No se encontró el laboratorio de destino (id " + ordenMaterial.Laboratorio.IdLaboratorio + "). Selecciónelo nuevamente.");
                         }
-                        
+                        ordenMaterial.Laboratorio.Nombre = labSeleccionado.NombreEstablecimiento;
+
                         //}
 
                         //ordenMaterial.Laboratorio.Nombre = Request.Params["laboratorioNombre" + idRow];
