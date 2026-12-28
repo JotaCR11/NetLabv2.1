@@ -7,9 +7,12 @@
 *@
 @model List<Model.PacienteCdcActualizado>
 
-@{ ViewBag.Title = "Pacientes con datos actualizados del CDC"; }
+@{
+    bool esConsultaCdc = ViewBag.esConsultaCdc == true;
+    ViewBag.Title = esConsultaCdc ? "Fichas del CDC del paciente" : "Pacientes con datos actualizados del CDC";
+}
 
-<h2>Pacientes con datos actualizados del CDC</h2>
+<h2>@ViewBag.Title</h2>
 
 @if (TempData["MensajeCdc"] != null)
 {
@@ -17,7 +20,7 @@
 
 @if (Model == null || Model.Count == 0)
 {
-<p>No hay pacientes con datos actualizados para el establecimiento seleccionado.</p> }
+<p>@(esConsultaCdc ? "No hay fichas para mostrar." : "No hay pacientes con datos actualizados para el establecimiento seleccionado.")</p> }
 else
 {
 <div style="margin: 12px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
@@ -53,6 +56,7 @@ else
                     @* name="id": al presionar, solo se envía el id de ESTA fila *@
                     <button type="submit" name="id" value="@p.IdPaciente"
                             class="btn btn-primary btn-xs btnProcesar"
+                            data-indice="@Model.IndexOf(p)"
                             data-nombre="@p.NombreCompleto"
                             data-NumeroDocumento="@p.NumeroDocumento"
                             data-enfermedad="@p.examen"
@@ -128,7 +132,8 @@ else
 
             var recepcionCdc = {
                 page: page,
-                origen: 1,
+                origen: @(esConsultaCdc ? 2 : 1),
+                indice: $(this).attr('data-indice'),
                 IdPaciente: $(this).attr('data-IdPaciente')
             } 
 

@@ -571,6 +571,7 @@ namespace Model
         public decimal volumen { get; set; }
         public ApiResponseTokenCDC ApiResponseToken { get; set; }
         public int origen { get; set; }
+        public int indice { get; set; } // fila elegida de la consulta por documento
         public string FechaFallecimiento { get; set; }
         public string HistClinica { get; set; }
         public string gestante { get; set; }

@@ -1528,7 +1528,7 @@ namespace NetLab.Controllers
         public JsonResult DatoNotiwebNetlab(RecepcionCdc recepcionCdc)
         {
             Session["recepcionCdc"] = recepcionCdc;
-            if (recepcionCdc.origen == 1)
+            if (recepcionCdc.origen == 1 || recepcionCdc.origen == 2)
             {
                 return CargarDesdeBandejaCdc(recepcionCdc);
             }
@@ -1580,9 +1580,26 @@ namespace NetLab.Controllers
             if (EstablecimientoSeleccionado == null)
                 return ErrorCdc("No hay un establecimiento seleccionado.");
 
+            // origen 1: pendientes del establecimiento; origen 2: consulta por documento
             var pacBl = new PacienteBl();
-            var item = pacBl.ObtenerActualizados(EstablecimientoSeleccionado.IdEstablecimiento)
-                .FirstOrDefault(d => string.Equals(d.IdPaciente, recepcionCdc.IdPaciente.ToString(), StringComparison.OrdinalIgnoreCase));
+            var lista = new List<PacienteCdcActualizado>();
+            DatoNotiwebNetlab ficha = null;
+            PacienteCdcActualizado item = null;
+            if (recepcionCdc.origen == 2)
+            {
+                var fichas = Session["fichasCdc"] as List<DatoNotiwebNetlab>;
+                var filas = Session["filasCdc"] as List<PacienteCdcActualizado>;
+                if (fichas == null || filas == null || recepcionCdc.indice < 0 || recepcionCdc.indice >= filas.Count
+                    || !Equals(Session["fichasCdcPaciente"], recepcionCdc.IdPaciente))
+                    return ErrorCdc("La consulta venció. Vuelva a consultar.");
+                ficha = fichas[recepcionCdc.indice];
+                item = filas[recepcionCdc.indice];
+            }
+            else
+            {
+                item = pacBl.ObtenerActualizados(EstablecimientoSeleccionado.IdEstablecimiento)
+                    .FirstOrDefault(d => string.Equals(d.IdPaciente, recepcionCdc.IdPaciente.ToString(), StringComparison.OrdinalIgnoreCase));
+            }
             if (item == null)
                 return ErrorCdc("El paciente ya no figura en la bandeja.");
 
@@ -1624,6 +1641,14 @@ namespace NetLab.Controllers
             recepcionCdc.FechaHospitalizacion = item.fecha_hosp;
             recepcionCdc.HistClinica = item.hist_clinica_pac;
             recepcionCdc.gestante = item.gestante_diag;
+
+            if (ficha != null)
+            {
+                // Igual que la recepción CDC por paciente: la ficha elegida se guarda
+                ficha.fecha_ini_sint = item.fecha_ini_sint;
+                ficha.fecha_not = item.fecha_not;
+                new ResultadosBl().RegistroDatoNotiwebNetlab(ficha);
+            }
 
             Session["recepcionCdc"] = recepcionCdc;
             return Json(recepcionCdc, JsonRequestBehavior.AllowGet);

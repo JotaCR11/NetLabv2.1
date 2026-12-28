@@ -211,7 +211,7 @@
                 }
 
                 <td>
-                    <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
+                    <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" onclick="ConsultarFichasCdc('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
                         CDC
                     </button>
                 </td>
@@ -236,7 +236,7 @@
             </td>
             }*@
             <td>
-                <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" data-toggle="modal" data-target="#modalcdc" onclick="RecepcionCDC('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
+                <button type="button" class="btn btn-default btn-block fa fa-file-archive-o" onclick="ConsultarFichasCdc('@item.TipoDocumento','@item.NroDocumento','@item.nombreCompleto','@item.IdPaciente')">
                     CDC
                 </button>
             </td>
@@ -368,6 +368,12 @@ else
 
 
         });
+
+        // Abre la bandeja CDC con las fichas de este documento
+        function ConsultarFichasCdc(TipoDocumento, NroDocumento, Nombres, IdPaciente) {
+            window.location = URL_BASE + 'PacientesCdc/Consultar?' +
+                $.param({ idPaciente: IdPaciente, tipoDocumento: TipoDocumento, nroDocumento: NroDocumento });
+        }
 
         function RecepcionCDC(TipoDocumento, NroDocumento, Nombres, IdPaciente) {
             debugger;

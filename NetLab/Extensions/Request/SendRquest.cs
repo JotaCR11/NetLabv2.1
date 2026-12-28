@@ -651,6 +651,103 @@ namespace NetLab.Extensions.Request
             }
         }
 
+        // Fichas del CDC filtradas solo por tipo y número de documento
+        public List<DatoNotiwebNetlab> GetListaFichasCDC(string tipoDocumento, string nroDocumento, int idUsuario, out string mensaje)
+        {
+            mensaje = null;
+            var lista = new List<DatoNotiwebNetlab>();
+            var resultadosBl = new ResultadosBl();
+            int idTrama = 0;
+            try
+            {
+                // Misma auditoría de trama que GetDatosFichaCDC
+                idTrama = resultadosBl.RegistrarTramaAuditoria(new TramaLog
+                {
+                    IdEnfermedadTrama = 1005683,//Arbovirosis: al consultar aún no se conoce el diagnóstico
+                    IdEstadoTrama = 0,//Primer Registro - Registro Temporal
+                    IdOrigenTrama = 3,//Interoperabilidad Dengue
+                    CodigoOrden = "0",
+                    Num_solicitud = "0",
+                    Trama = JsonConvert.SerializeObject(new { cod_tipo_doc_pac = tipoDocumento, nro_doc_pac = nroDocumento })
+                });
+                string token = TokenCDC();
+                if (string.IsNullOrEmpty(token))
+                {
+                    mensaje = "No se pudo obtener el token del CDC.";
+                    resultadosBl.RegistrarTramaError(new TramaErrorExecption
+                    {
+                        IdError = 500,
+                        IdTrama = idTrama,
+                        MensajeExcepcion = "Error al generar token. IdUsuario: " + idUsuario,
+                        StackTrace = "Error no controlado",
+                        TipoExecption = "Error Token"
+                    });
+                    return lista;
+                }
+                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                using (var cliente = new HttpClient())
+                {
+                    cliente.BaseAddress = new Uri(ConfigurationManager.AppSettings["CdcUriBase"]);
+                    cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                    string url = string.Format("{0}?cod_tipo_doc_pac={1}&nro_doc_pac={2}",
+                        ConfigurationManager.AppSettings["URLGetListaNotiweb"],
+                        Uri.EscapeDataString(tipoDocumento), Uri.EscapeDataString(nroDocumento));
+                    var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+                    var response = cliente.GetAsync(url).Result;
+                    stopwatch.Stop();
+                    string jsonResponse = response.Content.ReadAsStringAsync().Result;
+                    var json = Newtonsoft.Json.Linq.JObject.Parse(jsonResponse);
+                    var data = json["data"];
+                    if (response.IsSuccessStatusCode && data != null && data.Type == Newtonsoft.Json.Linq.JTokenType.Array)
+                    {
+                        lista = data.ToObject<List<DatoNotiwebNetlab>>();
+                        resultadosBl.ActualizarTramaAuditoria(new TramaLog
+                        {
+                            IdEstadoTrama = 1,//Data Enviada
+                            IdTrama = idTrama,
+                            Time = stopwatch.ElapsedMilliseconds
+                        });
+                    }
+                    else
+                    {
+                        mensaje = (string)json["message"];
+                        resultadosBl.RegistrarTramaError(new TramaErrorExecption
+                        {
+                            IdError = (int)response.StatusCode,
+                            IdTrama = idTrama,
+                            MensajeExcepcion = "Error:" + json["errors"],
+                            StackTrace = jsonResponse,
+                            TipoExecption = "Error Ficha INSCDC"
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                new Utilitario.bsPage().LogError(ex, "LogNetLab", " - idUsuario: " + idUsuario, "GetListaFichasCDC");
+                mensaje = "No se pudo consultar el CDC.";
+                if (idTrama > 0)
+                {
+                    try
+                    {
+                        resultadosBl.RegistrarTramaError(new TramaErrorExecption
+                        {
+                            IdError = 500,
+                            IdTrama = idTrama,
+                            MensajeExcepcion = ex.Message,
+                            StackTrace = ex.StackTrace,
+                            TipoExecption = "Error Ficha INSCDC"
+                        });
+                    }
+                    catch (Exception exTrama)
+                    {
+                        new Utilitario.bsPage().LogError(exTrama, "LogNetLab", " - idUsuario: " + idUsuario, "GetListaFichasCDC");
+                    }
+                }
+            }
+            return lista;
+        }
+
         public ResponseDatoNotiwebNetlab GetDatosFichaCDC(DatoNotiwebInput data, RecepcionCdc recepcionCdc, int IdUsuario)
         {
             ResponseDatoNotiwebNetlab result = null;
