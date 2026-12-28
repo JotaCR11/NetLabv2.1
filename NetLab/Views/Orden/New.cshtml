@@ -912,20 +912,10 @@
             debugger;
             var cdc = $("#RecepcionCDC").val();
             if (cdc == 'cdc') {
-                $.ajax({
-                    url: "/Orden/EjecutaAddExamen",
-                    type: "GET",
-                    cache: false,
-                    success: function (response) {
-                        // El examen ya quedó agregado en sesión: solo se muestra, sin volver a agregarlo
-                        PintarExamenAgregado(response,
-                            @(Model.recepcionCdc != null ? Model.recepcionCdc.IdEnfermedad : 0),
-                            @Html.Raw(Json.Encode(Model.recepcionCdc != null ? Model.recepcionCdc.NombreEnfermedad : "")),
-                            $("#tipoRegistro").val());
-                    },
-                    error: function () {
-                        jAlert("No se pudo cargar el examen. Agréguelo manualmente.", "Alerta");
-                    }
+                // Solo abre la ventana: el examen se agrega cuando el usuario elige los datos.
+                // Se espera a "load" para que el botón ya tenga su evento asignado.
+                $(window).on('load', function () {
+                    document.getElementById("btnShowPopupEnfermedadExamen").click();
                 });
             }
 
