@@ -744,7 +744,7 @@ namespace NetLab.Controllers
                 x.Enfermedad.idEnfermedad == idEnfermedad &&
                 x.IdTipoMuestra == idTipoMuestra);
 
-            if (ordenExamen == null || recepcionCDC.page == "cdc")
+            if (ordenExamen == null)
             {
                 ordenExamen = new OrdenExamen
                 {
@@ -769,7 +769,7 @@ namespace NetLab.Controllers
                 ordenExamen.nroMuestra = nroMuestra;
                 ordenExamen.idPaciente = idPaciente;
                 /***********************************************************************************************/
-                if (ordenMuestra == null || recepcionCDC.page == "cdc")
+                if (ordenMuestra == null)
                 {
                     ordenMuestra = new OrdenMuestra
                     {

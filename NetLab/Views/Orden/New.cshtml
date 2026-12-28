@@ -917,7 +917,14 @@
                     type: "GET",
                     cache: false,
                     success: function (response) {
-                        document.getElementById("btnShowPopupEnfermedadExamen").click();
+                        // El examen ya quedó agregado en sesión: solo se muestra, sin volver a agregarlo
+                        PintarExamenAgregado(response,
+                            @(Model.recepcionCdc != null ? Model.recepcionCdc.IdEnfermedad : 0),
+                            @Html.Raw(Json.Encode(Model.recepcionCdc != null ? Model.recepcionCdc.NombreEnfermedad : "")),
+                            $("#tipoRegistro").val());
+                    },
+                    error: function () {
+                        jAlert("No se pudo cargar el examen. Agréguelo manualmente.", "Alerta");
                     }
                 });
             }

@@ -552,6 +552,18 @@ function AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObli
         cache: false,
         method: "GET"
     }).done(function (msg) {
+        PintarExamenAgregado(msg, idEnfermedad, textEnfermedad, tipoRegistro);
+    }).fail(function (ef) {
+        jAlert("Se produjo un error de Conexión.", "Error");
+        console.log(ef);
+    }).success(function () {
+        dpUI.loading.stop();
+    });
+    ////////
+}
+
+// Dibuja en la pantalla el examen, la muestra y el material devueltos por Orden/AddExamen
+function PintarExamenAgregado(msg, idEnfermedad, textEnfermedad, tipoRegistro) {
         debugger;
         if (msg.indexOf("<div>NoAgregado</div>") >= 0) {
             jAlert("Los datos seleccionados ya fueron agregados, por favor verificar...", "¡Información!");
@@ -689,11 +701,4 @@ function AgregarExamen(datos, idEnfermedad, textEnfermedad, tipoRegistro, DcObli
 
 
         }
-    }).fail(function (ef) {
-        jAlert("Se produjo un error de Conexión.", "Error");
-        console.log(ef);
-    }).success(function () {
-        dpUI.loading.stop();
-    });
-    ////////
 }
