@@ -539,6 +539,12 @@ namespace NetLab.Controllers
 
             paciente.IdPaciente = pacienteBl.InsertPaciente(paciente);
 
+            // La lista de pacientes consultará al CDC por este paciente recién registrado
+            TempData["PacienteNuevoCdc"] = new[]
+            {
+                paciente.IdPaciente.ToString(), paciente.TipoDocumento.ToString(), paciente.NroDocumento
+            };
+
             Session["RegistroOrdenRecepcion"] = RegistroOrdenRecepcion;
 
             return RedirectToAction("Index", new { nroDocumento = paciente.NroDocumento, tipoDocumento = paciente.TipoDocumento });

@@ -61,33 +61,62 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Consultar(Guid idPaciente, string tipoDocumento, string nroDocumento)
         {
-            Session["fichasCdc"] = null;
-            var lista = new List<PacienteCdcActualizado>();
-            string mensaje = null;
+            string mensaje;
+            var lista = CargarFichas(idPaciente, tipoDocumento, nroDocumento, out mensaje);
+            return MostrarFichas(lista, mensaje);
+        }
 
-            if (string.IsNullOrWhiteSpace(tipoDocumento) || string.IsNullOrWhiteSpace(nroDocumento))
-            {
-                mensaje = "El paciente no tiene tipo o número de documento.";
-            }
-            else
-            {
-                var fichas = new SendRquest().GetListaFichasCDC(tipoDocumento.Trim().PadLeft(2, '0'),
-                    nroDocumento.Trim(), Logueado.idUsuario, out mensaje);
+        // Paciente recién registrado: indica si el CDC tiene fichas, sin salir de la pantalla
+        [HttpPost]
+        public JsonResult VerificarFichas(Guid idPaciente, string tipoDocumento, string nroDocumento)
+        {
+            string mensaje;
+            var lista = CargarFichas(idPaciente, tipoDocumento, nroDocumento, out mensaje);
+            return Json(new { cantidad = lista.Count });
+        }
 
-                // Las fichas quedan en el servidor: el navegador solo envía la fila elegida
-                Session["fichasCdc"] = fichas;
-                Session["fichasCdcPaciente"] = idPaciente;
-                lista = fichas.Select(f => Convertir(f, idPaciente)).ToList();
-                Session["filasCdc"] = lista;
+        // Muestra las fichas ya consultadas, sin volver a llamar al API
+        [HttpGet]
+        public ActionResult Fichas()
+        {
+            var lista = Session["filasCdc"] as List<PacienteCdcActualizado>;
+            return MostrarFichas(lista ?? new List<PacienteCdcActualizado>(),
+                lista == null ? "La consulta venció. Vuelva a consultar." : null);
+        }
 
-                if (!lista.Any() && mensaje == null)
-                    mensaje = "El CDC no devolvió fichas para este documento.";
-            }
-
+        private ActionResult MostrarFichas(List<PacienteCdcActualizado> lista, string mensaje)
+        {
             if (mensaje != null)
                 TempData["MensajeCdc"] = mensaje;
             ViewBag.esConsultaCdc = true;
             return View("Index", lista);
+        }
+
+        private List<PacienteCdcActualizado> CargarFichas(Guid idPaciente, string tipoDocumento,
+            string nroDocumento, out string mensaje)
+        {
+            Session["fichasCdc"] = null;
+            Session["filasCdc"] = null;
+            var lista = new List<PacienteCdcActualizado>();
+
+            if (string.IsNullOrWhiteSpace(tipoDocumento) || string.IsNullOrWhiteSpace(nroDocumento))
+            {
+                mensaje = "El paciente no tiene tipo o número de documento.";
+                return lista;
+            }
+
+            var fichas = new SendRquest().GetListaFichasCDC(tipoDocumento.Trim().PadLeft(2, '0'),
+                nroDocumento.Trim(), Logueado.idUsuario, out mensaje);
+
+            // Las fichas quedan en el servidor: el navegador solo envía la fila elegida
+            Session["fichasCdc"] = fichas;
+            Session["fichasCdcPaciente"] = idPaciente;
+            lista = fichas.Select(f => Convertir(f, idPaciente)).ToList();
+            Session["filasCdc"] = lista;
+
+            if (!lista.Any() && mensaje == null)
+                mensaje = "El CDC no devolvió fichas para este documento.";
+            return lista;
         }
 
         private PacienteCdcActualizado Convertir(DatoNotiwebNetlab f, Guid idPaciente)

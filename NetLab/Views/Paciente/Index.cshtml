@@ -352,6 +352,27 @@ else
     </div>
 </div>
 
+@{ var pacienteNuevo = TempData["PacienteNuevoCdc"] as string[]; }
+@if (pacienteNuevo != null)
+{
+    <div class="modal fade" id="modalAvisoCdc" tabindex="-1" role="dialog"
+         data-idpaciente="@pacienteNuevo[0]" data-tipodocumento="@pacienteNuevo[1]" data-nrodocumento="@pacienteNuevo[2]">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Información del CDC</h4>
+                </div>
+                <div class="modal-body">Este paciente presenta información en el CDC.</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Ahora no</button>
+                    <a class="btn btn-primary" href="@Url.Action("Fichas", "PacientesCdc")">Ver fichas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
 @section Scripts {
     @Scripts.Render("~/Scripts/App/Paciente.js")
     @Scripts.Render("~/Scripts/App/NetLab.js")
@@ -367,6 +388,20 @@ else
             $('.dataTables_length').addClass('bs-select');
 
 
+        });
+
+        // Paciente recién registrado: el aviso solo aparece si el CDC devuelve fichas
+        $(function () {
+            var $aviso = $('#modalAvisoCdc');
+            if ($aviso.length == 0) return;
+
+            $.post(URL_BASE + 'PacientesCdc/VerificarFichas', {
+                idPaciente: $aviso.attr('data-idpaciente'),
+                tipoDocumento: $aviso.attr('data-tipodocumento'),
+                nroDocumento: $aviso.attr('data-nrodocumento')
+            }).done(function (r) {
+                if (r.cantidad > 0) $aviso.modal('show');
+            });
         });
 
         // Abre la bandeja CDC con las fichas de este documento
