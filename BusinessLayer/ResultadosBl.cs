@@ -536,5 +536,12 @@ namespace BusinessLayer
             return datoClinicoNotiwebNetlab;
 
         }
+        public void RegistroDatoNotiwebNetlab2(DatoNotiwebNetlab dato)
+        {
+            using (var dal = new ResultadosDal())
+            {
+                dal.RegistroDatoNotiwebNetlab2(dato);
+            }
+        }
     }
 }

@@ -1649,7 +1649,9 @@ namespace NetLab.Controllers
                 // Igual que la recepción CDC por paciente: la ficha elegida se guarda
                 ficha.fecha_ini_sint = item.fecha_ini_sint;
                 ficha.fecha_not = item.fecha_not;
-                new ResultadosBl().RegistroDatoNotiwebNetlab(ficha);
+                ficha.cod_estab_salud_est = item.CodigoEstablecimiento;
+
+                new ResultadosBl().RegistroDatoNotiwebNetlab2(ficha);
             }
 
             Session["recepcionCdc"] = recepcionCdc;

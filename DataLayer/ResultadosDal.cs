@@ -869,6 +869,55 @@ namespace DataLayer
 
             ExecuteNonQuery(objCommand);
         }
+        public void RegistroDatoNotiwebNetlab2(DatoNotiwebNetlab dato)
+        {
+            var objCommand = GetSqlCommand("pNLI_RegistroDatoNotiwebNetlab2");
+
+            InputParameterAdd.Varchar(objCommand, "cod_estab_salud_est", dato.cod_estab_salud_est ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_tipo_doc_pac", dato.cod_tipo_doc_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "nro_doc_pac", dato.nro_doc_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "apepat_pac", dato.apepat_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "apemat_pac", dato.apemat_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "nombres_pac", dato.nombres_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "sexo_pac", dato.sexo_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_nacionalidad_pac", dato.cod_nacionalidad_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_etnia_pac", dato.cod_etnia_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_etniaproc_pac", dato.cod_etniaproc_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "otroetniaproc_pac", dato.otroetniaproc_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "hist_clinica_pac", dato.hist_clinica_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "fecha_hos_pac", dato.fecha_hos_pac);
+            InputParameterAdd.Varchar(objCommand, "tipo_edad_pac", dato.tipo_edad_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "edad_pac", dato.edad_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_pais_dir_pac", dato.cod_pais_dir_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "ubigeo_dir_pac", dato.ubigeo_dir_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_procede_pac", dato.cod_procede_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "tipo_via_pac", dato.tipo_via_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "num_puerta_pac", dato.num_puerta_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "agrup_rural_pac", dato.agrup_rural_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "nombre_agrup_pac", dato.nombre_agrup_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "num_manzana_pac", dato.num_manzana_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "num_block_pac", dato.num_block_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "num_interior_pac", dato.num_interior_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "num_kilometro_pac", dato.num_kilometro_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "num_lote_pac", dato.num_lote_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "referencia_pac", dato.referencia_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_ubigeo_pac", dato.cod_ubigeo_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_local_pac", dato.cod_local_pac ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_diag", dato.cod_diag ?? "0");
+            InputParameterAdd.Varchar(objCommand, "cod_tipo_diag", dato.cod_tipo_diag ?? "0");
+            InputParameterAdd.Varchar(objCommand, "protegido_diag", dato.protegido_diag ?? "0");
+            InputParameterAdd.Varchar(objCommand, "tipo_muestra_diag", dato.tipo_muestra_diag ?? "0");
+            InputParameterAdd.Varchar(objCommand, "gestante_diag", dato.gestante_diag ?? "0");
+            InputParameterAdd.Varchar(objCommand, "fecha_ini_sint", dato.fecha_ini_sint);
+            InputParameterAdd.Varchar(objCommand, "fecha_ini_def", dato.fecha_ini_def);
+            InputParameterAdd.Varchar(objCommand, "cod_dengue_def", dato.cod_dengue_def ?? "0");
+
+            InputParameterAdd.Varchar(objCommand, "fecha_not", dato.fecha_not);
+            InputParameterAdd.Varchar(objCommand, "codigo_cdc", dato.codigo_cdc);
+
+
+            ExecuteNonQuery(objCommand);
+        }
     }
 
 }
