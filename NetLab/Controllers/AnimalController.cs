@@ -52,29 +52,30 @@ namespace NetLab.Controllers
         [HttpGet]
         public ActionResult Index(int? page, string search)
         {
-            var pageNumber = page ?? 1;
+            search = search?.Trim();
 
-            if (search == null) return View();
+            // MVC convierte "?search=" en null: se consulta el QueryString para mostrar el aviso.
+            if (Request.QueryString["search"] != null)
+                ViewBag.search = search ?? string.Empty;
 
-            ViewBag.search = search;
+            if (string.IsNullOrEmpty(search)) return View();
 
-            if (search.IsEmpty())
-                return View();
+            var terminos = search.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
-            var animales = _animalBl.GetAnimales();
+            var filtrados = _animalBl.GetAnimales()
+                .Where(a =>
+                {
+                    var p = a.Propietario;
+                    var texto = $"{a.Nombre} {p?.ApellidoPaterno} {p?.ApellidoMaterno} {p?.Nombres} {p?.NroDocumento} {a.Refugio}";
 
-            var filtered = animales.Where(
-                a => a.Nombre.Contains(search, StringComparison.OrdinalIgnoreCase) || 
-                a.Propietario.ApellidoMaterno.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                a.Propietario.ApellidoPaterno.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                a.Propietario.Nombres.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                a.Refugio.Contains(search, StringComparison.OrdinalIgnoreCase) ||
-                a.Codificacion.ToString().Equals(search)
-            );
+                    return a.Codificacion.ToString() == search ||
+                           terminos.All(t => texto.Contains(t, StringComparison.OrdinalIgnoreCase));
+                })
+                .OrderByDescending(a => a.Codificacion);
 
-            var pageOfAnimales = filtered.ToPagedList(pageNumber, GetSetting<int>(PageSize));
+            var pageNumber = Math.Max(page ?? 1, 1);
 
-            return View(pageOfAnimales);
+            return View(filtrados.ToPagedList(pageNumber, GetSetting<int>(PageSize)));
         }
 
         /// <summary>
@@ -204,6 +205,7 @@ namespace NetLab.Controllers
         /// <param name="model">Los datos del animal que se van a agregar</param>
         /// <returns></returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult NuevoAnimal(AnimalViewModels model)
         {
             try
@@ -238,6 +240,7 @@ namespace NetLab.Controllers
         /// <param name="model">Los datos del animal que se van a editar</param>
         /// <returns></returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult EditarAnimal(AnimalViewModels model)
         {
             try

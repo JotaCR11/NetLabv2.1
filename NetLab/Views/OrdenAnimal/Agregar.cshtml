@@ -31,7 +31,7 @@
             <div class="form-group">
                 @Html.Label("Propietario:", new { @class = "control-label col-xs-2 input-sm" })
                 <div class="col-xs-5">
-                    <div class="form-control input-sm">@Html.Raw(Model.Animal.FullName)</div>
+                    <div class="form-control input-sm">@Model.Animal.FullName</div>
                 </div>
                 @Html.Label("Nombre:", new { @class = "control-label col-xs-2 input-sm" })
                 <div class="col-xs-3">

@@ -53,14 +53,15 @@ namespace Model
         {
             get
             {
-                if (string.IsNullOrEmpty(Propietario.ApellidoPaterno) ||
-                    string.IsNullOrEmpty(Propietario.ApellidoMaterno) ||
-                    string.IsNullOrEmpty(Propietario.Nombres))
-                {
-                    return string.Empty;
-                }
+                if (Propietario == null) return string.Empty;
 
-                return $"{Propietario.ApellidoPaterno} {Propietario.ApellidoMaterno}, {Propietario.Nombres}";
+                var apellidos = $"{Propietario.ApellidoPaterno} {Propietario.ApellidoMaterno}".Trim();
+                var nombres = (Propietario.Nombres ?? string.Empty).Trim();
+
+                if (apellidos.Length == 0) return nombres;
+                if (nombres.Length == 0) return apellidos;
+
+                return $"{apellidos}, {nombres}";
             }
         }
     }
