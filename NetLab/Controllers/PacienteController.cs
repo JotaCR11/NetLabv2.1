@@ -1579,7 +1579,7 @@ namespace NetLab.Controllers
                     }
                 }
             }
-            return Json(recepcionCdc, JsonRequestBehavior.AllowGet); ;
+            return Json(recepcionCdc, JsonRequestBehavior.AllowGet);
         }
 
         private JsonResult CargarDesdeBandejaCdc(RecepcionCdc recepcionCdc)
