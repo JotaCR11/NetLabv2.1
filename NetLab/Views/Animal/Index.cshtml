@@ -12,85 +12,84 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h2>Buscar Animal</h2>
+<style>
+    /* Solo esta vista: usar todo el ancho en lugar del contenedor centrado */
+    .container.body-content { width: 100%; padding-left: 30px; padding-right: 30px; }
 
-<div class="container">
-    <div class="row">
-        <div class="span12">
-            <br/>
-            @using (Html.BeginForm("Index", "Animal", FormMethod.Get))
-            {
-                <label>Buscar por código, nombre, responsable o refugio:</label>
-                @Html.TextBox("search", (string) ViewBag.search)
-                <input type="submit" value="Buscar" class="btn btn-default btn-link"/><label>|</label>
-                @Html.ActionLink("Nuevo", "Agregar", null, new { @class= "btn btn-default btn-link", style = "padding-left:7px"})
-            }
-            <br/>
-            <br/>
-            @if (Model != null && Model.TotalItemCount > 0)
-            {
-                <table class="table">
+    #dvAnimal, #dvAnimal label, #dvAnimal span:not(.glyphicon):not(.fa),
+    #dvAnimal .form-control, #dvAnimal .btn, #dvAnimal .table { font-size: 15px; }
+    #dvAnimal .form-control { height: 36px; padding: 6px 10px; }
+    #dvAnimal .table { background-color: #fff; }
+    #dvAnimal .table th { background-color: #f5f5f5; }
+    #dvAnimal .table td { vertical-align: middle; }
+    #dvAnimal .acciones { width: 1%; white-space: nowrap; }
+</style>
+
+<div id="dvAnimal">
+    <h3 class="text-primary">Búsqueda y Registro de Animales</h3>
+
+    @using (Html.BeginForm("Index", "Animal", FormMethod.Get))
+    {
+        <div class="row">
+            <div class="col-xs-12 col-md-6 col-lg-5 form-group">
+                <label for="search">Código, nombre, responsable, DNI o refugio:</label>
+                @Html.TextBox("search", (string)ViewBag.search, new { @class = "form-control", autocomplete = "off", autofocus = "autofocus" })
+            </div>
+            <div class="col-xs-12 col-md-6 col-lg-5 form-group">
+                <label class="hidden-xs hidden-sm" style="display: block;">&nbsp;</label>
+                <button type="submit" class="btn btn-primary">
+                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar
+                </button>
+                <a href="@Url.Action("Agregar", "Animal")" class="btn btn-primary">
+                    <span class="fa fa-plus" aria-hidden="true"></span> Nuevo
+                </a>
+            </div>
+        </div>
+    }
+
+    @if (Model != null && Model.TotalItemCount > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
                     <tr>
-                        <th>
-                            Código
-                        </th>
-                        <th>
-                            Nombre
-                        </th>
-                        <th>
-                            Sexo
-                        </th>
-                        <th>
-                            Especie
-                        </th>
-                        <th>
-                            Propietario
-                        </th>
-                        <th>
-                        </th>
-                        <th>
-                        </th>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Sexo</th>
+                        <th>Especie</th>
+                        <th>Propietario</th>
+                        <th class="acciones">Nueva Orden</th>
+                        <th class="acciones">Editar</th>
                     </tr>
-
+                </thead>
+                <tbody>
                     @foreach (var item in Model)
                     {
                         <tr>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Codificacion)
+                            <td>@Html.DisplayFor(modelItem => item.Codificacion)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Nombre)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Sexo)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Raza.Especie.Nombre)</td>
+                            <td>@Html.DisplayFor(modelItem => item.FullName)</td>
+                            <td class="acciones">
+                                <a href="@Url.Action("Index", "OrdenAnimal", new { item.IdAnimal })" class="btn btn-default btn-block" title="Nueva orden" aria-label="Nueva orden">
+                                    <span class="fa fa-file-text-o" aria-hidden="true"></span>
+                                </a>
                             </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Nombre)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Sexo)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.Raza.Especie.Nombre)
-                            </td>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.FullName)
-                            </td>
-                            <td>
-                                @Html.ActionLink("Editar", "Editar", "Animal", new { item.IdAnimal }, null)
-                            </td>
-                            <td>
-                                @Html.ActionLink("Nueva Orden", "Index", "OrdenAnimal", new { item.IdAnimal }, null)
+                            <td class="acciones">
+                                <a href="@Url.Action("Editar", "Animal", new { item.IdAnimal })" class="btn btn-default btn-block" title="Editar" aria-label="Editar">
+                                    <span class="glyphicon glyphicon-pencil" aria-hidden="true"></span>
+                                </a>
                             </td>
                         </tr>
                     }
-                </table>
-            }
-            else
-            {
-                if (ViewBag.search != null)
-                {
-                    @(ViewBag.search == string.Empty ? Html.EmptyTable("Por favor digite el código / nombre") : Html.EmptyTable())
-                }
-            }
-            @if (Model != null)
-            {
-                @Html.PagedListPager(Model, page => Url.Action("Index", new {page, ViewBag.search}))
-            }
+                </tbody>
+            </table>
         </div>
-    </div>
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page, ViewBag.search }))
+    }
+    else if (ViewBag.search != null)
+    {
+        @(ViewBag.search == string.Empty ? Html.EmptyTable("Por favor digite el código / nombre") : Html.EmptyTable())
+    }
 </div>
