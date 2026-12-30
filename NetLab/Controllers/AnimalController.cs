@@ -218,11 +218,11 @@ namespace NetLab.Controllers
 
                 var animal = _animalConverter.ConvertFrom(animalConverterRequest);
 
-                _animalBl.InsertAnimal(animal);
+                // No se graba todavía: queda en memoria hasta concluir el registro de la orden.
+                var idPendiente = Guid.NewGuid();
+                Session[OrdenAnimalController.ClaveAnimalPendiente + idPendiente] = animal;
 
-                TempData["UserMessage"] = "El animal se registró correctamente.";
-
-                return RedirectToAction("Index","OrdenAnimal", new { animal.IdAnimal });
+                return RedirectToAction("Index", "OrdenAnimal", new { idPendiente });
             }
             catch
             {

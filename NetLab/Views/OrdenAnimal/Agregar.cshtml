@@ -15,6 +15,11 @@
 {
     @Html.AntiForgeryToken()
 
+    if (ViewBag.IdPendiente != null)
+    {
+        <input type="hidden" name="idPendiente" value="@ViewBag.IdPendiente" />
+    }
+
     @Html.HiddenFor(model => model.Animal.FullName)
     @Html.HiddenFor(model => model.Animal.Nombre)
     @Html.HiddenFor(model => model.Animal.Codificacion)
@@ -25,7 +30,7 @@
             <div class="form-group">
                 @Html.Label("Codigo:", new { @class = "control-label col-xs-2 input-sm" })
                 <div class="col-xs-2">
-                    <span class="form-control input-sm">@Html.Raw(Model.Animal.Codificacion)</span>
+                    <span class="form-control input-sm">@(Model.Animal.Codificacion == 0 ? "Se genera al guardar" : Model.Animal.Codificacion.ToString())</span>
                 </div>
             </div>
             <div class="form-group">
@@ -35,7 +40,7 @@
                 </div>
                 @Html.Label("Nombre:", new { @class = "control-label col-xs-2 input-sm" })
                 <div class="col-xs-3">
-                    <span class="form-control input-sm">@Html.Raw(Model.Animal.Nombre)</span>
+                    <span class="form-control input-sm">@Model.Animal.Nombre</span>
                 </div>
             </div>
         </fieldset>

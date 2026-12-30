@@ -13,6 +13,8 @@ namespace NetLab.Controllers
 {
     public class OrdenAnimalController : ParentController
     {
+        internal const string ClaveAnimalPendiente = "animalPendiente_";
+
         private readonly IAnimalBl _animalBl;
 
         public OrdenAnimalController(IAnimalBl animalBl)
@@ -33,11 +35,21 @@ namespace NetLab.Controllers
         /// <param name="idAnimal"></param>
         /// <returns></returns>
         [HttpGet]
-        public ActionResult Index(Guid idAnimal)
+        public ActionResult Index(Guid? idAnimal, Guid? idPendiente)
         {
-            var proyectoViewModels = GetProyectoViewModels();
-            var animal = GetAnimalModel(idAnimal);
+            var animal = idPendiente.HasValue
+                ? Session[ClaveAnimalPendiente + idPendiente] as Animal
+                : idAnimal.HasValue ? GetAnimalModel(idAnimal.Value) : null;
 
+            if (animal == null)
+            {
+                TempData["UserMessage"] = "No se encontraron los datos del animal. Regístrelo nuevamente.";
+                return RedirectToAction("Agregar", "Animal");
+            }
+
+            ViewBag.IdPendiente = idPendiente;
+
+            var proyectoViewModels = GetProyectoViewModels();
             var ordenExamenListAgregados = new List<OrdenExamen>();
             if (Session["ordenExamenListAgregados"] != null)
             {
@@ -59,7 +71,7 @@ namespace NetLab.Controllers
 
             var ordenAnimal = new OrdenAnimalViewModels
             {
-                Orden = new Orden { idAnimal = idAnimal },
+                Orden = new Orden { idAnimal = animal.IdAnimal },
                 Animal = animal,
                 Proyecto = proyectoViewModels,
                 Establecimiento = new EstablecimientoViewModels { Data = new List<Establecimiento>() },
@@ -111,13 +123,30 @@ namespace NetLab.Controllers
         /// <param name="model"></param>
         /// <returns></returns>
         [HttpPost]
-        public ActionResult NuevaOrden(OrdenAnimalViewModels model)
+        [ValidateAntiForgeryToken]
+        public ActionResult NuevaOrden(OrdenAnimalViewModels model, Guid? idPendiente)
         {
             try
             {
                 //var animal = _animalCollectionConverter.AnimalConverter(collection, this);
 
                 //_animalBl.InsertAnimal(animal);
+
+                // Animal nuevo: recién aquí, al concluir el registro, se graba.
+                if (idPendiente.HasValue)
+                {
+                    var clave = ClaveAnimalPendiente + idPendiente;
+                    var animalPendiente = Session[clave] as Animal;
+
+                    if (animalPendiente == null)
+                    {
+                        TempData["UserMessage"] = "Los datos del animal ya no están en memoria. Regístrelo nuevamente.";
+                        return RedirectToAction("Agregar", "Animal");
+                    }
+
+                    _animalBl.InsertAnimal(animalPendiente);
+                    Session.Remove(clave);
+                }
 
                 TempData["UserMessage"] = "La orden se registró correctamente.";
 
