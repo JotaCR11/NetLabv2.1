@@ -1,0 +1,69 @@
+﻿<div id="dvDatosComplementarios">
+<fieldset class="default">
+    <legend class="default">Muerte del animal</legend>
+    <div class="form-group">
+        <label class="control-label col-xs-3 input-sm" for="dc_hallado">Encontrado muerto:</label>
+        <div class="col-xs-2"><select id="dc_hallado" class="form-control input-sm dc-sino" data-fecha="#dc_halladoFecha" data-label="Encontrado muerto"><option>No</option><option>Sí</option></select></div>
+        <label class="control-label col-xs-3 input-sm" for="dc_halladoFecha">Fecha de hallazgo:</label>
+        <div class="col-xs-3"><input type="date" id="dc_halladoFecha" class="form-control input-sm dc-fecha" data-label="Fecha de hallazgo" disabled /></div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-3 input-sm" for="dc_observacion">Muerto en observación:</label>
+        <div class="col-xs-2"><select id="dc_observacion" class="form-control input-sm dc-sino" data-fecha="#dc_observacionFecha" data-label="Muerto en observación"><option>No</option><option>Sí</option></select></div>
+        <label class="control-label col-xs-3 input-sm" for="dc_observacionFecha">Fecha de muerte:</label>
+        <div class="col-xs-3"><input type="date" id="dc_observacionFecha" class="form-control input-sm dc-fecha" data-label="Fecha de muerte" disabled /></div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-3 input-sm" for="dc_sacrificado">Sacrificado:</label>
+        <div class="col-xs-2"><select id="dc_sacrificado" class="form-control input-sm dc-sino" data-fecha="#dc_sacrificadoFecha" data-label="Sacrificado"><option>No</option><option>Sí</option></select></div>
+        <label class="control-label col-xs-3 input-sm" for="dc_sacrificadoFecha">Fecha de sacrificio:</label>
+        <div class="col-xs-3"><input type="date" id="dc_sacrificadoFecha" class="form-control input-sm dc-fecha" data-label="Fecha de sacrificio" disabled /></div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-3 input-sm" for="dc_otro">Otro:</label>
+        <div class="col-xs-2"><select id="dc_otro" class="form-control input-sm dc-sino" data-fecha="#dc_otroFecha" data-label="Otro"><option>No</option><option>Sí</option></select></div>
+        <label class="control-label col-xs-3 input-sm" for="dc_otroFecha">Fecha de otro evento:</label>
+        <div class="col-xs-3"><input type="date" id="dc_otroFecha" class="form-control input-sm dc-fecha" data-label="Fecha de otro evento" disabled /></div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-3 input-sm" for="dc_especificacion">Especificación:</label>
+        <div class="col-xs-8"><input type="text" id="dc_especificacion" class="form-control input-sm" data-label="Especificación" maxlength="500" disabled /></div>
+    </div>
+</fieldset>
+<br />
+<fieldset class="default">
+    <legend class="default">Antecedentes</legend>
+    <div class="form-group">
+        <label class="control-label col-xs-3 input-sm" for="dc_vacuna">Vacunación antirrábica:</label>
+        <div class="col-xs-3"><select id="dc_vacuna" class="form-control input-sm" data-label="Vacunación antirrábica"><option value="">-Seleccione-</option><option>Sí</option><option>No</option><option>Se ignora</option></select></div>
+    </div>
+</fieldset>
+<br />
+<fieldset class="default">
+    <legend class="default">Muestra remitida</legend>
+    <div class="form-group">
+        <span class="control-label col-xs-3 input-sm">Tipo de muestra remitida:</span>
+        <div class="col-xs-9">
+            <label class="checkbox-inline"><input type="checkbox" class="dc-tipo" value="Cerebro" /> Cerebro</label>
+            <label class="checkbox-inline"><input type="checkbox" class="dc-tipo" value="Cerebelo" /> Cerebelo</label>
+            <label class="checkbox-inline"><input type="checkbox" class="dc-tipo" value="Médula" /> Médula</label>
+            <label class="checkbox-inline"><input type="checkbox" class="dc-tipo" value="Tallo encefálico" /> Tallo encefálico</label>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-3 input-sm" for="dc_obtencion">Fecha de obtención:</label>
+        <div class="col-xs-3"><input type="date" id="dc_obtencion" class="form-control input-sm dc-fecha" data-label="Fecha de obtención" /></div>
+        <label class="control-label col-xs-2 input-sm" for="dc_recepcion">Fecha de recepción:</label>
+        <div class="col-xs-3"><input type="date" id="dc_recepcion" class="form-control input-sm dc-fecha" data-label="Fecha de recepción" /></div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-3 input-sm" for="dc_observaciones">Observaciones:</label>
+        <div class="col-xs-8"><textarea id="dc_observaciones" class="form-control input-sm" rows="3" maxlength="1000" data-label="Observaciones"></textarea></div>
+    </div>
+</fieldset>
+<div class="text-center">
+    <button type="button" id="btnGuardarComplementarios" class="btn btn-primary"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar datos complementarios</button>
+</div>
+<br />
+<div id="dc_mensaje" role="alert"></div>
+</div>

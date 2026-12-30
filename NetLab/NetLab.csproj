@@ -5994,6 +5994,7 @@
     <Content Include="Views\Animal\_Raza.cshtml" />
     <Content Include="Views\BancoSangre\_Result.cshtml" />
     <Content Include="Views\OrdenAnimal\Agregar.cshtml" />
+    <Content Include="Views\OrdenAnimal\_DatosComplementarios.cshtml" />
     <Content Include="Views\Paciente\Index.cshtml" />
     <Content Include="Views\Paciente\New.cshtml" />
     <Content Include="Views\BancoSangre\Ver.cshtml" />

@@ -236,3 +236,79 @@ function agregarEventosTablaMaterial() {
           );
     });
 }
+// Datos complementarios del animal: el guardado es SIMULADO (no se envía al servidor).
+$(function () {
+    var $panel = $("#dvDatosComplementarios");
+    if (!$panel.length) return;
+
+    var ahora = new Date();
+    var hoy = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    $panel.find(".dc-fecha").attr("max", hoy);
+
+    // Enter no debe enviar el formulario de la orden.
+    $panel.on("keydown", "input", function (e) { if (e.which === 13) e.preventDefault(); });
+
+    $panel.on("change input", "input, select, textarea", function () { $("#dc_mensaje").empty(); });
+
+    $panel.on("change", ".dc-sino", function () {
+        var si = $(this).val() === "Sí";
+        var $campos = $($(this).data("fecha"));
+        if (this.id === "dc_otro") $campos = $campos.add("#dc_especificacion");
+        $campos.prop("disabled", !si);
+        if (!si) $campos.val("");
+    });
+
+    function formato(valor) { return valor.split("-").reverse().join("/"); }
+
+    $("#btnGuardarComplementarios").on("click", function () {
+        var errores = [];
+
+        $panel.find(".dc-sino").each(function () {
+            var $fecha = $($(this).data("fecha"));
+            if ($(this).val() === "Sí" && !$fecha.val()) errores.push("Ingrese: " + $fecha.data("label"));
+        });
+        if ($("#dc_otro").val() === "Sí" && !$.trim($("#dc_especificacion").val())) errores.push("Ingrese la especificación");
+        if (!$("#dc_vacuna").val()) errores.push("Seleccione la vacunación antirrábica");
+
+        var tipos = $panel.find(".dc-tipo:checked").map(function () { return this.value; }).get();
+        if (!tipos.length) errores.push("Seleccione al menos un tipo de muestra");
+
+        var obtencion = $("#dc_obtencion").val(), recepcion = $("#dc_recepcion").val();
+        if (!obtencion) errores.push("Ingrese: Fecha de obtención");
+        if (!recepcion) errores.push("Ingrese: Fecha de recepción");
+        if (obtencion && recepcion && recepcion < obtencion) errores.push("La recepción no puede ser anterior a la obtención");
+
+        $panel.find(".dc-fecha").each(function () {
+            if (this.value > hoy) errores.push($(this).data("label") + " no puede ser futura");
+        });
+
+        var $mensaje = $("#dc_mensaje").empty();
+
+        if (errores.length) {
+            var $error = $("<div class='alert alert-danger'>").appendTo($mensaje);
+            $.each(errores, function (i, texto) { $("<div>").text(texto).appendTo($error); });
+            return;
+        }
+
+        var $ok = $("<div class='alert alert-success'>").appendTo($mensaje);
+        $("<strong>").text("Datos guardados (simulación: no se registraron en la base de datos).").appendTo($ok);
+
+        $panel.find("fieldset").each(function () {
+            var $f = $(this);
+            var $tabla = $("<table class='table table-condensed'>");
+            $("<h4>").text($f.find("legend").text()).appendTo($ok);
+            $tabla.appendTo($ok);
+
+            function fila(nombre, valor) {
+                $("<tr>").append($("<th style='width:35%'>").text(nombre), $("<td>").text(valor || "-")).appendTo($tabla);
+            }
+
+            if ($f.find(".dc-tipo").length) fila("Tipo de muestra remitida", tipos.join(", "));
+
+            $f.find("[data-label]").each(function () {
+                var valor = $(this).val();
+                fila($(this).data("label"), this.type === "date" && valor ? formato(valor) : valor);
+            });
+        });
+    });
+});
